@@ -9,6 +9,11 @@ The Cymbal Pets Product Recommendation and Shopping Assistant helps customers fi
 
 Customers primarily read data, while authorized employees and database managers maintain it. Purchases add rows to `orders` and `order_items`; managers add products, correct information such as prices, and remove incorrect or duplicate records. A relational database is necessary because customers, orders, order items, and products must be connected and analyzed through shared keys.
 
+## Repository layout
+
+- `sql/seed.sql`: builds the dataset and tables and declares the keys
+- `sql/check-seed.sql`: compares row counts and key uniqueness
+
 ## What the seed does
 
 `sql/seed.sql` copies the Cymbal Pets slice into a dataset named
@@ -78,11 +83,6 @@ The check returns one row per table. Every row should show
 
 On a first run in a fresh project the seed may print a few `skip ...` rows.
 That is expected: it tries to drop foreign keys left over from a previous run.
-
-## Repository layout
-
-- `sql/seed.sql`: builds the dataset and tables and declares the keys
-- `sql/check-seed.sql`: compares row counts and key uniqueness
 
 ## System Diagram
 
