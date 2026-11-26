@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+evidence/*
+!evidence/release-seed-verification.json
+!evidence/live-benchmark/
+evidence/live-benchmark/*
+!evidence/live-benchmark/measurements.csv
+!evidence/live-benchmark/summary.md
+!evidence/live-benchmark/verification-manifest.json
+!evidence/live-benchmark/q05-before-plan.json
+!evidence/live-benchmark/q05-after-plan.json
+tmp/
+*credentials*.json
+*service-account*.json

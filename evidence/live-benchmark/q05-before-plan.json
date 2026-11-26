@@ -1,0 +1,110 @@
+[
+  {
+    "name": "S00: Output",
+    "id": "0",
+    "startMs": "1795666398702",
+    "endMs": "1795666398832",
+    "waitRatioAvg": 0,
+    "waitMsAvg": "0",
+    "waitRatioMax": 0.00043346337234503684,
+    "waitMsMax": "1",
+    "readRatioAvg": 0.016905071521456438,
+    "readMsAvg": "39",
+    "readRatioMax": 0.05158214130905939,
+    "readMsMax": "119",
+    "computeRatioAvg": 0.3333333333333333,
+    "computeMsAvg": "769",
+    "computeRatioMax": 1,
+    "computeMsMax": "2307",
+    "writeRatioAvg": 0,
+    "writeMsAvg": "0",
+    "writeRatioMax": 0,
+    "writeMsMax": "0",
+    "shuffleOutputBytes": "0",
+    "shuffleOutputBytesSpilled": "0",
+    "recordsRead": "8634175",
+    "recordsWritten": "204",
+    "parallelInputs": "15",
+    "completedParallelInputs": "15",
+    "status": "COMPLETE",
+    "steps": [
+      {
+        "kind": "READ",
+        "substeps": [
+          "$1:order_id, $2:product_id",
+          "FROM cmpe138_project.order_items",
+          "(1 similar table omitted)",
+          "WHERE equal($2, 102)"
+        ]
+      },
+      {
+        "kind": "READ",
+        "substeps": [
+          "$20:product_id, $21:product_name, $22:brand, $23:category",
+          "FROM cmpe138_project.products"
+        ]
+      },
+      {
+        "kind": "SORT",
+        "substeps": [
+          "$30 DESC, $100 ASC"
+        ]
+      },
+      {
+        "kind": "AGGREGATE",
+        "substeps": [
+          "GROUP BY $100 := $90, $101 := $91, $102 := $92, $103 := $93",
+          "$30 := SUM_OF_COUNTS($40)"
+        ]
+      },
+      {
+        "kind": "AGGREGATE",
+        "substeps": [
+          "GROUP BY $90 := $80, $91 := $81, $92 := $82, $93 := $83",
+          "$40 := COUNT($84)"
+        ]
+      },
+      {
+        "kind": "AGGREGATE",
+        "substeps": [
+          "GROUP BY $80 := $70, $81 := $71, $82 := $72, $83 := $73, $84 := $74"
+        ]
+      },
+      {
+        "kind": "AGGREGATE",
+        "substeps": [
+          "GROUP BY $70 := $63, $71 := $64, $72 := $65, $73 := $66, $74 := $61"
+        ]
+      },
+      {
+        "kind": "FILTER",
+        "substeps": [
+          "not_equal($62, $60)"
+        ]
+      },
+      {
+        "kind": "JOIN",
+        "substeps": [
+          "$60 := $2, $61 := $50, $62 := $51, $63 := $52, $64 := $53, $65 := $54, $66 := $55",
+          "INNER HASH JOIN ALL  WITH ALL  ON $1 = $50"
+        ]
+      },
+      {
+        "kind": "JOIN",
+        "substeps": [
+          "$50 := $10, $51 := $11, $52 := $20, $53 := $21, $54 := $22, $55 := $23",
+          "INNER HASH JOIN ALL  WITH ALL  ON $11 = $20"
+        ]
+      },
+      {
+        "kind": "WRITE",
+        "substeps": [
+          "$110, $111, $112, $113, $114",
+          "TO __stage00_output"
+        ]
+      }
+    ],
+    "slotMs": "2892",
+    "computeMode": "BIGQUERY"
+  }
+]

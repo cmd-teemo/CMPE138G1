@@ -1,0 +1,293 @@
+{
+  "project": "elated-lotus-508716-v7",
+  "verification_date": "2026-11-25",
+  "location": "US",
+  "seed_sql": "sql/seed.sql",
+  "repeatability_runs": [
+    {
+      "run": 1,
+      "seed_job_id": "cmpe138_1c6b8ea3c99c4093b462fb6da5f22571",
+      "seed_sql": "-- CMPE 138 - Cymbal Pets seed script\n-- Runs in whatever project is your default. Safe to run repeatedly.\n-- AI disclosure: OpenAI Codex repaired repeatability in Phase 3; team review required.\n\nCREATE SCHEMA IF NOT EXISTS cmpe138_project OPTIONS (location = 'US');\n\n-- 1. Copy the slice (explicit columns on the large tables)\nCREATE OR REPLACE TABLE cmpe138_project.customers AS\nSELECT customer_id, first_name, last_name, address_city, address_state, loyalty_member\nFROM `bigquery-public-data.cymbal_pets.customers`;\n\nCREATE OR REPLACE TABLE cmpe138_project.orders AS\nSELECT order_id, customer_id, store_id, order_date, order_type, payment_method\nFROM `bigquery-public-data.cymbal_pets.orders`;\n\nCREATE OR REPLACE TABLE cmpe138_project.order_items AS\nSELECT order_item_id, order_id, product_id, quantity, price\nFROM `bigquery-public-data.cymbal_pets.order_items`;\n\nCREATE OR REPLACE TABLE cmpe138_project.products        AS SELECT * FROM `bigquery-public-data.cymbal_pets.products`;\nCREATE OR REPLACE TABLE cmpe138_project.product_images  AS SELECT * FROM `bigquery-public-data.cymbal_pets.product_images`;\nCREATE OR REPLACE TABLE cmpe138_project.product_manuals AS SELECT * FROM `bigquery-public-data.cymbal_pets.product_manuals`;\n\n-- 2. Primary keys\nALTER TABLE cmpe138_project.customers       ADD PRIMARY KEY (customer_id)   NOT ENFORCED;\nALTER TABLE cmpe138_project.products        ADD PRIMARY KEY (product_id)    NOT ENFORCED;\nALTER TABLE cmpe138_project.orders          ADD PRIMARY KEY (order_id)      NOT ENFORCED;\nALTER TABLE cmpe138_project.order_items     ADD PRIMARY KEY (order_item_id) NOT ENFORCED;\nALTER TABLE cmpe138_project.product_images  ADD PRIMARY KEY (uri)           NOT ENFORCED;\nALTER TABLE cmpe138_project.product_manuals ADD PRIMARY KEY (uri)           NOT ENFORCED;\n\n-- 3. Foreign keys\nALTER TABLE cmpe138_project.orders\n  ADD CONSTRAINT fk_orders_customer FOREIGN KEY (customer_id)\n  REFERENCES cmpe138_project.customers(customer_id) NOT ENFORCED;\nALTER TABLE cmpe138_project.order_items\n  ADD CONSTRAINT fk_items_order FOREIGN KEY (order_id)\n  REFERENCES cmpe138_project.orders(order_id) NOT ENFORCED;\n-- A NOT ENFORCED declaration must still be true: the optimizer may rely on it.\n-- Public source audit on 2026-11-25 found 25,535 items referencing missing product\n-- 122. Keep the complete source slice and only declare this FK if it is valid.\nIF (SELECT COUNT(*)\n    FROM cmpe138_project.order_items AS i\n    LEFT JOIN cmpe138_project.products AS p ON p.product_id = i.product_id\n    WHERE i.product_id IS NOT NULL AND p.product_id IS NULL) = 0 THEN\n  ALTER TABLE cmpe138_project.order_items\n    ADD CONSTRAINT fk_items_product FOREIGN KEY (product_id)\n    REFERENCES cmpe138_project.products(product_id) NOT ENFORCED;\nEND IF;\n",
+      "source_count_checks": [
+        {
+          "tbl": "customers",
+          "source_rows": 92000,
+          "copy_rows": 92000,
+          "distinct_keys": 92000,
+          "counts_match": "OK",
+          "key_check": "unique"
+        },
+        {
+          "tbl": "order_items",
+          "source_rows": 4316985,
+          "copy_rows": 4316985,
+          "distinct_keys": 4316985,
+          "counts_match": "OK",
+          "key_check": "unique"
+        },
+        {
+          "tbl": "orders",
+          "source_rows": 1945000,
+          "copy_rows": 1945000,
+          "distinct_keys": 1945000,
+          "counts_match": "OK",
+          "key_check": "unique"
+        },
+        {
+          "tbl": "product_images",
+          "source_rows": 205,
+          "copy_rows": 205,
+          "distinct_keys": 205,
+          "counts_match": "OK",
+          "key_check": "unique"
+        },
+        {
+          "tbl": "product_manuals",
+          "source_rows": 9,
+          "copy_rows": 9,
+          "distinct_keys": 9,
+          "counts_match": "OK",
+          "key_check": "unique"
+        },
+        {
+          "tbl": "products",
+          "source_rows": 205,
+          "copy_rows": 205,
+          "distinct_keys": 205,
+          "counts_match": "OK",
+          "key_check": "unique"
+        }
+      ],
+      "orphan_counts": [
+        {
+          "foreign_key": "order_items.product_id -> products",
+          "orphan_rows": 25535
+        },
+        {
+          "foreign_key": "orders.customer_id -> customers",
+          "orphan_rows": 0
+        },
+        {
+          "foreign_key": "order_items.order_id -> orders",
+          "orphan_rows": 0
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "seed_job_id": "cmpe138_7933cc2d433946b29cd0185eded9cb48",
+      "seed_sql": "-- CMPE 138 - Cymbal Pets seed script\n-- Runs in whatever project is your default. Safe to run repeatedly.\n-- AI disclosure: OpenAI Codex repaired repeatability in Phase 3; team review required.\n\nCREATE SCHEMA IF NOT EXISTS cmpe138_project OPTIONS (location = 'US');\n\n-- 1. Copy the slice (explicit columns on the large tables)\nCREATE OR REPLACE TABLE cmpe138_project.customers AS\nSELECT customer_id, first_name, last_name, address_city, address_state, loyalty_member\nFROM `bigquery-public-data.cymbal_pets.customers`;\n\nCREATE OR REPLACE TABLE cmpe138_project.orders AS\nSELECT order_id, customer_id, store_id, order_date, order_type, payment_method\nFROM `bigquery-public-data.cymbal_pets.orders`;\n\nCREATE OR REPLACE TABLE cmpe138_project.order_items AS\nSELECT order_item_id, order_id, product_id, quantity, price\nFROM `bigquery-public-data.cymbal_pets.order_items`;\n\nCREATE OR REPLACE TABLE cmpe138_project.products        AS SELECT * FROM `bigquery-public-data.cymbal_pets.products`;\nCREATE OR REPLACE TABLE cmpe138_project.product_images  AS SELECT * FROM `bigquery-public-data.cymbal_pets.product_images`;\nCREATE OR REPLACE TABLE cmpe138_project.product_manuals AS SELECT * FROM `bigquery-public-data.cymbal_pets.product_manuals`;\n\n-- 2. Primary keys\nALTER TABLE cmpe138_project.customers       ADD PRIMARY KEY (customer_id)   NOT ENFORCED;\nALTER TABLE cmpe138_project.products        ADD PRIMARY KEY (product_id)    NOT ENFORCED;\nALTER TABLE cmpe138_project.orders          ADD PRIMARY KEY (order_id)      NOT ENFORCED;\nALTER TABLE cmpe138_project.order_items     ADD PRIMARY KEY (order_item_id) NOT ENFORCED;\nALTER TABLE cmpe138_project.product_images  ADD PRIMARY KEY (uri)           NOT ENFORCED;\nALTER TABLE cmpe138_project.product_manuals ADD PRIMARY KEY (uri)           NOT ENFORCED;\n\n-- 3. Foreign keys\nALTER TABLE cmpe138_project.orders\n  ADD CONSTRAINT fk_orders_customer FOREIGN KEY (customer_id)\n  REFERENCES cmpe138_project.customers(customer_id) NOT ENFORCED;\nALTER TABLE cmpe138_project.order_items\n  ADD CONSTRAINT fk_items_order FOREIGN KEY (order_id)\n  REFERENCES cmpe138_project.orders(order_id) NOT ENFORCED;\n-- A NOT ENFORCED declaration must still be true: the optimizer may rely on it.\n-- Public source audit on 2026-11-25 found 25,535 items referencing missing product\n-- 122. Keep the complete source slice and only declare this FK if it is valid.\nIF (SELECT COUNT(*)\n    FROM cmpe138_project.order_items AS i\n    LEFT JOIN cmpe138_project.products AS p ON p.product_id = i.product_id\n    WHERE i.product_id IS NOT NULL AND p.product_id IS NULL) = 0 THEN\n  ALTER TABLE cmpe138_project.order_items\n    ADD CONSTRAINT fk_items_product FOREIGN KEY (product_id)\n    REFERENCES cmpe138_project.products(product_id) NOT ENFORCED;\nEND IF;\n",
+      "source_count_checks": [
+        {
+          "tbl": "customers",
+          "source_rows": 92000,
+          "copy_rows": 92000,
+          "distinct_keys": 92000,
+          "counts_match": "OK",
+          "key_check": "unique"
+        },
+        {
+          "tbl": "order_items",
+          "source_rows": 4316985,
+          "copy_rows": 4316985,
+          "distinct_keys": 4316985,
+          "counts_match": "OK",
+          "key_check": "unique"
+        },
+        {
+          "tbl": "orders",
+          "source_rows": 1945000,
+          "copy_rows": 1945000,
+          "distinct_keys": 1945000,
+          "counts_match": "OK",
+          "key_check": "unique"
+        },
+        {
+          "tbl": "product_images",
+          "source_rows": 205,
+          "copy_rows": 205,
+          "distinct_keys": 205,
+          "counts_match": "OK",
+          "key_check": "unique"
+        },
+        {
+          "tbl": "product_manuals",
+          "source_rows": 9,
+          "copy_rows": 9,
+          "distinct_keys": 9,
+          "counts_match": "OK",
+          "key_check": "unique"
+        },
+        {
+          "tbl": "products",
+          "source_rows": 205,
+          "copy_rows": 205,
+          "distinct_keys": 205,
+          "counts_match": "OK",
+          "key_check": "unique"
+        }
+      ],
+      "orphan_counts": [
+        {
+          "foreign_key": "order_items.product_id -> products",
+          "orphan_rows": 25535
+        },
+        {
+          "foreign_key": "orders.customer_id -> customers",
+          "orphan_rows": 0
+        },
+        {
+          "foreign_key": "order_items.order_id -> orders",
+          "orphan_rows": 0
+        }
+      ]
+    }
+  ],
+  "source_orphan_audit": {
+    "job_id": "cmpe138_9021a08564a647f097c0daaaf8a351d9",
+    "sql": "SELECT i.product_id, COUNT(*) AS orphan_item_rows FROM `bigquery-public-data.cymbal_pets.order_items` AS i LEFT JOIN `bigquery-public-data.cymbal_pets.products` AS p ON p.product_id = i.product_id WHERE i.product_id IS NOT NULL AND p.product_id IS NULL GROUP BY i.product_id ORDER BY i.product_id",
+    "result": [
+      {
+        "product_id": 122,
+        "orphan_item_rows": 25535
+      }
+    ]
+  },
+  "final_integrity_complete": true,
+  "final_orphan_checks": [
+    {
+      "foreign_key": "order_items.product_id -> products",
+      "orphan_rows": 25535,
+      "declared": false
+    },
+    {
+      "foreign_key": "order_items.order_id -> orders",
+      "orphan_rows": 0,
+      "declared": true
+    },
+    {
+      "foreign_key": "orders.customer_id -> customers",
+      "orphan_rows": 0,
+      "declared": true
+    }
+  ],
+  "final_tables": [
+    {
+      "table": "customers",
+      "rows": "92000",
+      "logical_bytes": "4398001",
+      "constraints": {
+        "primaryKey": {
+          "columns": [
+            "customer_id"
+          ]
+        }
+      }
+    },
+    {
+      "table": "orders",
+      "rows": "1945000",
+      "logical_bytes": "84174995",
+      "constraints": {
+        "primaryKey": {
+          "columns": [
+            "order_id"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "name": "fk_orders_customer",
+            "referencedTable": {
+              "projectId": "elated-lotus-508716-v7",
+              "datasetId": "cmpe138_project",
+              "tableId": "customers"
+            },
+            "columnReferences": [
+              {
+                "referencingColumn": "customer_id",
+                "referencedColumn": "customer_id"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "order_items",
+      "rows": "4316985",
+      "logical_bytes": "172679400",
+      "constraints": {
+        "primaryKey": {
+          "columns": [
+            "order_item_id"
+          ]
+        },
+        "foreignKeys": [
+          {
+            "name": "fk_items_order",
+            "referencedTable": {
+              "projectId": "elated-lotus-508716-v7",
+              "datasetId": "cmpe138_project",
+              "tableId": "orders"
+            },
+            "columnReferences": [
+              {
+                "referencingColumn": "order_id",
+                "referencedColumn": "order_id"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "table": "products",
+      "rows": "205",
+      "logical_bytes": "3703390",
+      "constraints": {
+        "primaryKey": {
+          "columns": [
+            "product_id"
+          ]
+        }
+      }
+    },
+    {
+      "table": "product_images",
+      "rows": "205",
+      "logical_bytes": "74391",
+      "constraints": {
+        "primaryKey": {
+          "columns": [
+            "uri"
+          ]
+        }
+      }
+    },
+    {
+      "table": "product_manuals",
+      "rows": "9",
+      "logical_bytes": "3486",
+      "constraints": {
+        "primaryKey": {
+          "columns": [
+            "uri"
+          ]
+        }
+      }
+    },
+    {
+      "table": "pc_product_pairs",
+      "rows": "42230",
+      "logical_bytes": "1013520",
+      "constraints": {}
+    },
+    {
+      "table": "pc_customer_profiles",
+      "rows": "92000",
+      "logical_bytes": "25328723",
+      "constraints": {}
+    }
+  ],
+  "note": "Declaration flags from an early diagnostic query were corrected for BigQuery table-qualified constraint names; final_orphan_checks and final_tables are authoritative. Source rows were preserved."
+}

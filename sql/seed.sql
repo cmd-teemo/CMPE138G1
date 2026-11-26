@@ -1,12 +1,8 @@
 -- CMPE 138 - Cymbal Pets seed script
 -- Runs in whatever project is your default. Safe to run repeatedly.
+-- AI disclosure: OpenAI Codex repaired repeatability in Phase 3; team review required.
 
 CREATE SCHEMA IF NOT EXISTS cmpe138_project OPTIONS (location = 'US');
-
--- 0. Drop FKs from a previous run
-ALTER TABLE IF EXISTS cmpe138_project.orders      DROP CONSTRAINT IF EXISTS fk_orders_customer;
-ALTER TABLE IF EXISTS cmpe138_project.order_items DROP CONSTRAINT IF EXISTS fk_items_order;
-ALTER TABLE IF EXISTS cmpe138_project.order_items DROP CONSTRAINT IF EXISTS fk_items_product;
 
 -- 1. Copy the slice (explicit columns on the large tables)
 CREATE OR REPLACE TABLE cmpe138_project.customers AS
@@ -40,6 +36,14 @@ ALTER TABLE cmpe138_project.orders
 ALTER TABLE cmpe138_project.order_items
   ADD CONSTRAINT fk_items_order FOREIGN KEY (order_id)
   REFERENCES cmpe138_project.orders(order_id) NOT ENFORCED;
-ALTER TABLE cmpe138_project.order_items
-  ADD CONSTRAINT fk_items_product FOREIGN KEY (product_id)
-  REFERENCES cmpe138_project.products(product_id) NOT ENFORCED;
+-- A NOT ENFORCED declaration must still be true: the optimizer may rely on it.
+-- Public source audit on 2026-11-25 found 25,535 items referencing missing product
+-- 122. Keep the complete source slice and only declare this FK if it is valid.
+IF (SELECT COUNT(*)
+    FROM cmpe138_project.order_items AS i
+    LEFT JOIN cmpe138_project.products AS p ON p.product_id = i.product_id
+    WHERE i.product_id IS NOT NULL AND p.product_id IS NULL) = 0 THEN
+  ALTER TABLE cmpe138_project.order_items
+    ADD CONSTRAINT fk_items_product FOREIGN KEY (product_id)
+    REFERENCES cmpe138_project.products(product_id) NOT ENFORCED;
+END IF;

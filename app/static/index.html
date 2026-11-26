@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cymbal Pets · Workload Studio</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<aside>
+  <a class="brand" href="/" aria-label="Cymbal Pets home"><span class="mark">C</span><span>cymbal<span class="brand-light">pets</span><small>WORKLOAD STUDIO</small></span></a>
+  <p class="nav-label">WORKSPACE</p>
+  <nav aria-label="Main navigation"><button class="nav active" data-panel="explore">01 <span>Explore workload</span></button><button class="nav" data-panel="changes">02 <span>Manage data</span></button><button class="nav" data-panel="schema">03 <span>Schema & reset</span></button></nav>
+  <div class="side-bottom"><span class="pill">PHASE 3</span><p>Pet product analytics<br>CMPE 138 · Group 1</p><small>Live queries run in BigQuery.<br>Result caching is disabled.</small></div>
+</aside>
+<main>
+  <header><span>CYMBAL PETS / ANALYTICS</span><span class="connection"><i></i><span id="project-label">Reading configuration…</span></span></header>
+  <div id="setup" class="notice hidden">Start with <code>python3 -m app --project YOUR_PROJECT_ID</code>, then sign in with <code>gcloud auth login</code>.</div>
+  <section id="explore" class="panel">
+    <div class="intro"><p class="eyebrow">UNDERSTAND YOUR WORKLOAD</p><h1>From orders to insight.</h1><p>Explore purchase history and product recommendations.<br>See what each query reads, then compare the tuned design.</p></div>
+    <div class="workspace">
+      <form id="query-form" class="card controls"><span class="step">QUERY BUILDER</span><h2>Ask the data</h2>
+        <label for="query-id">Workload query</label><select id="query-id"></select>
+        <label for="design">Physical design</label><select id="design"><option value="before">Before · Base tables</option><option value="after">After · Stored summaries for Q03 / Q05</option></select>
+        <div class="field-grid"><div><label for="customer">Customer ID</label><input id="customer" type="number" min="0" value="29858" required></div><div><label for="product">Product ID</label><input id="product" type="number" min="0" value="102" required></div></div>
+        <div class="field-grid"><div><label for="category">Category</label><input id="category" value="Toys" required></div><div><label for="budget">Budget ($)</label><input id="budget" type="number" min="0" step="0.01" value="50" required></div></div>
+        <button class="secondary" id="estimate" type="button">Estimate scan</button><button class="primary" type="submit">Run workload query <span>↗</span></button>
+        <p class="hint">Every run first requests a live dry-run estimate. A result preview limit does not reduce the query’s scan.</p>
+      </form>
+      <div class="results-column">
+        <div class="metrics"><div class="metric"><span>PRE-RUN ESTIMATE</span><strong id="estimate-value">—</strong><small id="estimate-bytes">Dry-run bytes processed</small></div><div class="metric"><span>ACTUAL PROCESSED</span><strong id="actual-value">—</strong><small id="billed-value">Billed bytes shown after a run</small></div><div class="metric"><span>EXECUTION TIME</span><strong id="elapsed-value">—</strong><small id="cache-value">Query cache disabled</small></div></div>
+        <div class="card results"><div class="card-top"><div><span class="step">RESULTS</span><h2 id="result-title">Your next insight starts here.</h2></div><span class="tag" id="row-count">READY</span></div><div id="query-results" class="empty"><span class="empty-icon">↗</span><h3>Follow the cost of a question.</h3><p>Choose a workload query and estimate its scan,<br>or run it to see results and measured execution details.</p></div><div id="job-link"></div></div>
+        <details class="card sql-card"><summary>View executed SQL & query plan</summary><pre id="sql">Select a query to begin.</pre><pre id="plan"></pre></details>
+      </div>
+    </div>
+    <div class="explanation"><span>HOW THE TUNING WORKS</span><p><b>Q03</b> reads customer purchase profiles. <b>Q05</b> reads directed product pairs. Both move historical joins into a measured refresh; other queries keep their base-table design.</p></div>
+  </section>
+  <section id="changes" class="panel hidden">
+    <div class="intro"><p class="eyebrow">MAKE A CHANGE</p><h1>Keep the catalog current.</h1><p>Changes commit to your selected project. Load a product before editing it.</p></div>
+    <div class="two-columns"><div class="card controls"><span class="step">PRODUCT MAINTENANCE · Q11</span><h2>Edit a product</h2><form id="load-product-form"><label for="edit-id">Product ID</label><input id="edit-id" type="number" min="0" value="102" required><button class="secondary" type="submit">Load current product</button></form>
+      <form id="edit-form" class="hidden"><label for="edit-name">Product name</label><input id="edit-name" required maxlength="500"><label for="edit-price">New price ($)</label><input id="edit-price" type="number" min="0" step="0.01" required><label for="edit-description">Description</label><textarea id="edit-description" rows="3"></textarea><button class="primary" type="submit">Save product changes</button></form>
+      <p class="hint">The application checks the values you loaded. A concurrent edit causes an error and asks you to reload; it does not silently overwrite newer values.</p></div>
+      <div class="card controls"><span class="step">ORDER CORRECTION · Q10A + Q10B</span><h2>Remove an incorrect order</h2><form id="delete-form"><label for="delete-id">Order ID</label><input id="delete-id" type="number" min="0" value="722351" required><label for="delete-confirm">Type DELETE followed by the order ID</label><input id="delete-confirm" placeholder="DELETE 722351" required autocomplete="off"><button class="danger" type="submit">Delete order and its items</button></form><p class="hint">The child items and parent order are deleted in one transaction. If either fails, neither change commits. Refresh the summaries after deleting historical orders.</p></div>
+    </div><div id="change-result" class="card output hidden"></div>
+  </section>
+  <section id="schema" class="panel hidden">
+    <div class="intro"><p class="eyebrow">A REPRODUCIBLE START</p><h1>Know your foundation.</h1><p>Inspect live table sizes, refresh summaries, or restore the source snapshot.</p></div>
+    <div class="toolbar"><button class="primary" id="load-tables">Inspect live tables</button><button class="secondary" id="refresh">Refresh both summaries</button></div>
+    <div class="notice">Summaries are stored snapshots. Refresh after order or catalog membership changes. Do not reset, refresh, or modify data while collecting benchmark evidence.</div>
+    <div class="card" id="tables"><div class="empty"><h3>Eight tables. One connected workload.</h3><p>Load table details to inspect live counts, bytes, fields, and declared keys.</p></div></div>
+    <details class="card sql-card"><summary>Seed / reset copied data</summary><p>This replaces all six base tables in <code id="reset-target">cmpe138_project</code> from the public source and rebuilds both summaries. Local application changes will be removed.</p><form id="reset-form"><label for="reset-confirm">Type RESET followed by your project ID</label><input id="reset-confirm" required autocomplete="off"><button class="danger" type="submit">Reset and check dataset</button></form></details>
+    <div id="maintenance-result" class="card output hidden"></div>
+  </section>
+  <footer><span>Built for questions that deserve evidence.</span><span>BIGQUERY · US · CMPE138_PROJECT</span></footer>
+</main><div id="status" role="status" aria-live="polite" class="hidden"></div>
+</body></html>

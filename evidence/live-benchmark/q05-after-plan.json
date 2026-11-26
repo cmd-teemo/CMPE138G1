@@ -1,0 +1,70 @@
+[
+  {
+    "name": "S00: Output",
+    "id": "0",
+    "startMs": "1795666455857",
+    "endMs": "1795666455891",
+    "waitRatioAvg": 0,
+    "waitMsAvg": "0",
+    "waitRatioMax": 0.030303030303030304,
+    "waitMsMax": "1",
+    "readRatioAvg": 0.48484848484848486,
+    "readMsAvg": "16",
+    "readRatioMax": 1,
+    "readMsMax": "33",
+    "computeRatioAvg": 0.15151515151515152,
+    "computeMsAvg": "5",
+    "computeRatioMax": 0.30303030303030304,
+    "computeMsMax": "10",
+    "writeRatioAvg": 0,
+    "writeMsAvg": "0",
+    "writeRatioMax": 0,
+    "writeMsMax": "0",
+    "shuffleOutputBytes": "0",
+    "shuffleOutputBytesSpilled": "0",
+    "recordsRead": "42435",
+    "recordsWritten": "204",
+    "parallelInputs": "2",
+    "completedParallelInputs": "2",
+    "status": "COMPLETE",
+    "steps": [
+      {
+        "kind": "READ",
+        "substeps": [
+          "$11:related_product_id, $12:orders_purchased_together, $10:product_id",
+          "FROM cmpe138_project.pc_product_pairs",
+          "WHERE equal($10, 102)"
+        ]
+      },
+      {
+        "kind": "READ",
+        "substeps": [
+          "$1:product_id, $2:product_name, $3:brand, $4:category",
+          "FROM cmpe138_project.products"
+        ]
+      },
+      {
+        "kind": "SORT",
+        "substeps": [
+          "$20 DESC, $21 ASC"
+        ]
+      },
+      {
+        "kind": "JOIN",
+        "substeps": [
+          "$20 := $12, $21 := $1, $22 := $2, $23 := $3, $24 := $4",
+          "INNER HASH JOIN ALL  WITH ALL  ON $11 = $1"
+        ]
+      },
+      {
+        "kind": "WRITE",
+        "substeps": [
+          "$30, $31, $32, $33, $34",
+          "TO __stage00_output"
+        ]
+      }
+    ],
+    "slotMs": "15",
+    "computeMode": "BIGQUERY"
+  }
+]
