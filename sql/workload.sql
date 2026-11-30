@@ -1,3 +1,10 @@
+-- BEGIN TEAM AI DISCLOSURE (report Part E3)
+-- Verified context for that paragraph: this session used OpenAI Codex for application/SQL
+-- repairs, measurement tooling and verification, and report drafting/assembly. Existing
+-- SQL headers disclose the known current Codex assistance. Gemini was used for BigQuery
+-- lookup and tutorials.
+-- END TEAM AI DISCLOSURE
+
 -- AI disclosure: OpenAI Codex reconstructed these statements from the Phase 2
 -- report and original workload. These are NEW reproducible baselines; rerun them.
 -- Historical job SQL was not supplied, so historical byte counts are not claimed.

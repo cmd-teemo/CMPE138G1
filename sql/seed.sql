@@ -1,3 +1,10 @@
+-- BEGIN TEAM AI DISCLOSURE (report Part E3)
+-- Verified context for that paragraph: this session used OpenAI Codex for application/SQL
+-- repairs, measurement tooling and verification, and report drafting/assembly. Existing
+-- SQL headers disclose the known current Codex assistance. Gemini was used for BigQuery
+-- lookup and tutorials.
+-- END TEAM AI DISCLOSURE
+
 -- CMPE 138 - Cymbal Pets seed script
 -- Runs in whatever project is your default. Safe to run repeatedly.
 -- AI disclosure: OpenAI Codex repaired repeatability in Phase 3; team review required.

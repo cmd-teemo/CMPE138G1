@@ -118,7 +118,13 @@ script per event, not one for each of its two DELETE statements. Product-preview
 loads, admin resets, rejected edits and other UI overhead are not traffic-modeled.
 
 These are processed-byte models, not a dollar invoice. Minimum billing and other
-project usage still apply. Total Cloud Billing spend remains a separate report field.
+project usage still apply. On November 25, Cloud Billing Reports showed a $0.00
+filtered total for this project across all services, with the September 15-November
+25 charge period selected. September 15 is the project creation date; monthly
+grouping expands the display to September-November. The page showed no cost rows
+and warned that costs may take more than 24 hours to appear. This is the displayed
+total when read, not a final invoice. The framed evidence is included in Part E of
+the revised report; private billing-account identifiers are excluded.
 Do not substitute these new baseline totals for the old PDF's historical total
 without replacing its SQL/measurement tables too.
 
@@ -166,6 +172,8 @@ Raw query results, full job payloads and browser screenshots remain local and
 gitignored. The screenshot paths above are local evidence for the final report.
 
 The verified release is identified by the annotated `phase-3` tag; use
-`git show phase-3` to inspect its commit and date. The final report PDF, dated
-Cloud Billing total and full team attribution still require completion before
-the course deadline.
+`git show phase-3` to inspect its commit and date. The revised report review copy
+is under `output/pdf/CMPE138-Phase2-Revised.pdf`. It adds the dated Billing total
+and confirmed full names. The reviewed AI paragraph is mirrored in SQL. The
+`phase-2-redo` release contains these report updates; the original `phase-3` tag
+continues to identify the November 25 application and measurement baseline.

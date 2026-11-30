@@ -3,6 +3,8 @@ __pycache__/
 .venv/
 .env
 .DS_Store
+~$*
+output/pdf/CMPE138-Phase2-PartC-corrected.pdf
 evidence/*
 !evidence/release-seed-verification.json
 !evidence/live-benchmark/

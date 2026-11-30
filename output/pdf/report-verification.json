@@ -1,0 +1,30 @@
+{
+  "pdf": "output/pdf/CMPE138-Phase2-Revised.pdf",
+  "docx": "output/docx/CMPE138-Phase2-Revised.docx",
+  "pages": 25,
+  "source_document_preserved": true,
+  "user_AI_paragraph_preserved": true,
+  "all_15_baseline_SQL_bodies_match": true,
+  "both_builds_and_rewrites_match": true,
+  "all_8_table_sizes_checked": true,
+  "all_42_measurements_checked": true,
+  "frequency_cost_and_median_tables_checked": true,
+  "original_evidence_images_preserved": true,
+  "cover_AI_note_corrected": true,
+  "setup_command_line_breaks_restored": true,
+  "text_overflow_count": 0,
+  "visual_review": "Passed: changed pages 1, 4 and 25 inspected; other 22 page renders match the previously inspected report",
+  "media_sha256": {
+    "word/media/image2.jpg": "9073cc0d1b2f5cb6e768f54f586c74545513ad450672fdadc5f887160b783aae",
+    "word/media/image1.jpg": "01abe008c6b0ac5da6f5a8abafa257cf6d78ed22fcc8c2980c5cecb33ffd8885",
+    "word/media/image3.jpg": "7b45771abe608134c301cd9d3935e886639275e96c8ae44828b20f1e1411cf31"
+  },
+  "release_tag": "phase-2-redo",
+  "release_date": "2026-11-30",
+  "pdf_sha256": "df96f7ed966ef815433dc6f63a1c60da4d3e5e8d06c06ff334fba701d7df2da7",
+  "docx_sha256": "a3bc415ecdcee88b79078c4eb0c2041691c5efe8305d4ac93b07d9c7844f2e5c",
+  "neutral_team_role_wording": true,
+  "sql_statement_bodies_unchanged": true,
+  "application_tests_passed": 18,
+  "publication_status": "Release files for phase-2-redo"
+}

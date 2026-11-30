@@ -15,6 +15,7 @@ create/update tables. Copied data stays in `cmpe138_project`, location `US`.
 ```bash
 git clone https://github.com/cmd-teemo/CMPE138G1.git
 cd CMPE138G1
+git checkout phase-2-redo
 gcloud auth login
 ```
 
@@ -188,35 +189,42 @@ See [schema and normalization](docs/SCHEMA.md) and [demo rehearsal](docs/DEMO.md
 
 ## Release and report
 
-Finish the live seed-twice check, benchmark, graphs and laptop rehearsal before
-tagging. The latest announcement requires the application and `phase-3` commit
+The `phase-2-redo` submission includes
+[the revised A-E PDF](output/pdf/CMPE138-Phase2-Revised.pdf), with the editable
+[reviewed Word document](output/docx/CMPE138-Phase2-Revised.docx) and
+[Part D for Yashas to review](docs/PART_D_REVISED.md). It includes corrected
+table sizes/keys, the exact measured workload, the completed Part C, updated
+Part D arithmetic, and the dated Cloud Billing total. See
+[redo status](docs/PHASE2_REDO_STATUS.md) for the evidence and page map.
+The approved AI paragraph appears in Part E3 and in every SQL file's team
+disclosure header. The report cover identifies the `phase-2-redo` submission tag.
+
+The live seed-twice check, benchmark, graphs and laptop rehearsal were completed
+on November 25. The latest announcement requires the application and `phase-3` commit
 before **December 1, 2026 at 9:00 AM**. Older feedback separately mentions a
 December 3 demo; verify that session time, but meet the December 1 requirement.
 Never backdate a commit.
 
-Review and commit the intended files using the team's real identities, then:
+Inspect the redo submission and start the verified application:
 
 ```bash
-git tag -a phase-3 -m 'Phase 3 demo release'
-git show -s --format=fuller phase-3
-git push origin HEAD
-git push origin phase-3
+git checkout phase-2-redo
+git show -s --format=fuller phase-2-redo
+python3 -m app --project elated-lotus-508716-v7
 ```
 
-Inspect an existing tag rather than replacing it. Use `phase-2-redo` separately
-only on the completed redo submission. Put the actual repo URL, tag and all
-members' full names on the report's first page. Each member must contribute and
-commit their own work; never fabricate authorship. The complete updated Parts
-A–F/optional G rubric was not supplied, so this is not a finished report or a
-claim to extra credit.
+The original `phase-3` tag remains at `99d9c54`, the verified application/SQL and
+measurement baseline. The redo release adds the revised report, authoring/audit
+tools and matching disclosure; executable SQL is unchanged by the disclosure
+comments. Do not move an existing published tag. This report covers Phase 2
+Parts A-E; it does not claim optional Phase 3 extra credit.
 
 ## AI disclosure and verification
 
-OpenAI Codex was used for the Phase 3 application, SQL reconstruction/repair,
-summary adaptations, measurement automation, tests and repository documentation,
-using the supplied Phase 2 PDF and instructor feedback. The team must review
-this work and accurately disclose any earlier AI usage, which cannot be inferred
-from the supplied files.
+OpenAI Codex was used for application/SQL repairs, measurement tooling and
+verification, and report drafting/assembly. Gemini was used for BigQuery lookup
+and tutorials. The team's approved report paragraph is preserved in
+`docs/AI_DISCLOSURE.txt` and mirrored in every SQL file's disclosure header.
 
 ```bash
 python3 -m unittest discover -s tests -v

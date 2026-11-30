@@ -1,3 +1,10 @@
+-- BEGIN TEAM AI DISCLOSURE (report Part E3)
+-- Verified context for that paragraph: this session used OpenAI Codex for application/SQL
+-- repairs, measurement tooling and verification, and report drafting/assembly. Existing
+-- SQL headers disclose the known current Codex assistance. Gemini was used for BigQuery
+-- lookup and tutorials.
+-- END TEAM AI DISCLOSURE
+
 -- AI disclosure: OpenAI Codex drafted logical-reference checks and declaration flags.
 -- BigQuery exposes foreign-key names as table_name.constraint_name here.
 SELECT 'orders.customer_id -> customers' AS foreign_key, COUNT(*) AS orphan_rows,

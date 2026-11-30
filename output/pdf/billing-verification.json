@@ -1,0 +1,18 @@
+{
+  "project": "elated-lotus-508716-v7",
+  "project_display_name": "cmpe138-fa25",
+  "read_date": "2026-11-25",
+  "displayed_total": "$0.00",
+  "charge_period_selected": [
+    "2026-09-15",
+    "2026-11-25"
+  ],
+  "project_creation_date": "2026-09-15",
+  "project_filter_count": 1,
+  "services": "all",
+  "savings": "all",
+  "grouping": "monthly",
+  "grouping_note": "Console expands to full September-November months; covers project lifetime through reading.",
+  "limitation": "No cost rows displayed; costs can take more than 24 hours to appear. Not a final invoice.",
+  "evidence": "output/pdf/report-figures/total.png"
+}
