@@ -5,6 +5,22 @@ copied catalog. It shows a live pre-run BigQuery estimate, results, processed an
 billed bytes, uncached elapsed time, and a link to the actual job's Execution graph.
 Q03 and Q05 run against either the base tables or the Phase 2 summaries.
 
+## December 1 demo and defense
+
+**Tuesday, December 1, 2026, from 9:00 AM, ENG 337.** Eight minutes of laptop
+demo plus two minutes of individual questions; no hosting and nothing to upload.
+The demo is worth 60 points: 30 shared team points and 30 individual points.
+The Phase 3 report is due afterward in finals week; its exact deadline is on
+Canvas. Extra credit, including the AI agent, belongs to report Part G.
+
+The application supports two distinct proposal changes through **Manage data**:
+correct product information (question 11) and remove an incorrect order together
+with its items (question 10). The two DELETE statements are one user change.
+Both flows must work, although only one change is required in the timed demo.
+Use [demo readiness](docs/DEMO_READINESS.md), [the eight-minute script](docs/PHASE3_PRESENTATION.md)
+and [individual defense practice](docs/DEFENSE_PREP.md). Every member presents
+and prepares all three questions. The actual defense permits no AI or teammate help.
+
 ## Install and sign in once
 
 Install Python 3.10+ and the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install)
@@ -244,10 +260,10 @@ The approved AI paragraph appears in Part E3 and in every SQL file's team
 disclosure header. The report cover identifies the `phase-2-redo` submission tag.
 
 The live seed-twice check, benchmark, graphs and laptop rehearsal were completed
-on November 25. The latest announcement requires the application and `phase-3` commit
-before **December 1, 2026 at 9:00 AM**. Older feedback separately mentions a
-December 3 demo; verify that session time, but meet the December 1 requirement.
-Never backdate a commit.
+on November 25. The latest announcement moves the demo from December 3 to
+**Tuesday, December 1, 2026, from 9:00 AM, ENG 337**. The application and
+`phase-3` commit must exist before 9:00 AM that day. The report follows in finals
+week; there is nothing to upload for the demo. Never backdate a commit.
 
 Inspect the redo submission and start the verified application:
 
@@ -262,6 +278,12 @@ measurement baseline. The redo release adds the revised report, authoring/audit
 tools and matching disclosure; executable SQL is unchanged by the disclosure
 comments. Do not move an existing published tag. This report covers Phase 2
 Parts A-E; it does not claim optional Phase 3 extra credit.
+
+**Release issue:** the pushed branch `codex/phase3-requirements` contains the
+new estimate-first UI and comparison flow, but the required `phase-3` tag still
+points to `99d9c54`. Running that tag will not show the new controls. Updating
+the shared tag needs an explicit release decision; preserve the old baseline
+commit and its evidence references when preparing that release.
 
 ## AI disclosure and verification
 

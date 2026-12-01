@@ -1,5 +1,9 @@
 # Demo rehearsal
 
+Tuesday, December 1, 2026, from 9:00 AM in ENG 337. Eight minutes of demo plus
+two minutes of questions. Nothing to upload; the report follows in finals week.
+See DEMO_READINESS.md for the 60-point rubric and release issue.
+
 Every member presents a part and practices every explanation: the instructor
 chooses who answers. Rehearse from a clean terminal with a clock running on the
 actual laptop. Sign in before the slot, bring the projector adapter and have a
@@ -31,6 +35,12 @@ phone hotspot ready. The eight-minute timer starts when the team is called.
    removes parent and items. Refresh summaries afterward. Reset restores the
    source snapshot, including the changes made during the demo.
 
+The two required application changes are product correction (proposal 11) and
+incorrect-order removal (proposal 10). Both must be available and rehearsed;
+only the product edit is scheduled during the eight minutes. Q10A plus Q10B is
+one atomic order-removal change, not two different changes. The existing live
+verification documents both committed flows and restoration on November 25.
+
 The screenshot's checklist requires a seed/reset from scratch during the demo;
 showing only an earlier integrity check does not satisfy it. If the full seed
 takes over a minute, use the app's reset flow and keep its row-count result on
@@ -58,6 +68,12 @@ commits both statements together. BigQuery can abort conflicting transactions;
 reload and review rather than blindly retrying. Transactions do not refresh
 the derived summaries automatically.
 
+With four members the instructor repeats one question about a different table
+or query, so all four answer alone. Aim for about 30 seconds per answer. Use
+DEFENSE_PREP.md during preparation; close AI tools and do not seek teammate
+help during the defense. The individual score is 10 points for presenting and
+20 for the answer. The team shares 10 points each for reset, queries and app.
+
 ## Saved evidence and remaining rehearsal
 
 The November 25 seed-twice check, 42 uncached benchmark records, Q03/Q05
@@ -73,7 +89,8 @@ write/stale-edit browser tests. It did not perform a new destructive Cloud reset
 or replace the three-run benchmark. See WEBAPP_TEST_REPORT.md.
 
 Before presentation, repeat the sequence above on the actual laptop, time the
-slides plus demo to eight minutes, and confirm the presentation session time.
+slides plus demo to eight minutes. The session is December 1 from 9:00 AM,
+ENG 337; check the posted team order.
 Prepare slides from PHASE3_PRESENTATION.md. Review the new technical-report
 draft against PHASE3_REQUIREMENTS_AUDIT.md; the complete current A-F/optional G
 rubric is still needed for that separate checklist. Published `phase-3` remains

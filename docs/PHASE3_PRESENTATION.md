@@ -1,5 +1,9 @@
 # Phase 3 presentation outline
 
+Demo: Tuesday, December 1, 2026, from 9:00 AM, ENG 337. Eight minutes plus two
+minutes of individual questions. Nothing is uploaded for the demo. Report and
+extra credit follow in finals week; prioritize a working, rehearsed laptop app.
+
 The requirements call for a couple of PowerPoint slides and a live demo within
 eight minutes. These two slide outlines are ready for the team's presentation
 file. Sign in before the slot. Start the application with its documented command
@@ -57,6 +61,13 @@ Rehearse once from a clean terminal with a clock running. Bring the laptop's
 projector adapter and prepare a phone hotspot. Sign in before the slot; network
 access to BigQuery is required. Check the course's posted order before December 1.
 
+Before the slot, also rehearse the second application change: remove an incorrect
+order and its items through Manage data, then restore with reset. It is proposal
+question 10; the timed product edit is question 11. Both must work, but the
+rubric requires showing one change during the eight-minute demo.
+
 The instructor's later announcement selects a different individual for each
 schema, numbers and concurrent-change question. Every member rehearses all
-three; the slide speaker order does not determine defense assignments.
+three; the slide speaker order does not determine defense assignments. In this
+four-person team, one question is repeated about a different table or query.
+Each member answers alone for roughly 30 seconds, with no AI or teammate help.

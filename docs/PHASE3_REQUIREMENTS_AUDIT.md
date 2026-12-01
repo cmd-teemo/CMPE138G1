@@ -6,6 +6,13 @@ grading criteria; it is not an instruction to message Canvas or publish changes.
 The latest announcement supplied in the conversation controls the December 1,
 9:00 AM application/tag deadline instead of the PDF's older April/May dates.
 
+The full demo announcement subsequently supplied by the user controls the demo:
+Tuesday, December 1, 2026, from 9:00 AM, ENG 337, eight minutes plus two minutes
+of questions, 60 points (30 team + 30 individual), nothing to upload. The report
+and optional Part G follow in finals week. See DEMO_READINESS.md for the current
+demo-only checklist. The older PDF's presentation percentage is not the new
+demo score, and finishing the report is not a prerequisite for this demo.
+
 The existing A-E Phase 2 report was insufficient as a standalone final technical
 report. This branch adds `output/pdf/CMPE138-Phase3-Technical-Report.pdf` and its
 editable content in `docs/PHASE3_TECHNICAL_REPORT.md`. Existing Phase 2 files and
