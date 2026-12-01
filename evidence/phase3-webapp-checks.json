@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-30",
+  "scope": "Functional UI checks, separate from the November 25 benchmark",
+  "branch": "codex/phase3-requirements",
+  "project": "elated-lotus-508716-v7",
+  "dataset": "cmpe138_project",
+  "location": "US",
+  "automated_tests_passed": 25,
+  "live_queries": [
+    {
+      "id": "Q05", "design": "after", "product_id": 102,
+      "estimate_bytes": 1026472, "bytes_processed": 1026472,
+      "elapsed_ms": 206, "total_rows": 204, "cache_hit": false,
+      "job_id": "cmpe138_624a84cf9b814f25b31895fd8095aae9",
+      "job_url": "https://console.cloud.google.com/bigquery?project=elated-lotus-508716-v7&j=bq:US:cmpe138_624a84cf9b814f25b31895fd8095aae9&page=queryresults"
+    },
+    {
+      "id": "Q03", "design": "after", "customer_id": 29858,
+      "estimate_bytes": 25402504, "bytes_processed": 25402504,
+      "elapsed_ms": 546, "total_rows": 138, "cache_hit": false,
+      "job_id": "cmpe138_b67a2debcb4a47caaaab8de2257c79ed",
+      "job_url": "https://console.cloud.google.com/bigquery?project=elated-lotus-508716-v7&j=bq:US:cmpe138_b67a2debcb4a47caaaab8de2257c79ed&page=queryresults"
+    },
+    {
+      "id": "Q03", "design": "before", "customer_id": 29858,
+      "estimate_bytes": 95138341, "bytes_processed": 95138341,
+      "elapsed_ms": 340, "total_rows": 138, "cache_hit": false,
+      "job_id": "cmpe138_4fae785247904cd9a0d715fdcdefa000",
+      "job_url": "https://console.cloud.google.com/bigquery?project=elated-lotus-508716-v7&j=bq:US:cmpe138_4fae785247904cd9a0d715fdcdefa000&page=queryresults"
+    },
+    {
+      "id": "Q01", "design": "before", "customer_id": 29858,
+      "estimate_bytes": 186507434, "bytes_processed": 186507434,
+      "elapsed_ms": 320, "total_rows": 78, "cache_hit": false,
+      "job_id": "cmpe138_b6917b414c7440acbe6b8136e6594e3e",
+      "job_url": "https://console.cloud.google.com/bigquery?project=elated-lotus-508716-v7&j=bq:US:cmpe138_b6917b414c7440acbe6b8136e6594e3e&page=queryresults"
+    }
+  ],
+  "q05_before_dry_run_bytes": 69084712,
+  "live_table_metadata_count": 8,
+  "successful_live_writes_this_test": false,
+  "destructive_cloud_operations_this_test": false,
+  "isolated_fixture_browser_checks": [
+    "invalid estimate blocked", "controls locked during pending query",
+    "result cells render literal script markup as text", "results clear on input",
+    "error shown and controls recovered", "product save succeeds",
+    "stale second-tab edit rejected", "order deletion feedback",
+    "table metadata rendering", "refresh and reset feedback"
+  ],
+  "browser_console_errors_observed": 0,
+  "screenshot_demo_followup": {
+    "date": "2026-11-30",
+    "fixture_checks_passed": [
+      "Run disabled before estimate",
+      "estimate visible while actual processing and elapsed time remain blank",
+      "product edit invalidates estimate",
+      "original and edited rows from matching queries shown together",
+      "changed inputs disable Run and hide mismatched comparison",
+      "comparison clears",
+      "failed estimate leaves Run disabled"
+    ],
+    "live_read": {
+      "id": "Q02", "design": "before", "category": "Toys", "budget": 50,
+      "estimate_bytes": 75421, "estimate_visible_before_execution": true,
+      "processed_display": "73.65 KiB", "bytes_billed": 10485760,
+      "elapsed_ms": 232, "total_rows": 20, "cache_hit": false,
+      "saved_comparison": true,
+      "job_id": "cmpe138_5cb6d4cffab841d4914f7f1fc73f78b2",
+      "job_url": "https://console.cloud.google.com/bigquery?project=elated-lotus-508716-v7&j=bq:US:cmpe138_5cb6d4cffab841d4914f7f1fc73f78b2&page=queryresults"
+    },
+    "successful_cloud_writes": false,
+    "automated_tests_passed": 25,
+    "browser_console_errors_observed": 0
+  },
+  "original_python_314_tls_recovery": {
+    "ca_roots_after_fallback": 123,
+    "hostname_verification": true,
+    "certificate_verification_required": true,
+    "live_zero_scan_dry_run_bytes": 0,
+    "port_8000_browser_q05_estimate_bytes": 69084712
+  }
+}

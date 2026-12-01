@@ -1,7 +1,11 @@
 """Small BigQuery REST client. Tokens stay in memory and never enter evidence."""
 import json
+import os
+from pathlib import Path
 import re
+import ssl
 import subprocess
+import sys
 import threading
 import time
 import uuid
@@ -14,6 +18,16 @@ from .queries import parameters
 
 class BigQueryError(RuntimeError):
     pass
+
+
+def tls_context():
+    """Use verified system roots when a macOS Python has no installed CA bundle."""
+    context = ssl.create_default_context()
+    if (sys.platform == "darwin" and not context.get_ca_certs()
+            and not os.environ.get("SSL_CERT_FILE") and not os.environ.get("SSL_CERT_DIR")
+            and Path("/etc/ssl/cert.pem").is_file()):
+        context.load_verify_locations(cafile="/etc/ssl/cert.pem")
+    return context
 
 
 def decode_value(value, field):
@@ -46,6 +60,7 @@ class Client:
         self._token = None
         self._expires = 0
         self._token_lock = threading.Lock()
+        self._ssl_context = tls_context()
 
     def token(self):
         with self._token_lock:
@@ -73,7 +88,7 @@ class Client:
                       headers={"Authorization": "Bearer " + self.token(),
                                "Content-Type": "application/json"}, method=method)
         try:
-            with urlopen(req, timeout=40) as response:
+            with urlopen(req, timeout=40, context=self._ssl_context) as response:
                 return json.load(response)
         except HTTPError as exc:
             if exc.code == 401:

@@ -11,8 +11,8 @@ from .service import Service
 STATIC = Path(__file__).parent / "static"
 
 
-def serve(project=None, port=8000):
-    service = Service(project)
+def create_server(project=None, port=8000, service=None):
+    service = service if service is not None else Service(project)
     csrf = secrets.token_urlsafe(32)
     hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
 
@@ -87,7 +87,13 @@ def serve(project=None, port=8000):
                 traceback.print_exc()
 
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"Cymbal Pets: http://127.0.0.1:{port}", flush=True)
+    hosts = {f"127.0.0.1:{server.server_port}", f"localhost:{server.server_port}"}
+    return server
+
+
+def serve(project=None, port=8000):
+    server = create_server(project, port)
+    print(f"Cymbal Pets: http://127.0.0.1:{server.server_port}", flush=True)
     print(f"Project: {project or 'not configured (use --project YOUR_PROJECT_ID)'} | Dataset: cmpe138_project | US", flush=True)
     print("Press Ctrl+C to stop. Google Cloud charges apply to executed jobs.", flush=True)
     try:

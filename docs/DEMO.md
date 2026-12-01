@@ -1,22 +1,42 @@
 # Demo rehearsal
 
-Every member should practice every explanation: the instructor chooses who answers.
-Complete the live checks on the actual laptop before tagging.
+Every member presents a part and practices every explanation: the instructor
+chooses who answers. Rehearse from a clean terminal with a clock running on the
+actual laptop. Sign in before the slot, bring the projector adapter and have a
+phone hotspot ready. The eight-minute timer starts when the team is called.
 
-1. Start `python3 -m app --project YOUR_PROJECT_ID`. Confirm the displayed project
-   and US location. Reset through the app; inspect six count/key checks and three
+1. Show the one-command launch from the clean terminal:
+   `python3 -m app --project elated-lotus-508716-v7`. Confirm the displayed project
+   and US location. Perform a live reset through the app, ending with its
+   row-count checks visible on screen. Inspect six count/key checks and three
    orphan counts. Explain the 25,535 inherited references to missing product 122;
    that invalid product FK is intentionally undeclared. The two declared FKs
    must have no orphans. Separately run the repository seed twice from a new dataset
    using the README commands for the redo evidence.
-2. Run Q03 before/after with the same customer and Q05 before/after with the same
-   product. Keep estimates on screen. Q01 is an optional third workload query.
-3. Load a product, change/save its price, then reload to show persistence. Load it
-   in two tabs; save a change in one, then try a different stale edit in the other.
-   The second should fail and require reload.
-4. For an order-removal demonstration, choose an existing order. One transaction
+2. Run Q05 after for product 102: first click **Estimate scan**, read the estimate,
+   then click **Run workload query**. Run Q02 with category Toys, budget 50 and
+   design Before in the same two steps. State the application question: "Which
+   in-stock Toys products fit a $50 budget?" Keep these Q02 results with
+   **Keep as before-change result**. These are two workload queries.
+3. Choose an actual product ID from the Q02 results. Load it in **Manage data**,
+   record its original name, append ` [demo]`, and save through the interface.
+   Return to the same Q02 query/design/inputs, estimate again and rerun. The
+   saved and latest query tables show the original and edited name for that ID.
+   This is the third workload run and proves the change through a query.
+   Restore the original name after the timed presentation.
+4. Outside the timed demo, also practice Q03 before/after and a stale edit in two
+   tabs. Save a change in one; a different edit using old loaded values in the
+   other must fail and require reload. For an order-removal demonstration,
+   choose an existing order. One transaction
    removes parent and items. Refresh summaries afterward. Reset restores the
    source snapshot, including the changes made during the demo.
+
+The screenshot's checklist requires a seed/reset from scratch during the demo;
+showing only an earlier integrity check does not satisfy it. If the full seed
+takes over a minute, use the app's reset flow and keep its row-count result on
+screen. The current reset re-copies the source and rebuilds the summaries; it is
+not a separate fast reset, so measure it during rehearsal and reserve its actual
+time in the eight-minute budget.
 
 ## Three defense questions
 
@@ -38,21 +58,24 @@ commits both statements together. BigQuery can abort conflicting transactions;
 reload and review rather than blindly retrying. Transactions do not refresh
 the derived summaries automatically.
 
-## Evidence still requiring real observations
+## Saved evidence and remaining rehearsal
 
-- Seed twice, checks, live SQL and actual laptop launch.
-- Completed benchmark with all before/after samples, Q03/Q05 three-run medians,
-  change dry-run estimates, refresh costs and frequency-weighted totals. Inspect
-  product-pair results before claiming meaningful affinity in generated data.
-- Q05 Execution graph screenshots and an explanation of actual scan inputs,
-  joins/aggregates, rows/shuffle and slot time before/after.
-- Current table sizes; total Cloud Billing spend and date; full names, actual
-  contributions/member-authored commits, and complete AI disclosure.
-- A report following the full current Parts A–F rubric. Optional G only if
-  separately completed; the Phase 2 PDF does not contain the updated rubric.
-- A reviewed real commit before December 1, 2026 at 9:00 AM, with a pushed
-  `phase-3` tag. The application does not create tags or fabricate results.
+The November 25 seed-twice check, 42 uncached benchmark records, Q03/Q05
+equivalence checks, measured refresh costs, actual Q05 Execution graph images,
+table metadata and dated Billing reading are saved. See LIVE_VERIFICATION.md,
+the revised Phase 2 report and `evidence/live-benchmark/`. Do not describe these
+completed observations as missing. The current measured model is
+171,855,578,573 bytes/day before and 69,093,560,249 after, including daily refresh;
+Q06 contributes about 18.9% before and 46.9% after.
 
-Correct old Part D arithmetic: Q06 is about **18.9%** of the historical
-171,092,843,198.6-byte daily total, not 18.3%. Q02's historical billed amount is
-**10,485,760** bytes. Rerun the reconstructed SQL before reporting current numbers.
+November 30 testing repeated live reads and used local fixtures for successful
+write/stale-edit browser tests. It did not perform a new destructive Cloud reset
+or replace the three-run benchmark. See WEBAPP_TEST_REPORT.md.
+
+Before presentation, repeat the sequence above on the actual laptop, time the
+slides plus demo to eight minutes, and confirm the presentation session time.
+Prepare slides from PHASE3_PRESENTATION.md. Review the new technical-report
+draft against PHASE3_REQUIREMENTS_AUDIT.md; the complete current A-F/optional G
+rubric is still needed for that separate checklist. Published `phase-3` remains
+at 99d9c54; new changes on `codex/phase3-requirements` need final review/release
+before December 1, 2026 at 9:00 AM. Never backdate or silently move a tag.

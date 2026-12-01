@@ -1,5 +1,17 @@
 # Revised Phase 2 report
 
+## Separate Phase 3 technical report
+
+`python3 -m reports.phase3_report` generates
+`output/pdf/CMPE138-Phase3-Technical-Report.pdf` and
+`docs/PHASE3_TECHNICAL_REPORT.md` from the verified manifest and current SQL.
+It does not submit Cloud jobs or overwrite the Phase 2 Word/PDF. Use the
+document-authoring runtime with reportlab and pypdf available, render the result
+with Poppler, and inspect every page before delivering it. See
+`docs/PHASE3_REQUIREMENTS_AUDIT.md` for scope and remaining team tasks.
+
+## Published Phase 2 Word/PDF workflow
+
 The current PDF is based on the user's reviewed Word document. The corrected
 editable copy is `output/docx/CMPE138-Phase2-Revised.docx`; the final PDF stays at
 `output/pdf/CMPE138-Phase2-Revised.pdf`. See `docs/PHASE2_REVIEW.md` for the

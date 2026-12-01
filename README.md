@@ -15,9 +15,16 @@ create/update tables. Copied data stays in `cmpe138_project`, location `US`.
 ```bash
 git clone https://github.com/cmd-teemo/CMPE138G1.git
 cd CMPE138G1
-git checkout phase-2-redo
+git switch codex/phase3-requirements
 gcloud auth login
 ```
+
+These commands select the Phase 3 review branch, which includes the November 30
+application fixes and technical-report draft. For the archived application and
+measurement baseline, use `git checkout phase-3`; for the revised Phase 2 report,
+use `git checkout phase-2-redo`. Neither archived tag contains the newer branch
+fixes. The presentation/rehearsal and final submission checklist remain in
+[the work split](docs/PHASE3_WORK_SPLIT.md).
 
 Choose the actual project **ID**, not its display name. The app requires an
 explicit project rather than silently using the current `gcloud` project.
@@ -39,7 +46,9 @@ Starting without a project opens setup instructions and submits no jobs.
 All jobs disable the query cache and set a 500,000,000-byte maximum billed per
 job; a benchmark submits multiple jobs and incurs actual Cloud charges.
 
-Live verification completed on November 25, 2026 in `elated-lotus-508716-v7`.
+The full benchmark and committed-write verification completed on November 25,
+2026 in `elated-lotus-508716-v7`. Read-only browser checks were repeated on
+November 30; see [the webapp test report](docs/WEBAPP_TEST_REPORT.md).
 For this team's project, start with
 `python3 -m app --project elated-lotus-508716-v7`.
 See [observations, measured results, and saved evidence](docs/LIVE_VERIFICATION.md).
@@ -87,9 +96,12 @@ including both summaries. Use current per-table sizes and correct units in Part 
 
 ## Run the workload
 
-In **Explore workload**, select Q03 or Q05, choose **Before**, and estimate or run.
-Repeat with **After** using the same inputs. Q01 is a useful third demo query.
-The estimate stays on screen with measured results. The UI previews up to 1,000
+In **Explore workload**, select Q03 or Q05 and choose **Before**. Click
+**Estimate scan**, read the estimate on screen, then click **Run workload query**.
+Run remains disabled until the matching estimate is visible; changing any input
+requires another estimate. Repeat with **After** using the same inputs. Q01 is a
+useful additional query. The estimate stays on screen with measured results.
+The UI previews up to 1,000
 rows without modifying the SQL or its scan; other queries use the same SQL on
 both designs.
 
@@ -123,8 +135,18 @@ stale edit or concurrent transaction surfaces an error; reload and review it.
 The app does not blindly retry or overwrite a stale edit. This is a local demo
 tool using your Cloud identity, not a public multi-user login system.
 
+For the required before/after demonstration, run Q02 for Toys with a $50 budget,
+then click **Keep as before-change result**. Choose a product ID actually shown
+in those rows. In **Manage data**, load that product and append ` [demo]` to its
+name, leaving its price and other values unchanged. Save, return to the same
+Q02 inputs/design, estimate again and rerun. **Before and after** shows the saved
+name and the newly queried name. Both rows have the same product ID; this proves
+the application change through a query. Restore the original name afterward.
+Saved comparison rows stay only in this browser tab's memory and disappear on
+reload. Comparisons show at most the first 1,000 rows of each query.
+
 Order removal deletes its items and parent in one transaction. Removing a product
-referenced by items would violate the declared relationship, so Q10C benchmarks
+referenced by items would break the logical relationship, so Q10C benchmarks
 use an unreferenced synthetic fixture. There is no production insert form:
 BigQuery does not enforce unique keys and naive check-then-insert can race.
 
@@ -133,7 +155,11 @@ After changing order membership, refresh before using the tuned recommendations.
 Product display attributes remain live through the products join. Once-daily
 refresh is a pricing assumption; no Cloud refresh schedule is installed.
 
-## Collect missing report measurements
+## Reproduce the saved measurements
+
+The completed November 25 benchmark is preserved in
+[`evidence/live-benchmark/`](evidence/live-benchmark/). Rerunning the command below
+is optional for reproducing or updating it and submits billable Cloud jobs.
 
 Seed, check, then ensure nobody is modifying/resetting the dataset:
 
@@ -186,6 +212,24 @@ flowchart LR
 ```
 
 See [schema and normalization](docs/SCHEMA.md) and [demo rehearsal](docs/DEMO.md).
+The [feature-to-SQL map](docs/FEATURE_QUERY_MAP.md) lists every feature, input,
+output and implementation file, including benchmark-only writes.
+
+## Phase 3 requirements review
+
+The [requirements audit](docs/PHASE3_REQUIREMENTS_AUDIT.md) maps the supplied
+technical-report rubric to the revised artifacts. The new
+[technical report draft](output/pdf/CMPE138-Phase3-Technical-Report.pdf) adds the
+introduction, cited related work, methods, estimated I/O, measured results and
+conclusions. Its [editable content](docs/PHASE3_TECHNICAL_REPORT.md) is generated
+from `reports/phase3_report.py`. The revised Phase 2 A-E report remains separate.
+
+Use the [work split and open issues](docs/PHASE3_WORK_SPLIT.md) for team review
+and the [two-slide outline and eight-minute script](docs/PHASE3_PRESENTATION.md)
+for presentation preparation. The actual slide file, timed laptop rehearsal,
+individual team surveys and final release revision remain team tasks. The full
+current Phase 3 A-F/optional G rubric was not supplied; this review does not
+claim to verify those unseen criteria.
 
 ## Release and report
 
@@ -234,3 +278,17 @@ node --check app/static/app.js
 Local tests exercise the REST protocol, parameters, service guards, measurement
 accounting and transaction SQL. They do not substitute for running the committed
 SQL against BigQuery on the demo laptop.
+
+For isolated browser testing without Cloud jobs, run
+`python3 -m tests.webapp_fixture` and open `http://127.0.0.1:8002`.
+It uses fake data and must not be presented as live BigQuery evidence. The
+[test report](docs/WEBAPP_TEST_REPORT.md) separates fixture checks from live reads
+and the earlier committed-write verification.
+
+On macOS, some python.org installations have no trusted certificate bundle.
+The app uses Python's verified TLS defaults and, only when there are no CA roots
+or explicit `SSL_CERT_FILE`/`SSL_CERT_DIR` settings, loads `/etc/ssl/cert.pem`.
+Hostname and certificate verification remain enabled. If your installation uses
+a custom trust store, configure that store or run its bundled
+`Install Certificates.command`; do not disable TLS verification. After signing
+in or changing Python, retry **Estimate scan** before the demo.

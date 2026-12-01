@@ -25,6 +25,8 @@ class Service:
             raise ValueError("Select a read workload query")
         sql = workload(data.get("design", "before"))[key]["sql"]
         values = data.get("parameters", {})
+        if not isinstance(values, dict):
+            raise ValueError("Query parameters must be a JSON object")
         estimate = client.query(sql, values, dry_run=True)
         if not execute:
             return estimate
