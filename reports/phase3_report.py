@@ -362,4 +362,6 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    # The December retrospective rubric supersedes the earlier technical draft.
+    from .phase3_retrospective import build as build_retrospective
+    build_retrospective()

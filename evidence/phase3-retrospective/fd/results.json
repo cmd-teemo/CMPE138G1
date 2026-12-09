@@ -1,0 +1,51 @@
+[
+  {
+    "name": "fd_checks",
+    "recorded_utc": "2026-12-09T03:21:15.248535+00:00",
+    "job_id": "cmpe138_d73313816f614d62a23146231063b976",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 105699757,
+    "bytes_billed": 105906176,
+    "elapsed_ms": 5134,
+    "slot_ms": 45913,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "candidate_fd": "products: subcategory -> category",
+        "determinant_groups": 1,
+        "violating_groups": 1,
+        "max_distinct_y": 4,
+        "repeated_x_groups": 1
+      },
+      {
+        "candidate_fd": "customers: address_city -> address_state",
+        "determinant_groups": 12883,
+        "violating_groups": 2215,
+        "max_distinct_y": 30,
+        "repeated_x_groups": 11260
+      },
+      {
+        "candidate_fd": "product_images: generation -> ref.version",
+        "determinant_groups": 205,
+        "violating_groups": 0,
+        "max_distinct_y": 1,
+        "repeated_x_groups": 0
+      },
+      {
+        "candidate_fd": "order_items: (order_id,product_id) -> price",
+        "determinant_groups": 4291030,
+        "violating_groups": 19386,
+        "max_distinct_y": 3,
+        "repeated_x_groups": 25857
+      }
+    ],
+    "total_rows": 4,
+    "truncated": false,
+    "sql": "-- AI disclosure: OpenAI Codex drafted the retrospective checks; team review required.\n-- A result with no violations is evidence about this snapshot, not proof of a rule.\n-- SQL NULL is counted explicitly rather than silently ignored by COUNT(DISTINCT).\nWITH subcategories AS (\n  SELECT subcategory AS x, COUNT(*) AS rows_in_group,\n    COUNT(DISTINCT TO_JSON_STRING(STRUCT(category AS y))) AS distinct_y\n  FROM cmpe138_project.products GROUP BY subcategory\n), cities AS (\n  SELECT address_city AS x, COUNT(*) AS rows_in_group,\n    COUNT(DISTINCT TO_JSON_STRING(STRUCT(address_state AS y))) AS distinct_y\n  FROM cmpe138_project.customers GROUP BY address_city\n), line_prices AS (\n  SELECT order_id, product_id, COUNT(*) AS rows_in_group,\n    COUNT(DISTINCT TO_JSON_STRING(STRUCT(price AS y))) AS distinct_y\n  FROM cmpe138_project.order_items GROUP BY order_id, product_id\n), object_versions AS (\n  SELECT generation AS x, COUNT(*) AS rows_in_group,\n    COUNT(DISTINCT TO_JSON_STRING(STRUCT(ref.version AS y))) AS distinct_y\n  FROM cmpe138_project.product_images GROUP BY generation\n)\nSELECT 'products: subcategory -> category' AS candidate_fd, COUNT(*) AS determinant_groups,\n  COUNTIF(distinct_y > 1) AS violating_groups, MAX(distinct_y) AS max_distinct_y,\n  COUNTIF(rows_in_group > 1) AS repeated_x_groups FROM subcategories\nUNION ALL\nSELECT 'customers: address_city -> address_state', COUNT(*), COUNTIF(distinct_y > 1),\n  MAX(distinct_y), COUNTIF(rows_in_group > 1) FROM cities\nUNION ALL\nSELECT 'order_items: (order_id,product_id) -> price', COUNT(*), COUNTIF(distinct_y > 1),\n  MAX(distinct_y), COUNTIF(rows_in_group > 1) FROM line_prices\nUNION ALL\nSELECT 'product_images: generation -> ref.version', COUNT(*), COUNTIF(distinct_y > 1),\n  MAX(distinct_y), COUNTIF(rows_in_group > 1) FROM object_versions;\n",
+    "estimate_bytes": 105699757,
+    "parameters": {},
+    "sha256": "32fd839f5a4713fea7e5e8ed8ff7bb0b6108130a5490fe295ba3d1a80f20b491"
+  }
+]

@@ -1,0 +1,222 @@
+[
+  {
+    "name": "image_precondition",
+    "recorded_utc": "2026-12-09T03:28:50.937929+00:00",
+    "job_id": "cmpe138_eb2dfcac4d6d434a99b8cae7f6e87723",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 46004,
+    "bytes_billed": 10485760,
+    "elapsed_ms": 174,
+    "slot_ms": 6,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "invalid_rows": 0
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "SELECT COUNTIF(generation IS NULL OR ref IS NULL\n      OR ref.version IS DISTINCT FROM CAST(generation AS STRING)\n      OR ref.uri IS DISTINCT FROM uri) AS invalid_rows FROM cmpe138_project.product_images",
+    "estimate_bytes": 58509,
+    "parameters": {},
+    "sha256": "58576769b90a090c72d6b6c5f387ecf154aa0c1e432652d4a159b19527c6b5eb"
+  },
+  {
+    "name": "build_image_split",
+    "recorded_utc": "2026-12-09T03:29:01.140775+00:00",
+    "job_id": "cmpe138_5ce8d9b1cd364e75898ac464ddb45c21",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 96163,
+    "bytes_billed": 31457280,
+    "elapsed_ms": 5419,
+    "slot_ms": 3078,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [],
+    "total_rows": 0,
+    "truncated": false,
+    "sql": "-- AI disclosure: OpenAI Codex drafted this isolated decomposition experiment.\n-- No application table is replaced. Nullable/repeated values are preserved.\nCREATE OR REPLACE TABLE cmpe138_project.p3_image_core AS\nSELECT uri, generation, content_type, size, md5_hash, updated,\n  ref.uri AS ref_uri, ref.authorizer AS ref_authorizer, ref.details AS ref_details\nFROM cmpe138_project.product_images;\nCREATE OR REPLACE TABLE cmpe138_project.p3_image_versions AS\nSELECT DISTINCT generation, ref.version AS ref_version\nFROM cmpe138_project.product_images;\nCREATE OR REPLACE TABLE cmpe138_project.p3_image_metadata AS\nSELECT uri, pos, m.name, m.value\nFROM cmpe138_project.product_images, UNNEST(metadata) AS m WITH OFFSET AS pos",
+    "estimate_bytes": 67324,
+    "parameters": {},
+    "sha256": "8538a6f804978bc6622e00a9d94d32422da118278cf6cc4a1c7497a5dc1fad3a"
+  },
+  {
+    "name": "image_multiset_proof",
+    "recorded_utc": "2026-12-09T03:29:06.207331+00:00",
+    "job_id": "cmpe138_b8a4020b204f40b9acc63c0f63445eff",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 172194,
+    "bytes_billed": 41943040,
+    "elapsed_ms": 1148,
+    "slot_ms": 4578,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "original_rows": 205,
+        "reconstructed_rows": 205,
+        "differing_row_groups": 0
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "WITH reconstructed AS (-- AI disclosure: OpenAI Codex drafted the lossless reconstruction query.\nWITH m AS (\n  SELECT uri, ARRAY_AGG(STRUCT(name, value) ORDER BY pos) AS metadata\n  FROM cmpe138_project.p3_image_metadata GROUP BY uri\n)\nSELECT c.uri, c.generation, c.content_type, c.size, c.md5_hash, c.updated,\n  IFNULL(m.metadata, ARRAY<STRUCT<name STRING, value STRING>>[]) AS metadata,\n  STRUCT(c.ref_uri AS uri, v.ref_version AS version,\n         c.ref_authorizer AS authorizer, c.ref_details AS details) AS ref\nFROM cmpe138_project.p3_image_core c\nJOIN cmpe138_project.p3_image_versions v USING (generation)\nLEFT JOIN m ON m.uri = c.uri),\n      a AS (SELECT TO_JSON_STRING(t) AS row_json, COUNT(*) AS n FROM cmpe138_project.product_images t GROUP BY row_json),\n      b AS (SELECT TO_JSON_STRING(t) AS row_json, COUNT(*) AS n FROM reconstructed t GROUP BY row_json)\n      SELECT (SELECT SUM(n) FROM a) AS original_rows, (SELECT SUM(n) FROM b) AS reconstructed_rows,\n      COUNTIF(IFNULL(a.n,0) != IFNULL(b.n,0)) AS differing_row_groups\n      FROM a FULL OUTER JOIN b USING (row_json)",
+    "estimate_bytes": 172194,
+    "parameters": {},
+    "sha256": "bf07befef7b47cc087407ded63897576d8e455fedf35894241502b864e425b7f"
+  },
+  {
+    "name": "q13_before_1",
+    "recorded_utc": "2026-12-09T03:29:10.558032+00:00",
+    "job_id": "cmpe138_6580f0edc95b425bb62f59174b69354a",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 74391,
+    "bytes_billed": 10485760,
+    "elapsed_ms": 167,
+    "slot_ms": 64,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "f0_": 205,
+        "serialized_bytes": 125308
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "SELECT COUNT(*), SUM(BYTE_LENGTH(TO_JSON_STRING(t))) AS serialized_bytes FROM (SELECT * FROM cmpe138_project.product_images) t",
+    "estimate_bytes": 74391,
+    "parameters": {},
+    "sha256": "ceab50b9f0b3d353c8e562acd839bdaf01bb1170f78eeeb93dfdbea802fbf7ba"
+  },
+  {
+    "name": "q13_after_1",
+    "recorded_utc": "2026-12-09T03:29:16.550820+00:00",
+    "job_id": "cmpe138_98ede099c52d47acb27f6290ee7a1609",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 97803,
+    "bytes_billed": 31457280,
+    "elapsed_ms": 581,
+    "slot_ms": 686,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "f0_": 205,
+        "serialized_bytes": 125308
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "SELECT COUNT(*), SUM(BYTE_LENGTH(TO_JSON_STRING(t))) AS serialized_bytes FROM (-- AI disclosure: OpenAI Codex drafted the lossless reconstruction query.\nWITH m AS (\n  SELECT uri, ARRAY_AGG(STRUCT(name, value) ORDER BY pos) AS metadata\n  FROM cmpe138_project.p3_image_metadata GROUP BY uri\n)\nSELECT c.uri, c.generation, c.content_type, c.size, c.md5_hash, c.updated,\n  IFNULL(m.metadata, ARRAY<STRUCT<name STRING, value STRING>>[]) AS metadata,\n  STRUCT(c.ref_uri AS uri, v.ref_version AS version,\n         c.ref_authorizer AS authorizer, c.ref_details AS details) AS ref\nFROM cmpe138_project.p3_image_core c\nJOIN cmpe138_project.p3_image_versions v USING (generation)\nLEFT JOIN m ON m.uri = c.uri) t",
+    "estimate_bytes": 97803,
+    "parameters": {},
+    "sha256": "a2171930f87024a178f616d889a38eb4354df19fc9dfa9f5fc574127d3cb6316"
+  },
+  {
+    "name": "q13_before_2",
+    "recorded_utc": "2026-12-09T03:29:20.736301+00:00",
+    "job_id": "cmpe138_e7265b85a4f94ab2b67acf58b49ac5d7",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 74391,
+    "bytes_billed": 10485760,
+    "elapsed_ms": 709,
+    "slot_ms": 1342,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "f0_": 205,
+        "serialized_bytes": 125308
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "SELECT COUNT(*), SUM(BYTE_LENGTH(TO_JSON_STRING(t))) AS serialized_bytes FROM (SELECT * FROM cmpe138_project.product_images) t",
+    "estimate_bytes": 74391,
+    "parameters": {},
+    "sha256": "ceab50b9f0b3d353c8e562acd839bdaf01bb1170f78eeeb93dfdbea802fbf7ba"
+  },
+  {
+    "name": "q13_after_2",
+    "recorded_utc": "2026-12-09T03:29:24.178530+00:00",
+    "job_id": "cmpe138_01af51d4ce144edcbef9efa4d5aa5725",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 97803,
+    "bytes_billed": 31457280,
+    "elapsed_ms": 506,
+    "slot_ms": 740,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "f0_": 205,
+        "serialized_bytes": 125308
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "SELECT COUNT(*), SUM(BYTE_LENGTH(TO_JSON_STRING(t))) AS serialized_bytes FROM (-- AI disclosure: OpenAI Codex drafted the lossless reconstruction query.\nWITH m AS (\n  SELECT uri, ARRAY_AGG(STRUCT(name, value) ORDER BY pos) AS metadata\n  FROM cmpe138_project.p3_image_metadata GROUP BY uri\n)\nSELECT c.uri, c.generation, c.content_type, c.size, c.md5_hash, c.updated,\n  IFNULL(m.metadata, ARRAY<STRUCT<name STRING, value STRING>>[]) AS metadata,\n  STRUCT(c.ref_uri AS uri, v.ref_version AS version,\n         c.ref_authorizer AS authorizer, c.ref_details AS details) AS ref\nFROM cmpe138_project.p3_image_core c\nJOIN cmpe138_project.p3_image_versions v USING (generation)\nLEFT JOIN m ON m.uri = c.uri) t",
+    "estimate_bytes": 97803,
+    "parameters": {},
+    "sha256": "a2171930f87024a178f616d889a38eb4354df19fc9dfa9f5fc574127d3cb6316"
+  },
+  {
+    "name": "q13_before_3",
+    "recorded_utc": "2026-12-09T03:29:26.912631+00:00",
+    "job_id": "cmpe138_63c6415b00ab4f1a936796820180ecf3",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 74391,
+    "bytes_billed": 10485760,
+    "elapsed_ms": 279,
+    "slot_ms": 60,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "f0_": 205,
+        "serialized_bytes": 125308
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "SELECT COUNT(*), SUM(BYTE_LENGTH(TO_JSON_STRING(t))) AS serialized_bytes FROM (SELECT * FROM cmpe138_project.product_images) t",
+    "estimate_bytes": 74391,
+    "parameters": {},
+    "sha256": "ceab50b9f0b3d353c8e562acd839bdaf01bb1170f78eeeb93dfdbea802fbf7ba"
+  },
+  {
+    "name": "q13_after_3",
+    "recorded_utc": "2026-12-09T03:29:30.768728+00:00",
+    "job_id": "cmpe138_7b0c30f8cad045888cff45b7f2c1eea8",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 97803,
+    "bytes_billed": 31457280,
+    "elapsed_ms": 631,
+    "slot_ms": 769,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "f0_": 205,
+        "serialized_bytes": 125308
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "SELECT COUNT(*), SUM(BYTE_LENGTH(TO_JSON_STRING(t))) AS serialized_bytes FROM (-- AI disclosure: OpenAI Codex drafted the lossless reconstruction query.\nWITH m AS (\n  SELECT uri, ARRAY_AGG(STRUCT(name, value) ORDER BY pos) AS metadata\n  FROM cmpe138_project.p3_image_metadata GROUP BY uri\n)\nSELECT c.uri, c.generation, c.content_type, c.size, c.md5_hash, c.updated,\n  IFNULL(m.metadata, ARRAY<STRUCT<name STRING, value STRING>>[]) AS metadata,\n  STRUCT(c.ref_uri AS uri, v.ref_version AS version,\n         c.ref_authorizer AS authorizer, c.ref_details AS details) AS ref\nFROM cmpe138_project.p3_image_core c\nJOIN cmpe138_project.p3_image_versions v USING (generation)\nLEFT JOIN m ON m.uri = c.uri) t",
+    "estimate_bytes": 97803,
+    "parameters": {},
+    "sha256": "a2171930f87024a178f616d889a38eb4354df19fc9dfa9f5fc574127d3cb6316"
+  }
+]

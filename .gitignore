@@ -15,6 +15,8 @@ evidence/live-benchmark/*
 !evidence/live-benchmark/verification-manifest.json
 !evidence/live-benchmark/q05-before-plan.json
 !evidence/live-benchmark/q05-after-plan.json
+!evidence/phase3-retrospective/
+!evidence/phase3-retrospective/**
 tmp/
 *credentials*.json
 *service-account*.json

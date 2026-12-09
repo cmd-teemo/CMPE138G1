@@ -1,0 +1,76 @@
+{
+  "expected": "Exactly one guarded edit commits; the other aborts or fails the stale-value assertion. Both serial orders with the same stale inputs also commit only once.",
+  "original": {
+    "product_id": 102,
+    "product_name": "Ocean Bites Hairball Remedy",
+    "price": 8.99,
+    "description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem."
+  },
+  "sql_sha256": "bf67127c541d8fb790ad9b36554f545746a750a451d0f5a82476693b4c099719",
+  "inputs": {
+    "product_id": 102,
+    "expected_name": "Ocean Bites Hairball Remedy",
+    "expected_price": 8.99,
+    "expected_description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem.",
+    "new_name": "Ocean Bites Hairball Remedy [G3]",
+    "new_price": 8.99,
+    "new_description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem."
+  },
+  "sessions": [
+    {
+      "session": 1,
+      "submitted_utc": "2026-12-09T03:31:10.375739+00:00",
+      "finished_utc": "2026-12-09T03:31:17.802942+00:00",
+      "job_id": "cmpe138_cdd87d12e21444fea141ef0a7d5c475a",
+      "status": "committed",
+      "result": {
+        "job_id": "cmpe138_cdd87d12e21444fea141ef0a7d5c475a",
+        "project": "elated-lotus-508716-v7",
+        "location": "US",
+        "bytes_processed": 3772466,
+        "bytes_billed": 31457280,
+        "elapsed_ms": 4510,
+        "slot_ms": 1558,
+        "cache_hit": false,
+        "affected_rows": null,
+        "rows": [
+          {
+            "product_id": 102,
+            "product_name": "Ocean Bites Hairball Remedy [G3]",
+            "price": 8.99,
+            "description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem."
+          }
+        ],
+        "total_rows": 1,
+        "truncated": false,
+        "sql": "-- BEGIN TEAM AI DISCLOSURE (report Part E3)\n-- Verified context for that paragraph: this session used OpenAI Codex for application/SQL\n-- repairs, measurement tooling and verification, and report drafting/assembly. Existing\n-- SQL headers disclose the known current Codex assistance. Gemini was used for BigQuery\n-- lookup and tutorials.\n-- END TEAM AI DISCLOSURE\n\n-- AI disclosure: OpenAI Codex drafted optimistic edit protection.\n-- Conflicting transactions surface an error; never blindly retry an old edit.\nBEGIN TRANSACTION;\nASSERT (SELECT COUNT(*) FROM cmpe138_project.products WHERE product_id = @product_id) = 1\n  AS 'Product missing or duplicate key; reload before editing';\nUPDATE cmpe138_project.products\nSET price = @new_price, product_name = @new_name, description = @new_description\nWHERE product_id = @product_id\n  AND price IS NOT DISTINCT FROM @expected_price\n  AND product_name IS NOT DISTINCT FROM @expected_name\n  AND description IS NOT DISTINCT FROM @expected_description;\nASSERT @@row_count = 1 AS 'Product changed since loading; reload and review';\nCOMMIT TRANSACTION;\nSELECT product_id, product_name, price, description\nFROM cmpe138_project.products WHERE product_id = @product_id;\n"
+      }
+    },
+    {
+      "session": 2,
+      "submitted_utc": "2026-12-09T03:31:10.375879+00:00",
+      "finished_utc": "2026-12-09T03:31:13.467233+00:00",
+      "job_id": "cmpe138_3dc57847b9624a8d830734f8a4912e65",
+      "status": "error",
+      "error": "Query error: Transaction is aborted due to concurrent update against table elated-lotus-508716-v7:cmpe138_project.products. Transaction ID: 6b734139-0000-2979-8506-d43a2cc4dc2f. Blocking job: elated-lotus-508716-v7:US.script_job_edb11430c85cab59aee8944b02642f0b_2 under transaction: 6b2c8bea-0000-2552-bb9a-fc41166d33e1. at [13:1] (job cmpe138_3dc57847b9624a8d830734f8a4912e65)"
+    }
+  ],
+  "after": [
+    {
+      "product_id": 102,
+      "product_name": "Ocean Bites Hairball Remedy [G3]",
+      "price": 8.99,
+      "description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem."
+    }
+  ],
+  "serial_stale_followup": "Query error: Product changed since loading; reload and review at [19:1] (job cmpe138_fd73a0251e724ebc85b890dec9f87ae9)",
+  "reset_rows": [
+    {
+      "product_id": 102,
+      "product_name": "Ocean Bites Hairball Remedy",
+      "price": 8.99,
+      "description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem."
+    }
+  ],
+  "reset_matches_original": true
+}

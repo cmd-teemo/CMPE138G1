@@ -10,7 +10,8 @@ from lxml import etree
 import pdfplumber
 from pypdf import PdfReader
 
-from app.queries import blocks, workload, FREQUENCIES
+from app.queries import blocks, FREQUENCIES
+from experiments.baseline import workload
 from .part_c import Evidence, ROOT, number
 
 NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}

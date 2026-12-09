@@ -1,3 +1,10 @@
+# Superseded draft
+
+The current retrospective and executed extra-credit results are in
+[PHASE3_REPORT.md](PHASE3_REPORT.md) and
+[phase3-report.pdf](../output/pdf/phase3-report.pdf). The text below is the
+earlier generic technical draft, retained as historical context only.
+
 # Cymbal Pets Workload Studio
 
 ## Phase 3 technical report | November 30, 2026 review draft

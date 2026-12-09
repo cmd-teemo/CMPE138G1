@@ -1,0 +1,27 @@
+{
+  "pdf": "output/pdf/phase3-report.pdf",
+  "sha256": "670e91b9e2a83172008249805b053fd57802960b51f829ee861d320395358993",
+  "rendered_pages": 16,
+  "visually_inspected_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "defects_found": 0,
+  "method": "All 16 pages re-rendered with Poppler; release-reference pages 1, 10 and 16 re-inspected. Remaining pages are pixel-identical to the previous reviewed render.",
+  "classroom_notation_confirmation": "Pending team review against class slides",
+  "release_tag": "phase-3-report"
+}

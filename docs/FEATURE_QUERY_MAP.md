@@ -13,9 +13,9 @@ statements, guarded product editing, and transactional order removal.
 | Co-purchase candidates | Q05, both workload files | product_id | Other products and distinct shared-order counts | Explore workload, before/after |
 | Category-cohort popularity | Q06, sql/workload.sql | category | Distinct customers and purchased units per product | Explore workload |
 | Overall popularity | Q07, sql/workload.sql | None | Distinct order count per product | Explore workload |
-| Category sales | Q08, sql/workload.sql | None | SUM(item.price) by category under the line-total assumption | Explore workload |
-| Category sales by day | Q09A, sql/workload.sql | category | Date, units, line-total sales | Explore workload |
-| Product sales by day | Q09B, sql/workload.sql | product_id | Date, units, line-total sales | Explore workload |
+| Category sales | Q08, sql/workload.sql | None | SUM(item.quantity * item.price) by category; historical unit price | Explore workload |
+| Category sales by day | Q09A, sql/workload.sql | category | Date, units, quantity-times-unit-price sales | Explore workload |
+| Product sales by day | Q09B, sql/workload.sql | product_id | Date, units, quantity-times-unit-price sales | Explore workload |
 | Remove order lines | Q10A; sql/delete-order.sql in the app | order_id, exact confirmation | Deletes dependent order items | Manage data, combined with Q10B |
 | Remove the order | Q10B; sql/delete-order.sql in the app | Same order/confirmation | Deletes parent in the same transaction | Manage data, combined with Q10A |
 | Remove an unreferenced duplicate | Q10C, sql/workload.sql | new_product_id | Conditional product DELETE | Controlled rollback benchmark; no production UI |

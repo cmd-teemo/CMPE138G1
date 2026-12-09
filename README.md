@@ -10,8 +10,10 @@ Q03 and Q05 run against either the base tables or the Phase 2 summaries.
 **Tuesday, December 1, 2026, from 9:00 AM, ENG 337.** Eight minutes of laptop
 demo plus two minutes of individual questions; no hosting and nothing to upload.
 The demo is worth 60 points: 30 shared team points and 30 individual points.
-The Phase 3 report is due afterward in finals week; its exact deadline is on
-Canvas. Extra credit, including the AI agent, belongs to report Part G.
+The Phase 3 design retrospective is due Thursday, December 10, 2026 at 11:59 PM
+Pacific. The report and executed extra-credit evidence are described in
+[the report audit](docs/PHASE3_REPORT_STATUS.md). The final file is
+[phase3-report.pdf](output/pdf/phase3-report.pdf).
 
 The application supports two distinct proposal changes through **Manage data**:
 correct product information (question 11) and remove an incorrect order together
@@ -31,15 +33,17 @@ create/update tables. Copied data stays in `cmpe138_project`, location `US`.
 ```bash
 git clone https://github.com/cmd-teemo/CMPE138G1.git
 cd CMPE138G1
-git switch codex/phase3-requirements
+git checkout phase-3-report
 gcloud auth login
 ```
 
-These commands select the Phase 3 review branch, which includes the November 30
-application fixes and technical-report draft. For the archived application and
-measurement baseline, use `git checkout phase-3`; for the revised Phase 2 report,
-use `git checkout phase-2-redo`. Neither archived tag contains the newer branch
-fixes. The presentation/rehearsal and final submission checklist remain in
+These commands select the Phase 3 report/agent release. The development branch
+is `codex/phase3-requirements`. `phase-3` points to the
+December 1 demo release, commit `6d00842`; `phase-2-redo` points to the corrected
+Phase 2 baseline, `67f6393`. The original November 25 application/measurement
+release is preserved at `archive/phase-3-2026-11-25`. December 8 report/agent work
+is released separately as `phase-3-report`; do not move the demo tag.
+The presentation/rehearsal and final submission checklist remain in
 [the work split](docs/PHASE3_WORK_SPLIT.md).
 
 Choose the actual project **ID**, not its display name. The app requires an
@@ -68,6 +72,26 @@ November 30; see [the webapp test report](docs/WEBAPP_TEST_REPORT.md).
 For this team's project, start with
 `python3 -m app --project elated-lotus-508716-v7`.
 See [observations, measured results, and saved evidence](docs/LIVE_VERIFICATION.md).
+
+## Phase 3 report and MCP agent
+
+The updated [design retrospective](output/pdf/phase3-report.pdf) includes the ER
+diagram, dependencies/closures, normal forms, priced design change, concurrency,
+team/system diagram and executed extra-credit evidence. See
+[the report status and remaining review](docs/PHASE3_REPORT_STATUS.md).
+
+The optional agent uses Gemini on **Vertex AI**, the same Cloud project as the
+dataset, and **Application Default Credentials**. Its local MCP server exposes
+three fixed read tools and accepts no SQL. The live report transcript uses public
+catalog rows. [Agent setup, commands, metrics and billing follow-up](agent/README.md).
+
+```bash
+gcloud auth application-default login
+python3 -m agent --project elated-lotus-508716-v7 --question 'Find Toys below 50 dollars.'
+```
+
+The demo tag remains `phase-3`; the report and agent release is
+`phase-3-report`. Rebuilding the PDF uses saved evidence and submits no Cloud jobs.
 
 ## Seed / reset and verify
 
@@ -138,10 +162,15 @@ the app's protected change flows.
 
 The reconstructed baseline follows the report's semantics: category/budget Q02
 with LIMIT 20, purchase-history Q03, AVG brand ratings, no NULL animal-type filter,
-and line-total `SUM(price)` revenue. Q09A is category; Q09B is product. The exact
+and, originally, line-total `SUM(price)` revenue. On December 8 the team confirmed
+that `order_items.price` is a **unit price**, so current Q08/Q09A/Q09B use
+`SUM(quantity * price)`. New measurements are kept in
+`evidence/phase3-retrospective/revenue/`, separate from the original benchmark.
+Q09A is category; Q09B is product. The exact
 historical measured job SQL was not supplied. Rerun these new statements: old
-byte counts cannot be presented as their measured results. Confirm the team's
-line-total interpretation against source documentation/data before revenue claims.
+byte counts cannot be presented as their measured results. Report generators for
+the historical Phase 2 results compare the manifest SQL with an independent
+`phase-2-redo` SQL archive, rather than assigning those results to changed statements.
 
 ## Make a change
 

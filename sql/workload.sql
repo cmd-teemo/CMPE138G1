@@ -9,7 +9,10 @@
 -- report and original workload. These are NEW reproducible baselines; rerun them.
 -- Historical job SQL was not supplied, so historical byte counts are not claimed.
 -- Named parameters are supplied by: python3 -m app workload --project PROJECT --id Q01
--- Q08/Q09 use price as the line total, following the team's Phase 2 interpretation.
+-- Phase 3 correction: the team confirmed price is UNIT price on December 8, 2026.
+-- Q08/Q09 therefore multiply quantity by price. The historical measured SQL is
+-- preserved verbatim in evidence/live-benchmark/verification-manifest.json;
+-- its line-total interpretation and numbers are not claimed for these statements.
 
 -- Q01 | Customer purchase history
 SELECT c.customer_id, o.order_id, o.order_date, o.store_id,
@@ -89,14 +92,14 @@ GROUP BY p.product_id, p.product_name, p.brand, p.category
 ORDER BY number_of_orders DESC, p.product_id;
 
 -- Q08 | Sales by product category
-SELECT p.category, SUM(i.price) AS total_sales
+SELECT p.category, SUM(i.quantity * i.price) AS total_sales
 FROM cmpe138_project.order_items AS i
 JOIN cmpe138_project.products AS p ON p.product_id = i.product_id
 GROUP BY p.category
 ORDER BY total_sales DESC, p.category;
 
 -- Q09A | Category sales by day
-SELECT o.order_date, SUM(i.quantity) AS units_sold, SUM(i.price) AS total_sales
+SELECT o.order_date, SUM(i.quantity) AS units_sold, SUM(i.quantity * i.price) AS total_sales
 FROM cmpe138_project.orders AS o
 JOIN cmpe138_project.order_items AS i ON i.order_id = o.order_id
 JOIN cmpe138_project.products AS p ON p.product_id = i.product_id
@@ -105,7 +108,7 @@ GROUP BY o.order_date
 ORDER BY o.order_date;
 
 -- Q09B | Product sales by day
-SELECT o.order_date, SUM(i.quantity) AS units_sold, SUM(i.price) AS total_sales
+SELECT o.order_date, SUM(i.quantity) AS units_sold, SUM(i.quantity * i.price) AS total_sales
 FROM cmpe138_project.orders AS o
 JOIN cmpe138_project.order_items AS i ON i.order_id = o.order_id
 JOIN cmpe138_project.products AS p ON p.product_id = i.product_id
