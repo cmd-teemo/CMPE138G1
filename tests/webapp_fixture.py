@@ -1,6 +1,9 @@
 """Local UI fixture server. Never contacts BigQuery or produces report evidence."""
 import argparse
 import time
+import json
+from pathlib import Path
+import re
 
 from app.bigquery import BigQueryError
 from app.server import create_server
@@ -13,7 +16,13 @@ class FixtureService:
                             "price": 12.5, "description": "Local fixture only"}
 
     def config(self):
-        return {**Service().config(), "project": "ui-fixture-project"}
+        return {**Service().config(), "project": "ui-fixture-project", "fixture": True}
+
+    def connections(self):
+        return {"project":"ui-fixture-project","baseline_reference":"phase-3 / 6d00842 (fixture)",
+                "authentication":"Fixture only; no credentials used", "ok":True,
+                "checks":[{"service":name,"ok":True,"detail":"Fixture only; no Cloud request was submitted."}
+                          for name in ("BigQuery","Vertex AI")]}
 
     def query(self, data, execute=False):
         time.sleep(1)
@@ -46,6 +55,41 @@ class FixtureService:
 
     def configured(self):
         return self
+
+    def chat(self, data, emit=None):
+        # Synthetic timings/job IDs; never use these outputs as Cloud evidence.
+        from app.agent_chat import validate
+        question,history=validate(data)
+        emit=emit or (lambda *args:None)
+        emit("connected",{"protocol":"2025-11-25","tools":["catalog_by_budget","frequently_bought_together"]})
+        time.sleep(.15)
+        if "error" in question.lower():raise RuntimeError("Fixture Vertex connection error; no Cloud request submitted")
+        if "clarify" in question.lower():
+            return {"test_fixture":True,"status":"no_tool_selected","context_turns":len(history),"elapsed_ms":300,
+                    "answer":"Which category and budget would you like?", "mcp_events":[]}
+        pairs="102" in question
+        tool="frequently_bought_together" if pairs else "catalog_by_budget"
+        numbers=re.findall(r'\d+',question)
+        budget=int(numbers[-1]) if numbers else 50
+        args={"product_id":102} if pairs else {"category":"Toys","budget":budget}
+        emit("tool_selected",{"name":tool,"arguments":args});time.sleep(.2)
+        source=Path(__file__).resolve().parents[1]/"evidence/phase3-retrospective/agent/catalog.json"
+        rows=json.loads(source.read_text())["tool_result"]["structuredContent"]["rows"]
+        rows[0]["product_name"]="Fixture <script>alert('x')</script>"
+        if pairs:
+            rows=[{k:r[k] for k in ("product_id","product_name","brand","category")} | {"orders_purchased_together":12-i*2} for i,r in enumerate(rows)]
+        else:rows=[r for r in rows if r["price"]<=budget]
+        if "empty" in question.lower():rows=[]
+        p={"test_fixture":True,"tool":tool,"query_id":"Q05" if pairs else "Q02","parameters":args,
+           "rows":rows,"total_rows":len(rows),"truncated":False,"job_id":"ui_fixture_only",
+           "project":"ui-fixture-project","location":"US","estimate_bytes":75421,
+           "bytes_processed":75421,"bytes_billed":10485760,"elapsed_ms":217,"cache_hit":False}
+        emit("tool_result",p);time.sleep(.3)
+        return {"test_fixture":True,"question":question,"project":"ui-fixture-project","model_endpoint":"fixture://no-live-model",
+                "status":"complete","answer":{"answer":"Fixture answer based on the displayed rows. No Cloud calls were made.",
+                "product_ids":[r["product_id"] for r in rows]},"selected_tool":{"name":tool,"args":args},
+                "tool_result":{"structuredContent":p},"context_turns":len(history),"elapsed_ms":900,
+                "grounding_check":{"passes":True},"mcp_events":[{"fixture":True}]}
 
     def table_details(self):
         return [{"table": "products", "rows": "205", "logical_bytes": "3703390"}]

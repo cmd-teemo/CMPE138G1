@@ -26,7 +26,7 @@ async function task(message, action) {
   status(message,false,true);
   try {await action(); status('Complete. Results are ready.');}
   catch(e){status(e.message,true);}
-  finally {pending=false;controls.forEach((control,index)=>control.disabled=states[index]);syncQueryControls();}
+  finally {pending=false;controls.forEach((control,index)=>control.disabled=states[index]);syncQueryControls();window.syncAgentControls?.();}
 }
 function table(rows) {
   const container=document.createElement('div');container.className='table-scroll';
@@ -50,6 +50,7 @@ function output(id, result) {
 document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.panel));
   document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n===b));
+  history.replaceState(null,'','#'+b.dataset.panel);
 });
 function queryData(){return {id:$('query-id').value,design:$('design').value,parameters:{customer_id:$('customer').value,product_id:$('product').value,category:$('category').value,budget:$('budget').value}};}
 function querySignature(){return JSON.stringify(queryData());}
@@ -107,4 +108,4 @@ $('delete-form').onsubmit=e=>{e.preventDefault();task('Deleting order items and 
 $('load-tables').onclick=()=>task('Reading live table counts and logical sizes…',async()=>{const r=await api('tables');$('tables').replaceChildren(table(r.tables));});
 $('refresh').onclick=()=>task('Rebuilding both summary tables. This can take a minute…',async()=>{clearQuery();output('maintenance-result',await api('refresh'));});
 $('reset-form').onsubmit=e=>{e.preventDefault();task('Restoring the source snapshot, rebuilding summaries, and checking integrity…',async()=>{clearQuery();loadedProduct=null;$('edit-form').classList.add('hidden');const r=await api('reset',{confirmation:$('reset-confirm').value});output('maintenance-result',r);$('reset-confirm').value='';if(!r.checks_passed)throw new Error('Integrity checks failed. Inspect the reset results.');});};
-fetch('/api/config').then(r=>r.json()).then(c=>{config=c;$('project-label').textContent=c.project?`${c.project} · US`:'Project not configured';$('setup').classList.toggle('hidden',!!c.project);$('reset-target').textContent=`${c.project||'YOUR_PROJECT_ID'}.cmpe138_project`;c.queries.forEach(q=>{const option=document.createElement('option');option.value=q.id;option.textContent=`${q.id} · ${q.title}`;$('query-id').append(option);});$('query-id').value='Q05';}).catch(e=>status(e.message,true));
+fetch('/api/config').then(r=>r.json()).then(c=>{config=c;$('project-label').textContent=c.project?`${c.project} · US`:'Project not configured';$('setup').classList.toggle('hidden',!!c.project);$('fixture-banner').classList.toggle('hidden',!c.fixture);$('reset-target').textContent=`${c.project||'YOUR_PROJECT_ID'}.cmpe138_project`;c.queries.forEach(q=>{const option=document.createElement('option');option.value=q.id;option.textContent=`${q.id} · ${q.title}`;$('query-id').append(option);});$('query-id').value='Q05';window.syncAgentControls?.();}).catch(e=>status(e.message,true));

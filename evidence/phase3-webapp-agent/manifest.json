@@ -1,0 +1,14 @@
+{
+  "recorded_local_date": "2026-12-08",
+  "timezone": "US/Pacific",
+  "project": "elated-lotus-508716-v7",
+  "baseline_tag": "phase-3",
+  "baseline_commit": "6d0084278186e31fa1fe2d67d4e2280b8a871a4a",
+  "scope": "Live browser chat and explicit Cloud check; public catalog and aggregate product co-purchase data only. Separate from historical report evidence.",
+  "files": {
+    "connections.json": "544f86e306990e129835c5109f8cfa0698023e890dcffcb092d9beab17daf7ad",
+    "catalog.json": "e3f702b98b9ca9585ab24c4d3130d960ac111cb927f04ec05e5217a16ac9a894",
+    "catalog-followup.json": "8408110261fdf66acb30d031a4ec207a217af12703c5cace93cb59098d17379c",
+    "copurchase.json": "4c2fd2ff40fcd485ad5dabce0a7f09a75ab34314dc3cdd6ec0c1925f0bfcae1e"
+  }
+}

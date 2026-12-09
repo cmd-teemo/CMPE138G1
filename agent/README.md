@@ -1,5 +1,23 @@
 # Fixed-query MCP agent
 
+## Web chat in the development app
+
+The working development app includes an **Agent chat** tab. Start with
+`python3 -m app --project elated-lotus-508716-v7` and open
+<http://127.0.0.1:8000/#agent>. Chat streams actual MCP selection and query rows
+before the final answer. It supports bounded follow-ups, query evidence for each
+turn, bar charts, price/rating scatter plots, product inspection, CSV/SVG/JSON
+exports and an independent Cloud connection check. Conversations stay in tab
+memory; at most four previous exchanges (12,000 characters total including the
+new question) can be submitted as context. New chat/reload clears the history.
+The server serializes agent requests and closes each MCP subprocess when done.
+
+The `phase-3-report` tag preserves the originally verified CLI/report release;
+the development web integration is separate. [Connection troubleshooting and
+the phase-3 baseline](../docs/CLOUD_CONNECTIONS.md).
+
+## Command-line agent
+
 The laptop host connects Gemini 3.8 Flash on Vertex AI to a local MCP stdio
 server. Both Cloud services use `elated-lotus-508716-v7`; BigQuery is in US and
 the verified model endpoint is global. Python 3.10+ and Google Cloud CLI are

@@ -34,7 +34,8 @@ create/update tables. Copied data stays in `cmpe138_project`, location `US`.
 git clone https://github.com/cmd-teemo/CMPE138G1.git
 cd CMPE138G1
 git checkout phase-3-report
-gcloud auth login
+gcloud auth application-default login
+gcloud auth application-default set-quota-project elated-lotus-508716-v7
 ```
 
 These commands select the Phase 3 report/agent release. The development branch
@@ -48,8 +49,11 @@ The presentation/rehearsal and final submission checklist remain in
 
 Choose the actual project **ID**, not its display name. The app requires an
 explicit project rather than silently using the current `gcloud` project.
-Authentication uses the active `gcloud` account, falling back to Application
-Default Credentials. Tokens stay in memory and never enter the repository.
+The current development webapp prefers Application Default Credentials so its
+workload and MCP agent use the same login. Workload queries retain the `phase-3`
+client's regular `gcloud` login fallback; the agent requires ADC. Tokens stay in
+memory and never enter the repository. The quota-project example above is this
+team's project; replace it if using your own project.
 An internet connection is required for BigQuery; the database is not copied offline.
 
 ## Start with one command
@@ -92,6 +96,42 @@ python3 -m agent --project elated-lotus-508716-v7 --question 'Find Toys below 50
 
 The demo tag remains `phase-3`; the report and agent release is
 `phase-3-report`. Rebuilding the PDF uses saved evidence and submits no Cloud jobs.
+
+### Agent chat and charts in the development webapp
+
+The current `codex/phase3-requirements` working version adds **Agent chat** to the
+same local application. The published `phase-3` demo tag and `phase-3-report`
+report tag remain historical releases. Start the development checkout with the
+usual command and open [Agent chat](http://127.0.0.1:8000/#agent):
+
+```bash
+python3 -m app --project elated-lotus-508716-v7
+```
+
+The chat additions described here are on `codex/phase3-requirements`. To use
+them after cloning, run `git switch codex/phase3-requirements`; switching to
+either published tag loads that release's older interface.
+
+Ask a question such as “Find Toys costing at most 10 dollars.” The selected MCP
+tool/arguments, BigQuery results and answer stream into the page. Follow up with
+“Make the budget at most 5 dollars instead.” The last four completed exchanges
+can be included as bounded context. **New chat** clears it; reload also clears
+chat. The server does not save conversations.
+
+- Compare returned prices, ratings or shared-order counts with bar charts.
+- Switch to **Price vs. rating** when both columns are available. Numbered
+  points group identical values; select again to cycle the grouped products.
+- Select a chart mark or **Inspect** in the table for full product details.
+- Export the displayed rows as CSV, save the chart as SVG, or save the complete
+  MCP transcript as JSON. Charts and summaries cover the returned preview only.
+- Use **View query & chart** on an earlier answer to inspect that turn's evidence.
+
+**Check Cloud connections** independently tests BigQuery and Vertex using ADC.
+It makes a BigQuery dry run and a small Vertex text request. It names
+`phase-3 / 6d00842` as the connection-code baseline and shows actionable errors.
+See [the connection reference and fixes](docs/CLOUD_CONNECTIONS.md).
+Read [the chat verification record](docs/AGENT_WEBAPP_TEST_REPORT.md) for the live
+job IDs, timings, browser checks and current limitations.
 
 ## Seed / reset and verify
 

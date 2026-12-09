@@ -1,12 +1,16 @@
 """Operations exposed to the local UI. SQL is selected here, never supplied by a browser."""
 from .bigquery import Client
 from .queries import SQL, READS, blocks, workload
+import threading
+from .agent_chat import AgentBusy, chat
+from .connections import check as check_connections
 
 
 class Service:
     def __init__(self, project=None):
         self.project = project
         self.client = Client(project) if project else None
+        self.agent_lock = threading.Lock()
 
     def configured(self):
         if self.client is None:
@@ -31,6 +35,24 @@ class Service:
         if not execute:
             return estimate
         return {**client.query(sql, values, label=key.lower()), **estimate}
+
+    def chat(self, data, emit=None):
+        self.configured()
+        if not self.agent_lock.acquire(blocking=False):
+            raise AgentBusy("Another agent question is running. Wait for its answer, then retry.")
+        try:
+            return chat(self.project, data, emit=emit)
+        finally:
+            self.agent_lock.release()
+
+    def connections(self):
+        self.configured()
+        if not self.agent_lock.acquire(blocking=False):
+            raise AgentBusy("An agent request or connection check is already running. Wait, then retry.")
+        try:
+            return check_connections(self.project)
+        finally:
+            self.agent_lock.release()
 
     def refresh(self):
         client = self.configured()

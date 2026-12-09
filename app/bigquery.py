@@ -67,8 +67,8 @@ class Client:
             if self._token and time.monotonic() < self._expires:
                 return self._token
             for command in (
-                ["gcloud", "auth", "print-access-token", "--quiet"],
                 ["gcloud", "auth", "application-default", "print-access-token", "--quiet"],
+                ["gcloud", "auth", "print-access-token", "--quiet"],
             ):
                 try:
                     proc = subprocess.run(command, capture_output=True, text=True, timeout=30)
@@ -80,7 +80,7 @@ class Client:
                     self._token = proc.stdout.strip()
                     self._expires = time.monotonic() + 2400
                     return self._token
-            raise BigQueryError("No usable Google Cloud login. Run gcloud auth login in a terminal, then retry")
+            raise BigQueryError("No usable Google Cloud login. Run gcloud auth application-default login in a terminal, then retry. The MCP agent requires ADC; gcloud auth login alone is not enough for it.")
 
     def request(self, path, body=None, method=None):
         url = "https://bigquery.googleapis.com/bigquery/v2/projects/" + quote(self.project, safe="") + path

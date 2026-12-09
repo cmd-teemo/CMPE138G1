@@ -1,16 +1,17 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cymbal Pets · Workload Studio</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cymbal Pets · Workload Studio</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script><script src="/agent.js" defer></script></head>
 <body>
 <aside>
   <a class="brand" href="/" aria-label="Cymbal Pets home"><span class="mark">C</span><span>cymbal<span class="brand-light">pets</span><small>WORKLOAD STUDIO</small></span></a>
   <p class="nav-label">WORKSPACE</p>
-  <nav aria-label="Main navigation"><button class="nav active" data-panel="explore">01 <span>Explore workload</span></button><button class="nav" data-panel="changes">02 <span>Manage data</span></button><button class="nav" data-panel="schema">03 <span>Schema & reset</span></button></nav>
+  <nav aria-label="Main navigation"><button class="nav active" data-panel="explore">01 <span>Explore workload</span></button><button class="nav" data-panel="changes">02 <span>Manage data</span></button><button class="nav" data-panel="schema">03 <span>Schema & reset</span></button><button class="nav" data-panel="agent">04 <span>Agent chat</span></button></nav>
   <div class="side-bottom"><span class="pill">PHASE 3</span><p>Pet product analytics<br>CMPE 138 · Group 1</p><small>Live queries run in BigQuery.<br>Result caching is disabled.</small></div>
 </aside>
 <main>
   <header><span>CYMBAL PETS / ANALYTICS</span><span class="connection"><i></i><span id="project-label">Reading configuration…</span></span></header>
-  <div id="setup" class="notice hidden">Start with <code>python3 -m app --project YOUR_PROJECT_ID</code>, then sign in with <code>gcloud auth login</code>.</div>
+  <div id="setup" class="notice hidden">Start with <code>python3 -m app --project YOUR_PROJECT_ID</code>, then sign in with <code>gcloud auth application-default login</code>.</div>
+  <div id="fixture-banner" class="notice hidden">TEST FIXTURES ONLY · This instance never contacts Google Cloud. Its answers, job IDs and metrics are test data.</div>
   <section id="explore" class="panel">
     <div class="intro"><p class="eyebrow">UNDERSTAND YOUR WORKLOAD</p><h1>From orders to insight.</h1><p>Explore purchase history and product recommendations.<br>See what each query reads, then compare the tuned design.</p></div>
     <div class="workspace">
@@ -30,6 +31,37 @@
       </div>
     </div>
     <div class="explanation"><span>HOW THE TUNING WORKS</span><p><b>Q03</b> reads customer purchase profiles. <b>Q05</b> reads directed product pairs. Both move historical joins into a measured refresh; other queries keep their base-table design.</p></div>
+  </section>
+  <section id="agent" class="panel hidden" aria-labelledby="agent-heading">
+    <div class="intro agent-intro"><div><p class="eyebrow">AN ANSWER YOU CAN INSPECT</p><h1 id="agent-heading">Ask. See. Understand.</h1><p>Ask about the catalog or product recommendations.<br>Follow the selected query, explore its rows, and see what supports the answer.</p></div><span class="agent-model">GEMINI · VERTEX AI · MCP</span></div>
+    <div class="agent-connection-tools"><button id="agent-check-connections" class="secondary" type="button">Check Cloud connections</button><p class="hint">Checks BigQuery access and makes a small Vertex AI test request using ADC.</p></div>
+    <div id="agent-connections" class="card connection-results hidden" aria-live="polite"></div>
+    <div class="agent-workspace">
+      <section class="card chat-shell" aria-labelledby="chat-heading">
+        <div class="card-top"><div><span class="step">YOUR CONVERSATION</span><h2 id="chat-heading">Cymbal assistant</h2></div><button class="secondary" id="agent-clear" type="button">New chat</button></div>
+        <div id="agent-chat-log" class="chat-log" role="log" aria-label="Conversation" aria-live="polite">
+          <div id="agent-welcome" class="chat-welcome"><span class="empty-icon">✦</span><h3>A question, with evidence.</h3><p>Compare products, set a budget, or find products often bought together. Ask a follow-up to refine your search.</p></div>
+        </div>
+        <div class="agent-suggestions" aria-label="Example questions"><button class="prompt-chip" type="button" data-question="Find in-stock Toys products costing at most 10 dollars.">Toys for $10 or less</button><button class="prompt-chip" type="button" data-question="Which products are frequently bought together with product 102?">Bought with product 102</button></div>
+        <form id="agent-form" class="chat-composer"><label for="agent-question">Ask a question</label><textarea id="agent-question" rows="3" maxlength="2000" required placeholder="Find in-stock Toys products costing at most $10…"></textarea><div class="composer-bottom"><span class="hint">Read queries · up to 5 products<br>Enter to send · Shift+Enter for a new line</span><button class="primary" id="agent-send" type="submit" disabled>Ask assistant <span>↗</span></button></div></form>
+        <p class="chat-privacy">Recent conversation is sent with follow-ups. Chat stays in this tab and clears on reload. Cloud usage applies.</p>
+      </section>
+      <div class="agent-insights">
+        <section class="card agent-evidence" aria-labelledby="agent-evidence-heading"><div class="card-top"><div><span class="step">FOLLOW THE ANSWER</span><h2 id="agent-evidence-heading">Query evidence</h2></div><span id="agent-state" class="tag">READY</span></div>
+          <ol id="agent-pipeline" class="agent-pipeline" aria-label="Agent progress"><li>Connect MCP</li><li>Select tool</li><li>Query BigQuery</li><li>Answer</li></ol>
+          <div class="agent-tool"><div class="tool-heading"><span class="step">SELECTED TOOL</span><span id="agent-context" class="hint">Each question uses a fixed team query.</span></div><strong id="agent-tool-name">Waiting for your question</strong><pre id="agent-tool-args" class="hidden"></pre><p id="agent-turn-label" class="hint">Tool selection and parameters appear here before the query finishes.</p></div>
+        </section>
+        <div id="agent-metrics" class="metrics agent-metrics hidden"><div class="metric"><span>PROCESSED</span><strong id="agent-processed">—</strong><small id="agent-estimate"></small></div><div class="metric"><span>BIGQUERY TIME</span><strong id="agent-query-time">—</strong><small id="agent-billed"></small></div><div class="metric"><span>WHOLE REQUEST</span><strong id="agent-total-time">—</strong><small id="agent-grounding">Waiting for answer</small></div></div>
+        <section id="agent-visuals" class="card agent-visuals hidden" aria-labelledby="agent-chart-heading"><div class="card-top"><div><span class="step">EXPLORE THE RETURNED PRODUCTS</span><h2 id="agent-chart-heading">Make the comparison visible.</h2></div><button id="agent-export-chart" class="secondary" type="button">Save chart</button></div>
+          <div class="chart-controls"><div><label for="agent-chart-type">Chart</label><select id="agent-chart-type"><option value="bar">Bar comparison</option><option value="scatter">Price vs. rating</option></select></div><div><label for="agent-chart-metric">Compare</label><select id="agent-chart-metric"></select></div></div>
+          <div id="agent-chart" class="agent-chart"></div><p id="agent-chart-note" class="hint chart-note"></p>
+          <div id="agent-row-summary" class="agent-row-summary"></div>
+          <div id="agent-product-detail" class="product-detail"><p class="hint">Select a bar, point, or table row to inspect a product.</p></div>
+        </section>
+        <section id="agent-data" class="card agent-data hidden" aria-labelledby="agent-data-heading"><div class="card-top"><div><span class="step">BIGQUERY RESULTS</span><h2 id="agent-data-heading">The rows behind the answer</h2></div><button id="agent-export-csv" class="secondary" type="button">Export CSV</button></div><p id="agent-row-count" class="agent-result-note"></p><div id="agent-result-table"></div><div class="agent-data-links"><a id="agent-job-link" target="_blank" rel="noopener">Open BigQuery job ↗</a><button id="agent-export-json" class="secondary" type="button" disabled>Save transcript</button></div><details class="agent-transcript"><summary>Inspect the MCP transcript</summary><pre id="agent-transcript"></pre></details></section>
+        <div id="agent-empty-evidence" class="agent-empty-evidence"><span class="empty-icon">↗</span><h3>From a question to its source.</h3><p>Your answer, selected tool, query results and charts will stay connected.<br>Only returned rows are visualized; the charts do not describe the full catalog.</p></div>
+      </div>
+    </div>
   </section>
   <section id="changes" class="panel hidden">
     <div class="intro"><p class="eyebrow">MAKE A CHANGE</p><h1>Keep the catalog current.</h1><p>Changes commit to your selected project. Load a product before editing it.</p></div>

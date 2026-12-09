@@ -39,6 +39,15 @@ def cloud_json(client, url, body=None):
             message = json.loads(exc.read())["error"]["message"]
         except (ValueError, KeyError):
             message = f"Cloud HTTP {exc.code}"
+        if exc.code == 401:
+            client._expires = 0
+            message = "Cloud authentication expired. Run gcloud auth application-default login, then retry. " + message
+        elif "aiplatform.googleapis.com" in url and exc.code == 403:
+            message = ("Vertex AI access denied. Check that aiplatform.googleapis.com is enabled, "
+                       "the ADC account has Vertex AI access, and billing is linked to this project. " + message)
+        elif "aiplatform.googleapis.com" in url and exc.code == 404:
+            message = ("Vertex model or endpoint unavailable. This app uses gemini-3.8-flash at global; "
+                       "the older gemini-2.5-flash endpoint is retired. " + message)
         raise RuntimeError(message) from exc
     except (URLError, TimeoutError) as exc:
         raise RuntimeError("Cloud request failed; check network and project access") from exc

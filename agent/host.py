@@ -109,13 +109,21 @@ class Vertex:
         return response, round((time.monotonic() - started) * 1000)
 
 
-def run(project, question, vertex, mcp):
+def run(project, question, vertex, mcp, *, history=None, emit=None):
     started = time.monotonic()
     transcript = {"recorded_utc": datetime.now(timezone.utc).isoformat(), "project": project,
                   "authentication": "Application Default Credentials; no API key",
                   "question": question, "model_endpoint": vertex.url, "model_turns": []}
+    notify = emit or (lambda event, value: None)
     tools = mcp.start()
-    contents = [{"role": "user", "parts": [{"text": question}]}]
+    notify("connected", {"protocol": PROTOCOL, "tools": [t["name"] for t in tools]})
+    contents = []
+    for exchange in history or []:
+        contents.extend([{"role": "user", "parts": [{"text": exchange["question"]}]},
+                         {"role": "model", "parts": [{"text": exchange["answer"]}]}])
+    contents.append({"role": "user", "parts": [{"text": question}]})
+    transcript["context_turns"] = len(history or [])
+    notify("thinking", {"message": "Choosing a query and its parameters"})
     response, ms = vertex.generate(contents, tools)
     transcript["model_turns"].append({"elapsed_ms": ms, "response": response})
     content = response.get("candidates", [{}])[0].get("content", {})
@@ -127,11 +135,13 @@ def run(project, question, vertex, mcp):
         transcript.update({"status": "rejected_multiple_calls", "answer": "Ask one database question at a time."})
     else:
         call = calls[0]
+        notify("tool_selected", {"name": call["name"], "arguments": call.get("args", {})})
         tool_result = mcp.request("tools/call", {"name": call["name"], "arguments": call.get("args", {})})
         transcript.update({"selected_tool": call, "tool_result": tool_result})
         if tool_result.get("isError"):
             transcript.update({"status": "tool_error", "answer": tool_result["content"][0]["text"]})
         else:
+            notify("tool_result", tool_result["structuredContent"])
             contents += [content, {"role": "user", "parts": [{"functionResponse": {
                 "name": call["name"], "response": tool_result["structuredContent"]}}]}]
             response, ms = vertex.generate(contents, tools, final=True)

@@ -8,6 +8,8 @@ output/pdf/CMPE138-Phase2-PartC-corrected.pdf
 evidence/*
 !evidence/release-seed-verification.json
 !evidence/phase3-webapp-checks.json
+!evidence/phase3-webapp-agent/
+!evidence/phase3-webapp-agent/**
 !evidence/live-benchmark/
 evidence/live-benchmark/*
 !evidence/live-benchmark/measurements.csv
