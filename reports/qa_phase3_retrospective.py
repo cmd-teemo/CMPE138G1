@@ -18,13 +18,15 @@ def audit():
     pdf=ROOT/"output/pdf/phase3-report.pdf"
     reader=PdfReader(pdf)
     pages=[p.extract_text() for p in reader.pages]
-    assert len(pages)==16
+    assert len(pages)==17
     assert "phase-3 / 6d00842" in pages[0] and "phase-2-redo / 67f6393" in pages[0]
     assert "phase-3-report" in pages[0] and "Post-demo report, MCP agent" in pages[0]
     assert "not yet created or pushed" not in pages[0]
     assert "640,900" in pages[4] and "19,386" in pages[4]
-    for i in range(1,6):
-        assert f"Part G{i}." in pages[9+i]
+    # G1 spans two pages (Q02 and Q05 transcripts); G2-G5 follow one page later.
+    assert "Part G1." in pages[10]
+    for i in range(2,6):
+        assert f"Part G{i}." in pages[10+i]
     for name in ("customers","orders","order_items","products","product_images",
                  "product_manuals","pc_product_pairs","pc_customer_profiles"):
         assert name in pages[1] and name in pages[2] and name in pages[3] and name in pages[5]
@@ -49,7 +51,7 @@ def audit():
     conc=json.loads((base/"concurrency/concurrency.json").read_text())
     assert conc["reset_matches_original"] and conc["reset_rows"]==[conc["original"]]
     assert sorted(s["status"] for s in conc["sessions"])==["committed","error"]
-    assert all(s["job_id"] in pages[12] for s in conc["sessions"])
+    assert all(s["job_id"] in pages[13] for s in conc["sessions"])
     agent=json.loads((base/"agent/catalog.json").read_text())
     assert agent["status"]=="complete" and agent["grounding_check"]["passes"]
     assert agent["selected_tool"]["name"]=="catalog_by_budget"
@@ -57,6 +59,16 @@ def audit():
     assert "aiplatform.googleapis.com/v1/projects/elated-lotus-508716-v7/" in agent["model_endpoint"]
     assert agent["question"] in " ".join(pages[10].split())
     assert " ".join(agent["answer"]["answer"].split()) in " ".join(pages[10].split())
+    copurchase=json.loads((ROOT/"evidence/phase3-webapp-agent/copurchase.json").read_text())
+    manifest=json.loads((ROOT/"evidence/phase3-webapp-agent/manifest.json").read_text())
+    assert hashlib.sha256((ROOT/"evidence/phase3-webapp-agent/copurchase.json").read_bytes()).hexdigest()==manifest["files"]["copurchase.json"]
+    assert copurchase["status"]=="complete" and copurchase["grounding_check"]["passes"]
+    assert copurchase["selected_tool"]["name"]=="frequently_bought_together"
+    assert copurchase["selected_tool"]["args"]=={"product_id":102}
+    g1=" ".join((pages[10]+" "+pages[11]).split())
+    assert copurchase["question"] in g1
+    assert " ".join(copurchase["answer"]["answer"].split()) in g1
+    assert copurchase["tool_result"]["structuredContent"]["job_id"] in g1
     with pdfplumber.open(pdf) as doc:
         overflow=[(i+1,w["text"]) for i,page in enumerate(doc.pages) for w in page.extract_words()
                   if w["x0"]<38 or w["x1"]>page.width-38 or w["top"]<8 or w["bottom"]>page.height-8]
@@ -66,11 +78,11 @@ def audit():
     assert not sensitive, sensitive
     assert pdf.read_bytes()==pdf.with_name("CMPE138-Phase3-Technical-Report.pdf").read_bytes()
     result={"pdf":"output/pdf/phase3-report.pdf","sha256":hashlib.sha256(pdf.read_bytes()).hexdigest(),
-            "pages":16,"executed_query_records_checked":len(records),"all_new_cache_flags_false":True,
+            "pages":17,"executed_query_records_checked":len(records),"all_new_cache_flags_false":True,
             "historical_42_job_evidence_checked":True,"current_unit_price_SQL_bound_to_new_evidence":True,
-            "agent_transcript_verbatim_and_grounded":True,"concurrency_reset_verified":True,
+            "agent_transcripts_verbatim_and_grounded":["catalog_by_budget/Q02","frequently_bought_together/Q05"],"concurrency_reset_verified":True,
             "constraint_fixture_reset_verified":True,"text_overflow_count":0,
-            "credential_patterns_found":0,"automated_test_count":32,
+            "credential_patterns_found":0,"automated_test_count":42,
             "visual_review":"See render-review.json for final rendered-page inspection",
             "release_tag":"phase-3-report","preserved_demo_tag":"phase-3",
             "not_complete":["next-day education-credit attribution",

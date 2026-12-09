@@ -222,9 +222,12 @@ def build():
     conc=read("concurrency/concurrency.json")
     checks=read("constraints/results.json")
     agent=read("agent/catalog.json")
+    copurchase=read("../phase3-webapp-agent/copurchase.json")
     revenue=read("revenue/results.json")
     mapping=read("mapping/mapping.json")
     assert agent["status"]=="complete" and agent["grounding_check"]["passes"]
+    assert copurchase["status"]=="complete" and copurchase["grounding_check"]["passes"]
+    assert copurchase["selected_tool"]["name"]=="frequently_bought_together"
     assert conc["reset_matches_original"] and sum(s["status"]=="committed" for s in conc["sessions"])==1
     assert len(fds["rows"])==6 and all(r["violating_groups"]==0 for r in fds["rows"])
     assert len(revenue)==9 and all(not r["cache_hit"] for r in revenue)
@@ -381,7 +384,7 @@ python3 -m unittest discover -v
     add(p(escape(disclosure)+" For the December 8 retrospective, OpenAI Codex also helped inspect the rubric/repository, draft dependency/normalization reasoning, implement the fixed-query MCP server and Vertex host, execute bounded verification, and generate this report. The demonstrated Gemini 3.8 Flash agent chose a tool and summarized public catalog rows through Vertex AI; it did not generate SQL. The historical disclosure is retained for team review, and members remain responsible for the claims and code."))
     add(p("Evidence boundaries and release", "h"))
     add(p("BigQuery data/jobs run in elated-lotus-508716-v7; source files, application, MCP and host run on the laptop. Vertex runs in the same project at the global model endpoint; BigQuery remains US. ADC tokens stay in memory. No credentials are committed. The report/agent release is phase-3-report; the phase-3 demo tag is preserved. No Canvas upload/message has been sent."))
-    add(p("Verification: 32 automated tests pass, including the real stdio handshake/rejection boundary, parameter binding, byte-cap rejection, product-ID grounding guard, unit-price semantics and local HTTP routes. Cloud outputs are stored separately from fixtures. Part G pages state predictions and observed results; test fixtures are not presented as Vertex evidence.","small"))
+    add(p("Verification: 42 automated tests pass, including the real stdio handshake/rejection boundary, parameter binding, byte-cap rejection, product-ID grounding guard, unit-price semantics and local HTTP routes. Cloud outputs are stored separately from fixtures. Part G pages state predictions and observed results; test fixtures are not presented as Vertex evidence.","small"))
 
     page("Part G1. AI agent through MCP")
     add(p("Expected before execution: the model should select an allowlisted team query and bind its arguments, with no model-authored SQL. A catalog lookup was expected to scan about 75 kB. No recommendation-quality or latency improvement was assumed. The written pre-run plan is experiments/PLAN.md."))
@@ -394,8 +397,18 @@ python3 -m unittest discover -v
     add(p("<b>Model (verbatim):</b> "+escape(agent["answer"]["answer"]),"small"))
     usage=[t["response"].get("usageMetadata",{}) for t in agent["model_turns"]]
     add(p(f"Observed: tool/parameter selection 1/1 tested prompt; structured product-ID grounding 5/5; two model turns, {sum(u.get('promptTokenCount',0) for u in usage):,} input tokens and {sum(u.get('candidatesTokenCount',0) for u in usage):,} output tokens. End-to-end time {agent['elapsed_ms']:,} ms; model requests {', '.join(str(t['elapsed_ms']) for t in agent['model_turns'])} ms; BigQuery {payload['elapsed_ms']} ms, {payload['bytes_billed']:,} billed bytes. These are one observation, not p95 latency or general routing accuracy. The full model/tool transcript and SQL hash are in agent/catalog.json; BigQuery job {payload['job_id']}."))
+    add(PageBreak())  # Keep the Q05 transcript and its table together on G1's second page.
+    add(p("Second live transcript: Q05 co-purchase", "h"))
+    cp=copurchase["tool_result"]["structuredContent"]
+    cp_usage=[t["response"].get("usageMetadata",{}) for t in copurchase["model_turns"]]
+    cp_ids=copurchase["grounding_check"]["returned_ids"]
+    add(p("Recorded through the webapp's Agent chat with no earlier turns as context; expected Q05 to scan about 1.03 MB (experiments/PLAN.md). <b>User (verbatim):</b> "+escape(copurchase["question"])))
+    add(code(f'MODEL -> MCP tools/call: frequently_bought_together({json.dumps(copurchase["selected_tool"]["args"],separators=(",",":"))})\nTOOL -> Q05-after: {cp["estimate_bytes"]:,} estimated / {cp["bytes_processed"]:,} processed bytes; top 5 of {cp["total_rows"]} rows below.'))
+    add(table(["Returned product", "ID", "Category", "Orders together"],[[r["product_name"],r["product_id"],r["category"],f'{r["orders_purchased_together"]:,}'] for r in cp["rows"]],[250,45,120,109]))
+    add(p("<b>Model (verbatim):</b> "+escape(copurchase["answer"]["answer"]),"small"))
+    add(p(f"Observed: tool/parameter selection 1/1; structured product-ID grounding {len(cp_ids)}/{len(cp['rows'])}; two model turns, {sum(u.get('promptTokenCount',0) for u in cp_usage):,} input tokens and {sum(u.get('candidatesTokenCount',0) for u in cp_usage):,} output tokens. End-to-end time {copurchase['elapsed_ms']:,} ms; model requests {', '.join(str(t['elapsed_ms']) for t in copurchase['model_turns'])} ms; BigQuery {cp['elapsed_ms']} ms, {cp['bytes_billed']:,} billed bytes, cache off. One observation. Transcript: evidence/phase3-webapp-agent/copurchase.json (SHA-256 in that folder's manifest.json); BigQuery job {cp['job_id']}."))
     add(p("Limits and pending evidence", "h"))
-    add(p("The guard validates structured IDs; prose still needs review. Source names/descriptions can conflict. Other tools have local tests; no customer-history payload was sent to the model. Billing Account for Education is verified; the user identified a $50 credit, but balance and next-day attribution remain unverified. First success: December 8, 7:29 PM Pacific. Check Billing > Reports after December 9, 7:29 PM; stop if usage is not covered."))
+    add(p("Across both prompts the model chose the intended tool with the intended arguments 2/2 and every structured product ID was grounded. The guard validates structured IDs; prose still needs review. Source names/descriptions can conflict. recommend_from_history (Q03) has local tests only; no customer-history payload was sent to the model. Billing Account for Education is verified; the user identified a $50 credit, but balance and next-day attribution remain unverified. First success: December 8, 7:29 PM Pacific. Check Billing > Reports after December 9, 7:29 PM; stop if usage is not covered."))
     add(code("""gcloud auth application-default login
 python3 -m agent --project elated-lotus-508716-v7 --question 'Find Toys below 50 dollars.'
 # Full instructions and saved-transcript option: agent/README.md"""))
