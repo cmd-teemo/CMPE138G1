@@ -99,10 +99,9 @@ The demo tag remains `phase-3`; the report and agent release is
 
 ### Agent chat and charts in the development webapp
 
-The current `codex/phase3-requirements` working version adds **Agent chat** to the
-same local application. The published `phase-3` demo tag and `phase-3-report`
-report tag remain historical releases. Start the development checkout with the
-usual command and open [Agent chat](http://127.0.0.1:8000/#agent):
+`phase-3-report` (and `codex/phase3-requirements`) add **Agent chat** to the
+same local application. The `phase-3` demo tag predates it. Start the app with
+the usual command and open [Agent chat](http://127.0.0.1:8000/#agent):
 
 ```bash
 python3 -m app --project elated-lotus-508716-v7

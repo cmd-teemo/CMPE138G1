@@ -4,8 +4,8 @@ Baseline requested by the team: `phase-3`, commit
 `6d0084278186e31fa1fe2d67d4e2280b8a871a4a`. This tag is preserved.
 It supplies the local BigQuery REST client, verified TLS roots, explicit project,
 US jobs and login fallback. The Vertex/MCP agent was added after that demo and
-is present in `phase-3-report` (`394573a`). Web chat builds on that agent in the
-development checkout; checking out `phase-3` alone does not add a Vertex agent.
+first shipped in `394573a`. Web chat builds on that agent; both are included
+in `phase-3-report`. Checking out `phase-3` alone does not add a Vertex agent.
 
 ## What occurred and what changed
 

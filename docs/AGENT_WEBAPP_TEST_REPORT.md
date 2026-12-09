@@ -3,9 +3,9 @@
 Tested the development checkout on `codex/phase3-requirements` against
 `elated-lotus-508716-v7.cmpe138_project` in US. The preserved demo baseline is
 `phase-3` at `6d0084278186e31fa1fe2d67d4e2280b8a871a4a`; that release predates the
-Vertex/MCP agent. The published `phase-3-report` release at `394573a` contains
-the CLI agent. The web integration is on the `codex/phase3-requirements` branch;
-both historical release tags are preserved.
+Vertex/MCP agent. The CLI agent first shipped in `394573a`. The
+`phase-3-report` release tag now also includes this web integration and the
+report's Q05 transcript; the `phase-3` demo tag is preserved.
 
 ## Live BigQuery and Vertex checks
 
