@@ -221,15 +221,15 @@ REST queries/results use the selected Cloud project. The MCP server executes tea
 
 ## Named responsibilities
 
-Timothy Fan: source selection, seed/reset and integrity checks. Jonathan Ogunfunmi: workload queries and workload interpretation. Leo Nguyen: Part C measurements, application, integration, report assembly and MCP/Vertex agent. Yashas Satheesh: design and concurrency review responsibility. Names on boxes identify these responsibilities.
+Timothy Fan: source selection, seed/reset and integrity checks; G1 billing evidence and review. Jonathan Ogunfunmi: workload queries and workload interpretation. Leo Nguyen: Part C measurements, application, integration, report assembly and MCP/Vertex agent. Yashas Satheesh: design and concurrency review responsibility. Names on boxes identify these responsibilities.
 
 ## AI disclosure
 
-Verified context for that paragraph: this session used OpenAI Codex for application/SQL repairs, measurement tooling and verification, and report drafting/assembly. Existing SQL headers disclose the known current Codex assistance. Gemini was used for BigQuery lookup and tutorials. For the December 8 retrospective, OpenAI Codex also helped inspect the rubric/repository, draft dependency/normalization reasoning, implement the fixed-query MCP server and Vertex host, execute bounded verification, and generate this report. The demonstrated Gemini 3.8 Flash agent chose a tool and summarized public catalog rows through Vertex AI; it did not generate SQL. The historical disclosure is retained for team review, and members remain responsible for the claims and code.
+Verified context for that paragraph: this session used OpenAI Codex for application/SQL repairs, measurement tooling and verification, and report drafting/assembly. Existing SQL headers disclose the known current Codex assistance. Gemini was used for BigQuery lookup and tutorials. For the December 8 retrospective, OpenAI Codex also helped inspect the rubric/repository, draft dependency/normalization reasoning, implement the fixed-query MCP server and Vertex host, execute bounded verification, and generate this report. The demonstrated Gemini 3.8 Flash agent chose a tool and summarized public catalog rows through Vertex AI; it did not generate SQL. Anthropic Claude made the December 9 G1 billing edits and rebuild. The historical disclosure is retained for team review, and members remain responsible for the claims and code.
 
 ## Evidence boundaries and release
 
-BigQuery data/jobs run in elated-lotus-508716-v7; source files, application, MCP and host run on the laptop. Vertex runs in the same project at the global model endpoint; BigQuery remains US. ADC tokens stay in memory. No credentials are committed. The report/agent release is phase-3-report; the phase-3 demo tag is preserved. No Canvas upload/message has been sent.
+BigQuery data/jobs run in elated-lotus-508716-v7; source files, application, MCP and host run on the laptop. Vertex runs in the same project at the global model endpoint; BigQuery remains US. ADC tokens stay in memory. No credentials are committed. The report/agent release is phase-3-report; the phase-3 demo tag is preserved.
 
 Verification: 42 automated tests pass, including the real stdio handshake/rejection boundary, parameter binding, byte-cap rejection, product-ID grounding guard, unit-price semantics and local HTTP routes. Cloud outputs are stored separately from fixtures. Part G pages state predictions and observed results; test fixtures are not presented as Vertex evidence.
 
