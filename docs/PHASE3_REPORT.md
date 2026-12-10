@@ -30,7 +30,7 @@ Parts A-F analyze the eight application tables from the corrected Phase 2 design
 
 Critical corrections: customer participation is optional (640,900 NULL order customer IDs); repeated fields prevent a blanket 1NF/BCNF claim; 25,535 inherited item references have no catalog product. The team confirmed unit price on December 8, so Q08/Q09 now multiply by quantity. Part G reports executed evidence, with limitations stated where the rubric and the experiment differ.
 
-Before submission: confirm the diagram matches class notation and check Billing > Reports at least a day after the first successful Vertex run. The education billing link is verified; credit balance/charge attribution is not. Submission deadline: December 10, 2026, 11:59 PM Pacific.
+Before submission: confirm the diagram matches class notation and review the team items listed at the end. Billing > Reports was checked December 9, more than a day after the first Vertex run (Part G1). Submission deadline: December 10, 2026, 11:59 PM Pacific.
 
 ## Part A. The schema actually built
 
@@ -260,36 +260,11 @@ TOOL -> Q02: 75,421 estimated/processed bytes; returned rows below.
 
 Observed: tool/parameter selection 1/1 tested prompt; structured product-ID grounding 5/5; two model turns, 1,206 input tokens and 247 output tokens. End-to-end time 13,522 ms; model requests 4840, 3452 ms; BigQuery 217 ms, 10,485,760 billed bytes. These are one observation, not p95 latency or general routing accuracy. The full model/tool transcript and SQL hash are in agent/catalog.json; BigQuery job cmpe138_b5e4b4b017d04271bb6c639b9e443d71.
 
-## Second live transcript: Q05 co-purchase
+## Billing check
 
-Recorded through the webapp's Agent chat with no earlier turns as context; expected Q05 to scan about 1.03 MB (experiments/PLAN.md). **User (verbatim):** Which products are frequently bought together with product 102?
+Billing > Reports, December 9, 2026, after 7:29 PM Pacific; project elated-lotus-508716-v7, December 1-9: Vertex AI usage $0.03, other savings -$0.03, net $0.00. The report does not itself show which credit supplied the savings; no remaining balance is claimed.
 
-```sql
-MODEL -> MCP tools/call: frequently_bought_together({"product_id":102})
-TOOL -> Q05-after: 1,026,472 estimated / 1,026,472 processed bytes; top 5 of 204 rows below.
-```
-
-| Returned product | ID | Category | Orders together |
-| --- | --- | --- | --- |
-| K9 Guard Dog Eye Wipes | 154 | Health & Wellness | 1,328 |
-| K9 Guard Dog Ear Cleaner | 148 | Health & Wellness | 1,327 |
-| Flea Fighter Plus for Cats | 10 | Health & Wellness | 1,230 |
-| K9 Guard Dog Brush with Detangling Comb | 172 | Health & Wellness | 1,226 |
-| K9 Guard Dog Shampoo and Conditioner Set | 124 | Health & Wellness | 1,222 |
-
-**Model (verbatim):** Based on historical order co-occurrence counts, the products most frequently purchased together with product 102 are: K9 Guard Dog Eye Wipes (Product ID 154, 1,328 orders together), K9 Guard Dog Ear Cleaner (Product ID 148, 1,327 orders together), Flea Fighter Plus for Cats (Product ID 10, 1,230 orders together), K9 Guard Dog Brush with Detangling Comb (Product ID 172, 1,226 orders together), and K9 Guard Dog Shampoo and Conditioner Set (Product ID 124, 1,222 orders together). Please note that this ranking is derived from a fixed SQL co-purchase count heuristic on a historical snapshot and does not reflect machine-learned relevance, personal recommendations, causal relationships, or real-time data.
-
-Observed: tool/parameter selection 1/1; structured product-ID grounding 5/5; two model turns, 920 input tokens and 234 output tokens. End-to-end time 10,545 ms; model requests 4421, 3069 ms; BigQuery 442 ms, 20,971,520 billed bytes, cache off. One observation. Transcript: evidence/phase3-webapp-agent/copurchase.json (SHA-256 in that folder's manifest.json); BigQuery job cmpe138_b14f1c77eeb245c79c1c1ffaa62b94e1.
-
-## Limits and pending evidence
-
-Across both prompts the model chose the intended tool with the intended arguments 2/2 and every structured product ID was grounded. The guard validates structured IDs; prose still needs review. Source names/descriptions can conflict. recommend_from_history (Q03) has local tests only; no customer-history payload was sent to the model. Billing Account for Education is verified; the user identified a $50 credit, but balance and next-day attribution remain unverified. First success: December 8, 7:29 PM Pacific. Check Billing > Reports after December 9, 7:29 PM; stop if usage is not covered.
-
-```sql
-gcloud auth application-default login
-python3 -m agent --project elated-lotus-508716-v7 --question 'Find Toys below 50 dollars.'
-# Full instructions and saved-transcript option: agent/README.md
-```
+Limits: one observation per prompt; prose still needs review. Q03 has local tests only. A second live Q05 transcript is in the repository: evidence/phase3-webapp-agent/copurchase.json. Billing image: evidence/phase3-retrospective/billing-2026-12-09.png. Setup: agent/README.md.
 
 ## Part G2. Build and measure the split
 
@@ -457,7 +432,7 @@ The November 25 42-job manifest/CSV is under evidence/live-benchmark. The new sc
 
 ## Still required before calling this submitted
 
-Use phase-3-report for the report, agent and extra-credit evidence, and phase-3 for the preserved demo release. Confirm the ER symbols against the November 24 class material (the exact class slides were not supplied); this report uses Chen rectangles, attribute ovals and relationship diamonds with min..max/double-line participation. Review the adopted URI import invariant and final AI paragraph as a team. Verify education-credit attribution in Billing > Reports after December 9, 7:29 PM Pacific. The report does not claim those review/billing steps are complete or that optional points are guaranteed; G2's added probe is explicitly not a historical workload query.
+Use phase-3-report for the report, agent and extra-credit evidence, and phase-3 for the preserved demo release. Confirm the ER symbols against the November 24 class material (the exact class slides were not supplied); this report uses Chen rectangles, attribute ovals and relationship diamonds with min..max/double-line participation. Review the adopted URI import invariant and final AI paragraph as a team. The report does not claim those review steps are complete or that optional points are guaranteed; G2's added probe is explicitly not a historical workload query.
 
 ## Design metrics where team input would help
 
@@ -468,4 +443,4 @@ Use phase-3-report for the report, agent and extra-credit evidence, and phase-3 
 | Set a response-time target, expected concurrent users and query/model budget per request. | Collect enough independent runs for p50/p95 latency, failure rate, tokens/request and Cloud cost/request. One agent run cannot supply p95. |
 | Choose how stale recommendations may be after an order/category edit. | Refresh interval, measured refresh cost and freshness lag; compare daily rebuild with a requested SLA. |
 
-No additional private credentials or API key is needed. The remaining billing step needs the education account's credit/charge view, not a credential export.
+No additional private credentials or API key is needed.

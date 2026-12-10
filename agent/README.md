@@ -93,6 +93,7 @@ concurrency targets, a request-cost budget, and allowed summary freshness lag.
 
 First successful Vertex run was December 8 at 7:29 PM Pacific. The rubric calls
 for **Billing > Reports at least one day later**, after December 9 at 7:29 PM,
-to verify credit attribution and stop if it is not covered. That check is still
-pending. The user identified a $50 student credit; this is not a verified
+to verify credit attribution and stop if it is not covered. Checked December 9
+after that time: Vertex AI usage $0.03, other savings -$0.03, net $0.00. Which
+credit supplied the savings was not separately verified. The user identified a $50 student credit; this is not a verified
 remaining balance or a permission to spend all of it.

@@ -1,14 +1,13 @@
 {
   "pdf": "output/pdf/phase3-report.pdf",
-  "sha256": "056f9d5e85020747a10bb23add55d1e50391cebc9df89c02fa627df56354bad4",
-  "pages": 17,
+  "sha256": "531f22c61108e7e621d0ee0f0b9865ee6d6d5668b1a066a5e0725454e9012bca",
+  "pages": 16,
   "executed_query_records_checked": 33,
   "all_new_cache_flags_false": true,
   "historical_42_job_evidence_checked": true,
   "current_unit_price_SQL_bound_to_new_evidence": true,
   "agent_transcripts_verbatim_and_grounded": [
-    "catalog_by_budget/Q02",
-    "frequently_bought_together/Q05"
+    "catalog_by_budget/Q02"
   ],
   "concurrency_reset_verified": true,
   "constraint_fixture_reset_verified": true,
@@ -19,7 +18,6 @@
   "release_tag": "phase-3-report",
   "preserved_demo_tag": "phase-3",
   "not_complete": [
-    "next-day education-credit attribution",
     "team/class-notation review"
   ],
   "G2_limitation": "Q13 added probe; no existing workload statement reads images"

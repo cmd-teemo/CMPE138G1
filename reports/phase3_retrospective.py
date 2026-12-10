@@ -14,8 +14,9 @@ from xml.sax.saxutils import escape
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A3, landscape, letter
 from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase.pdfmetrics import stringWidth
-from reportlab.platypus import (BaseDocTemplate, Flowable, Frame, NextPageTemplate,
+from reportlab.platypus import (BaseDocTemplate, Flowable, Frame, Image, NextPageTemplate,
                                PageBreak, PageTemplate, Paragraph, Preformatted,
                                Spacer, Table, TableStyle)
 
@@ -250,7 +251,7 @@ def build():
     add(table(["Application table", "Rows", "Logical bytes"],[[t["table"],f'{int(t["rows"]):,}',f'{int(t["logical_bytes"]):,}'] for t in schema],[250,115,159]))
     add(Spacer(1,9))
     add(p("Critical corrections: customer participation is optional (640,900 NULL order customer IDs); repeated fields prevent a blanket 1NF/BCNF claim; 25,535 inherited item references have no catalog product. The team confirmed unit price on December 8, so Q08/Q09 now multiply by quantity. Part G reports executed evidence, with limitations stated where the rubric and the experiment differ."))
-    add(p("Before submission: confirm the diagram matches class notation and check Billing > Reports at least a day after the first successful Vertex run. The education billing link is verified; credit balance/charge attribution is not. Submission deadline: December 10, 2026, 11:59 PM Pacific.","small"))
+    add(p("Before submission: confirm the diagram matches class notation and review the team items listed at the end. Billing > Reports was checked December 9, more than a day after the first Vertex run (Part G1). Submission deadline: December 10, 2026, 11:59 PM Pacific.","small"))
 
     add(NextPageTemplate("diagram"));add(PageBreak())
     add(p("Part A. The schema actually built", "title"));add(ERDiagram(schema))
@@ -397,21 +398,12 @@ python3 -m unittest discover -v
     add(p("<b>Model (verbatim):</b> "+escape(agent["answer"]["answer"]),"small"))
     usage=[t["response"].get("usageMetadata",{}) for t in agent["model_turns"]]
     add(p(f"Observed: tool/parameter selection 1/1 tested prompt; structured product-ID grounding 5/5; two model turns, {sum(u.get('promptTokenCount',0) for u in usage):,} input tokens and {sum(u.get('candidatesTokenCount',0) for u in usage):,} output tokens. End-to-end time {agent['elapsed_ms']:,} ms; model requests {', '.join(str(t['elapsed_ms']) for t in agent['model_turns'])} ms; BigQuery {payload['elapsed_ms']} ms, {payload['bytes_billed']:,} billed bytes. These are one observation, not p95 latency or general routing accuracy. The full model/tool transcript and SQL hash are in agent/catalog.json; BigQuery job {payload['job_id']}."))
-    add(PageBreak())  # Keep the Q05 transcript and its table together on G1's second page.
-    add(p("Second live transcript: Q05 co-purchase", "h"))
-    cp=copurchase["tool_result"]["structuredContent"]
-    cp_usage=[t["response"].get("usageMetadata",{}) for t in copurchase["model_turns"]]
-    cp_ids=copurchase["grounding_check"]["returned_ids"]
-    add(p("Recorded through the webapp's Agent chat with no earlier turns as context; expected Q05 to scan about 1.03 MB (experiments/PLAN.md). <b>User (verbatim):</b> "+escape(copurchase["question"])))
-    add(code(f'MODEL -> MCP tools/call: frequently_bought_together({json.dumps(copurchase["selected_tool"]["args"],separators=(",",":"))})\nTOOL -> Q05-after: {cp["estimate_bytes"]:,} estimated / {cp["bytes_processed"]:,} processed bytes; top 5 of {cp["total_rows"]} rows below.'))
-    add(table(["Returned product", "ID", "Category", "Orders together"],[[r["product_name"],r["product_id"],r["category"],f'{r["orders_purchased_together"]:,}'] for r in cp["rows"]],[250,45,120,109]))
-    add(p("<b>Model (verbatim):</b> "+escape(copurchase["answer"]["answer"]),"small"))
-    add(p(f"Observed: tool/parameter selection 1/1; structured product-ID grounding {len(cp_ids)}/{len(cp['rows'])}; two model turns, {sum(u.get('promptTokenCount',0) for u in cp_usage):,} input tokens and {sum(u.get('candidatesTokenCount',0) for u in cp_usage):,} output tokens. End-to-end time {copurchase['elapsed_ms']:,} ms; model requests {', '.join(str(t['elapsed_ms']) for t in copurchase['model_turns'])} ms; BigQuery {cp['elapsed_ms']} ms, {cp['bytes_billed']:,} billed bytes, cache off. One observation. Transcript: evidence/phase3-webapp-agent/copurchase.json (SHA-256 in that folder's manifest.json); BigQuery job {cp['job_id']}."))
-    add(p("Limits and pending evidence", "h"))
-    add(p("Across both prompts the model chose the intended tool with the intended arguments 2/2 and every structured product ID was grounded. The guard validates structured IDs; prose still needs review. Source names/descriptions can conflict. recommend_from_history (Q03) has local tests only; no customer-history payload was sent to the model. Billing Account for Education is verified; the user identified a $50 credit, but balance and next-day attribution remain unverified. First success: December 8, 7:29 PM Pacific. Check Billing > Reports after December 9, 7:29 PM; stop if usage is not covered."))
-    add(code("""gcloud auth application-default login
-python3 -m agent --project elated-lotus-508716-v7 --question 'Find Toys below 50 dollars.'
-# Full instructions and saved-transcript option: agent/README.md"""))
+    add(p("Billing check", "h"))
+    add(p("Billing > Reports, December 9, 2026, after 7:29 PM Pacific; project elated-lotus-508716-v7, December 1-9: Vertex AI usage $0.03, other savings -$0.03, net $0.00. The report does not itself show which credit supplied the savings; no remaining balance is claimed.","small"))
+    shot=ROOT/"evidence/phase3-retrospective/billing-2026-12-09.png"
+    w,h=ImageReader(str(shot)).getSize()
+    add(Image(str(shot),width=430,height=430*h/w));add(Spacer(1,7))
+    add(p('Limits: one observation per prompt; prose still needs review. Q03 has local tests only. A second live Q05 transcript is in the repository: <link href="https://github.com/cmd-teemo/CMPE138G1/blob/phase-3-report/evidence/phase3-webapp-agent/copurchase.json" color="#174f49">evidence/phase3-webapp-agent/copurchase.json</link>. Billing image: evidence/phase3-retrospective/billing-2026-12-09.png. Setup: agent/README.md.',"small"))
 
     page("Part G2. Build and measure the split")
     add(p("Expected: complete-row reconstruction with zero differences; no impact on the existing Q01-Q12 workload because it never reads images; more key/join work for the added full-metadata probe, with no promised latency benefit. The exact prediction, preconditions and expected 205 rows were saved in split/prediction.json before this run."))
@@ -514,7 +506,7 @@ SELECT * FROM cmpe138_project.products WHERE product_id=102;
     add(p("Repository evidence map", "h"))
     add(p("The November 25 42-job manifest/CSV is under evidence/live-benchmark. The new schema, FD/participation checks, three-run unit-price measurements, split/proof, simultaneous writes, key-check fixture, mapping output and ADC/Vertex transcript are under evidence/phase3-retrospective. experiments/PLAN.md and split/prediction.json record expectations. Scripts are in experiments/, SQL in sql/phase3/, and agent code in agent/. PDF content is generated from those saved inputs and never submits a Cloud job."))
     add(p("Still required before calling this submitted", "h"))
-    add(p("Use phase-3-report for the report, agent and extra-credit evidence, and phase-3 for the preserved demo release. Confirm the ER symbols against the November 24 class material (the exact class slides were not supplied); this report uses Chen rectangles, attribute ovals and relationship diamonds with min..max/double-line participation. Review the adopted URI import invariant and final AI paragraph as a team. Verify education-credit attribution in Billing > Reports after December 9, 7:29 PM Pacific. The report does not claim those review/billing steps are complete or that optional points are guaranteed; G2's added probe is explicitly not a historical workload query."))
+    add(p("Use phase-3-report for the report, agent and extra-credit evidence, and phase-3 for the preserved demo release. Confirm the ER symbols against the November 24 class material (the exact class slides were not supplied); this report uses Chen rectangles, attribute ovals and relationship diamonds with min..max/double-line participation. Review the adopted URI import invariant and final AI paragraph as a team. The report does not claim those review steps are complete or that optional points are guaranteed; G2's added probe is explicitly not a historical workload query."))
     add(p("Design metrics where team input would help", "h"))
     add(table(["Input needed", "Metric / useful next measurement"],[
         ["Label 10-20 representative questions with the expected tool and arguments.","Routing accuracy and argument accuracy; the current live sample is 1/1, insufficient for a reliability claim."],
@@ -522,7 +514,7 @@ SELECT * FROM cmpe138_project.products WHERE product_id=102;
         ["Set a response-time target, expected concurrent users and query/model budget per request.","Collect enough independent runs for p50/p95 latency, failure rate, tokens/request and Cloud cost/request. One agent run cannot supply p95."],
         ["Choose how stale recommendations may be after an order/category edit.","Refresh interval, measured refresh cost and freshness lag; compare daily rebuild with a requested SLA."],
     ],[258,266]))
-    add(p("No additional private credentials or API key is needed. The remaining billing step needs the education account's credit/charge view, not a credential export.","small"))
+    add(p("No additional private credentials or API key is needed.","small"))
     OUT.parent.mkdir(parents=True,exist_ok=True)
     doc=BaseDocTemplate(str(OUT),pagesize=letter,leftMargin=44,rightMargin=44,
                         topMargin=46,bottomMargin=44,title="Cymbal Pets - Phase 3 design retrospective",

@@ -19,7 +19,7 @@ The team chose corrected `phase-2-redo` (`67f6393`) as its subject. There is no
 | D | Two-step image normalization/BCNF split; losslessness, dependency preservation, workload price and defended decision | Existing workload has no image reads; G2 scope noted below |
 | E | Optimistic edit/lost update/snapshot isolation reasoning using current BigQuery docs | ABA/revision-token limit stated |
 | F | One-page system diagram with names/locations; responsibilities; historical AI paragraph retained and current assistance added | Team final review of ownership/disclosure |
-| G1 | Real Gemini 3.8 Flash -> MCP -> Q02 transcript through Vertex/ADC in dataset project | One live prompt, no relevance benchmark; next-day billing/credit check pending |
+| G1 | Real Gemini 3.8 Flash -> MCP -> Q02 transcript through Vertex/ADC in dataset project | One live prompt, no relevance benchmark; billing checked December 9 (net $0.00); credit source not separately verified |
 | G2 | Built 3 tables beside originals; full-row multiset proof; 3 uncached runs/design; storage and time/byte results | Q13 is a new probe; no Phase 2 query reads images, so the rubric's affected-workload comparison is vacuous; full credit is not guaranteed |
 | G3 | Two simultaneous real application edits, both IDs/returns, stale serial comparison, exact restore verified | One product-edit case, not a proof for every operation |
 | G4 | Mapping program executed: 8 entities -> 15 relational schemas; differences/workload choices recorded | Schema mapping output, not 15 populated Cloud tables |
@@ -78,10 +78,8 @@ Split tables remain beside the original as required evidence.
 
 1. Confirm the classroom ER notation, named responsibilities, URI import rule
    and the AI disclosure paragraph. No member contribution is invented.
-2. After **December 9, 7:29 PM Pacific**, inspect Billing > Reports for this
-   project/Vertex usage and education-credit attribution. The link to “Billing
-   Account for Education” is verified; the $50 value came from the user, and a
-   remaining balance/credited charge is unverified. Stop if it is not covered.
+2. Billing checked December 9 after 7:29 PM Pacific: Vertex AI usage $0.03,
+   other savings -$0.03, net $0.00. Remaining credit balance is not verified.
 3. Submit the single `phase3-report.pdf` by December 10 at 11:59 PM Pacific.
 
 The report/agent revision uses `phase-3-report`; keep the existing `phase-3`
