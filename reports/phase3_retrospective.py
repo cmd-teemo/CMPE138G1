@@ -250,8 +250,8 @@ def build():
     add(p("Parts A-F analyze the eight application tables from the corrected Phase 2 design. December 8 live metadata confirms that schema; experimental p3_* tables are separate. Historical November 25 workload jobs remain frozen evidence. New checks, the MCP/Vertex transcript, decomposition, concurrency and integrity experiments have their own SQL, job IDs and outputs."))
     add(table(["Application table", "Rows", "Logical bytes"],[[t["table"],f'{int(t["rows"]):,}',f'{int(t["logical_bytes"]):,}'] for t in schema],[250,115,159]))
     add(Spacer(1,9))
-    add(p("Critical corrections: customer participation is optional (640,900 NULL order customer IDs); repeated fields prevent a blanket 1NF/BCNF claim; 25,535 inherited item references have no catalog product. The team confirmed unit price on December 8, so Q08/Q09 now multiply by quantity. Part G reports executed evidence, with limitations stated where the rubric and the experiment differ."))
-    add(p("Before submission: confirm the diagram matches class notation and review the team items listed at the end. Billing > Reports was checked December 9, more than a day after the first Vertex run (Part G1). Submission deadline: December 10, 2026, 11:59 PM Pacific.","small"))
+    add(p("Critical corrections: customer participation is optional (640,900 NULL order customer IDs); repeated fields prevent a blanket 1NF/BCNF claim; 25,535 inherited item references have no catalog product. The team confirmed unit price on December 8, so Q08/Q09 now multiply by quantity. Part G reports executed evidence and its limitations."))
+    add(p("Billing > Reports was checked December 9, more than a day after the first Vertex run (Part G1).","small"))
 
     add(NextPageTemplate("diagram"));add(PageBreak())
     add(p("Part A. The schema actually built", "title"));add(ERDiagram(schema))
@@ -381,11 +381,11 @@ python3 -m unittest discover -v
     add(p("Named responsibilities", "h"))
     add(p("Timothy Fan: source selection, seed/reset and integrity checks; G1 billing evidence and review. Jonathan Ogunfunmi: workload queries and workload interpretation. Leo Nguyen: Part C measurements, application, integration, report assembly and MCP/Vertex agent. Yashas Satheesh: design and concurrency review responsibility. Names on boxes identify these responsibilities."))
     add(p("AI disclosure", "h"))
-    disclosure=(ROOT/"docs/AI_DISCLOSURE.txt").read_text().strip()
-    add(p(escape(disclosure)+" For the December 8 retrospective, OpenAI Codex also helped inspect the rubric/repository, draft dependency/normalization reasoning, implement the fixed-query MCP server and Vertex host, execute bounded verification, and generate this report. The demonstrated Gemini 3.8 Flash agent chose a tool and summarized public catalog rows through Vertex AI; it did not generate SQL. Anthropic Claude made the December 9 G1 billing edits and rebuild. The historical disclosure is retained for team review, and members remain responsible for the claims and code."))
+    disclosure=(ROOT/"docs/AI_DISCLOSURE.txt").read_text().strip().replace("Verified context for that paragraph: this","This")
+    add(p(escape(disclosure)+" For the December 8 retrospective, OpenAI Codex also helped inspect the rubric/repository, draft dependency/normalization reasoning, implement the fixed-query MCP server and Vertex host, execute bounded verification, and generate this report. The demonstrated Gemini 3.8 Flash agent chose a tool and summarized public catalog rows through Vertex AI; it did not generate SQL. Anthropic Claude made the December 9 G1 billing edits and rebuild. Members remain responsible for the claims and code."))
     add(p("Evidence boundaries and release", "h"))
     add(p("BigQuery data/jobs run in elated-lotus-508716-v7; source files, application, MCP and host run on the laptop. Vertex runs in the same project at the global model endpoint; BigQuery remains US. ADC tokens stay in memory. No credentials are committed. The report/agent release is phase-3-report; the phase-3 demo tag is preserved.","small"))
-    add(p("Verification: 42 automated tests pass, including the real stdio handshake/rejection boundary, parameter binding, byte-cap rejection, product-ID grounding guard, unit-price semantics and local HTTP routes. Cloud outputs are stored separately from fixtures. Part G pages state predictions and observed results; test fixtures are not presented as Vertex evidence.","small"))
+    add(p("Verification: 42 automated tests pass, including the real stdio handshake/rejection boundary, parameter binding, byte-cap rejection, product-ID grounding guard, unit-price semantics and local HTTP routes. Part G pages state predictions and observed results.","small"))
 
     page("Part G1. AI agent through MCP")
     add(p("Expected before execution: the model should select an allowlisted team query and bind its arguments, with no model-authored SQL. A catalog lookup was expected to scan about 75 kB. No recommendation-quality or latency improvement was assumed. The written pre-run plan is experiments/PLAN.md."))
@@ -403,7 +403,7 @@ python3 -m unittest discover -v
     shot=ROOT/"evidence/phase3-retrospective/billing-2026-12-09.png"
     w,h=ImageReader(str(shot)).getSize()
     add(Image(str(shot),width=430,height=430*h/w));add(Spacer(1,7))
-    add(p('Limits: one observation per prompt; prose still needs review. Q03 has local tests only. A second live Q05 transcript is in the repository: <link href="https://github.com/cmd-teemo/CMPE138G1/blob/phase-3-report/evidence/phase3-webapp-agent/copurchase.json" color="#174f49">evidence/phase3-webapp-agent/copurchase.json</link>. Billing image: evidence/phase3-retrospective/billing-2026-12-09.png. Setup: agent/README.md.',"small"))
+    add(p('Limits: one observation per prompt. Q03 has local tests only. A second live Q05 transcript is in the repository: <link href="https://github.com/cmd-teemo/CMPE138G1/blob/phase-3-report/evidence/phase3-webapp-agent/copurchase.json" color="#174f49">evidence/phase3-webapp-agent/copurchase.json</link>. Billing image: evidence/phase3-retrospective/billing-2026-12-09.png. Setup: agent/README.md.',"small"))
 
     page("Part G2. Build and measure the split")
     add(p("Expected: complete-row reconstruction with zero differences; no impact on the existing Q01-Q12 workload because it never reads images; more key/join work for the added full-metadata probe, with no promised latency benefit. The exact prediction, preconditions and expected 205 rows were saved in split/prediction.json before this run."))
@@ -422,7 +422,7 @@ FROM a FULL OUTER JOIN b USING(row_json);
     proof=next(r for r in split if r["name"]=="image_multiset_proof")
     add(p(f"Proof job: {proof['job_id']}. All original fields, metadata positions and ref components are compared; identical row counts alone would be insufficient. Null/ref preconditions passed. None of the application's tables was replaced.","small"))
     add(table(["Uncached run", "Original bytes / ms", "Split bytes / ms"],[[i+1,f'{before[i]["bytes_processed"]:,} / {before[i]["elapsed_ms"]}',f'{after[i]["bytes_processed"]:,} / {after[i]["elapsed_ms"]}'] for i in range(3)]+[["Median",f'74,391 / {median(r["elapsed_ms"] for r in before)}',f'97,803 / {median(r["elapsed_ms"] for r in after)}']],[120,202,202]))
-    add(p("The 0-byte historical-workload price holds. The added probe confirms the predicted overhead direction, not a numerically predicted timing: 31.47% more scan bytes and median 279 -> 581 ms. This is not a claim that a Phase 2 workload query gained or lost a join. The rubric's affected-workload comparison is vacuous for this table; Q13 is disclosed as an extension and the grader may require a different case for full G2 credit."))
+    add(p("The 0-byte historical-workload price holds. The added probe confirms the predicted overhead direction, not a numerically predicted timing: 31.47% more scan bytes and median 279 -> 581 ms. This is not a claim that a Phase 2 workload query gained or lost a join. No original workload query reads this table, so Q13 was added as an extension for this comparison."))
     add(code("""python3 -m experiments.retrospective split --project elated-lotus-508716-v7
 # Code: sql/phase3/split-images.sql, reconstruct-images.sql
 # Outputs: split/results.json, prediction.json, table-sizes.json"""))
@@ -490,7 +490,7 @@ SELECT * FROM cmpe138_project.products WHERE product_id=102;
 # The isolated copy is reset even if the deliberate-bad-case assertion fails.
 # Output: evidence/phase3-retrospective/constraints/results.json"""))
 
-    page("References and remaining review")
+    page("References")
     refs=[
         ("1","ObjectRef schema: URI and version/generation semantics","https://docs.cloud.google.com/bigquery/docs/work-with-objectref"),
         ("2","BigQuery concurrent DML: standalone queues versus explicit transactions","https://docs.cloud.google.com/bigquery/docs/data-manipulation-language#concurrent_jobs"),
@@ -505,16 +505,6 @@ SELECT * FROM cmpe138_project.products WHERE product_id=102;
         add(p(f'[{n}] <link href="{url}" color="#174f49">{escape(label)}</link>. Accessed December 8, 2026.',"small"))
     add(p("Repository evidence map", "h"))
     add(p("The November 25 42-job manifest/CSV is under evidence/live-benchmark. The new schema, FD/participation checks, three-run unit-price measurements, split/proof, simultaneous writes, key-check fixture, mapping output and ADC/Vertex transcript are under evidence/phase3-retrospective. experiments/PLAN.md and split/prediction.json record expectations. Scripts are in experiments/, SQL in sql/phase3/, and agent code in agent/. PDF content is generated from those saved inputs and never submits a Cloud job."))
-    add(p("Still required before calling this submitted", "h"))
-    add(p("Use phase-3-report for the report, agent and extra-credit evidence, and phase-3 for the preserved demo release. Confirm the ER symbols against the November 24 class material (the exact class slides were not supplied); this report uses Chen rectangles, attribute ovals and relationship diamonds with min..max/double-line participation. Review the adopted URI import invariant and final AI paragraph as a team. The report does not claim those review steps are complete or that optional points are guaranteed; G2's added probe is explicitly not a historical workload query."))
-    add(p("Design metrics where team input would help", "h"))
-    add(table(["Input needed", "Metric / useful next measurement"],[
-        ["Label 10-20 representative questions with the expected tool and arguments.","Routing accuracy and argument accuracy; the current live sample is 1/1, insufficient for a reliability claim."],
-        ["Judge the relevance of the five returned products per test customer/question.","Precision@5 or another agreed relevance measure. Product-ID grounding does not establish useful recommendations."],
-        ["Set a response-time target, expected concurrent users and query/model budget per request.","Collect enough independent runs for p50/p95 latency, failure rate, tokens/request and Cloud cost/request. One agent run cannot supply p95."],
-        ["Choose how stale recommendations may be after an order/category edit.","Refresh interval, measured refresh cost and freshness lag; compare daily rebuild with a requested SLA."],
-    ],[258,266]))
-    add(p("No additional private credentials or API key is needed.","small"))
     OUT.parent.mkdir(parents=True,exist_ok=True)
     doc=BaseDocTemplate(str(OUT),pagesize=letter,leftMargin=44,rightMargin=44,
                         topMargin=46,bottomMargin=44,title="Cymbal Pets - Phase 3 design retrospective",

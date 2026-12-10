@@ -1,11 +1,11 @@
 {
   "pdf": "output/pdf/phase3-report.pdf",
-  "sha256": "18da96bcbcfc7557070b30779283bfab08c27f10c8fc7b5e4f3a0d5725e62359",
+  "sha256": "994585abd5d1f83226e647329fdce9875e6c3d129b776725f1079e81eedae3c4",
   "rendered_pages": 16,
   "visually_inspected_pages": [
     1,
     10,
-    11,
+    12,
     16
   ],
   "method": "Rebuilt after the billing update; changed pages 1, 11 and 16 rendered with Poppler and inspected.",

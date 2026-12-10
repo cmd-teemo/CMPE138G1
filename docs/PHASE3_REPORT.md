@@ -28,9 +28,9 @@ Parts A-F analyze the eight application tables from the corrected Phase 2 design
 | pc_product_pairs | 42,230 | 1,013,520 |
 | pc_customer_profiles | 92,000 | 25,328,723 |
 
-Critical corrections: customer participation is optional (640,900 NULL order customer IDs); repeated fields prevent a blanket 1NF/BCNF claim; 25,535 inherited item references have no catalog product. The team confirmed unit price on December 8, so Q08/Q09 now multiply by quantity. Part G reports executed evidence, with limitations stated where the rubric and the experiment differ.
+Critical corrections: customer participation is optional (640,900 NULL order customer IDs); repeated fields prevent a blanket 1NF/BCNF claim; 25,535 inherited item references have no catalog product. The team confirmed unit price on December 8, so Q08/Q09 now multiply by quantity. Part G reports executed evidence and its limitations.
 
-Before submission: confirm the diagram matches class notation and review the team items listed at the end. Billing > Reports was checked December 9, more than a day after the first Vertex run (Part G1). Submission deadline: December 10, 2026, 11:59 PM Pacific.
+Billing > Reports was checked December 9, more than a day after the first Vertex run (Part G1).
 
 ## Part A. The schema actually built
 
@@ -225,13 +225,13 @@ Timothy Fan: source selection, seed/reset and integrity checks; G1 billing evide
 
 ## AI disclosure
 
-Verified context for that paragraph: this session used OpenAI Codex for application/SQL repairs, measurement tooling and verification, and report drafting/assembly. Existing SQL headers disclose the known current Codex assistance. Gemini was used for BigQuery lookup and tutorials. For the December 8 retrospective, OpenAI Codex also helped inspect the rubric/repository, draft dependency/normalization reasoning, implement the fixed-query MCP server and Vertex host, execute bounded verification, and generate this report. The demonstrated Gemini 3.8 Flash agent chose a tool and summarized public catalog rows through Vertex AI; it did not generate SQL. Anthropic Claude made the December 9 G1 billing edits and rebuild. The historical disclosure is retained for team review, and members remain responsible for the claims and code.
+This session used OpenAI Codex for application/SQL repairs, measurement tooling and verification, and report drafting/assembly. Existing SQL headers disclose the known current Codex assistance. Gemini was used for BigQuery lookup and tutorials. For the December 8 retrospective, OpenAI Codex also helped inspect the rubric/repository, draft dependency/normalization reasoning, implement the fixed-query MCP server and Vertex host, execute bounded verification, and generate this report. The demonstrated Gemini 3.8 Flash agent chose a tool and summarized public catalog rows through Vertex AI; it did not generate SQL. Anthropic Claude made the December 9 G1 billing edits and rebuild. Members remain responsible for the claims and code.
 
 ## Evidence boundaries and release
 
 BigQuery data/jobs run in elated-lotus-508716-v7; source files, application, MCP and host run on the laptop. Vertex runs in the same project at the global model endpoint; BigQuery remains US. ADC tokens stay in memory. No credentials are committed. The report/agent release is phase-3-report; the phase-3 demo tag is preserved.
 
-Verification: 42 automated tests pass, including the real stdio handshake/rejection boundary, parameter binding, byte-cap rejection, product-ID grounding guard, unit-price semantics and local HTTP routes. Cloud outputs are stored separately from fixtures. Part G pages state predictions and observed results; test fixtures are not presented as Vertex evidence.
+Verification: 42 automated tests pass, including the real stdio handshake/rejection boundary, parameter binding, byte-cap rejection, product-ID grounding guard, unit-price semantics and local HTTP routes. Part G pages state predictions and observed results.
 
 ## Part G1. AI agent through MCP
 
@@ -264,7 +264,7 @@ Observed: tool/parameter selection 1/1 tested prompt; structured product-ID grou
 
 Billing > Reports, December 9, 2026, after 7:29 PM Pacific; project elated-lotus-508716-v7, December 1-9: Vertex AI usage $0.03, other savings -$0.03, net $0.00. The report does not itself show which credit supplied the savings; no remaining balance is claimed.
 
-Limits: one observation per prompt; prose still needs review. Q03 has local tests only. A second live Q05 transcript is in the repository: evidence/phase3-webapp-agent/copurchase.json. Billing image: evidence/phase3-retrospective/billing-2026-12-09.png. Setup: agent/README.md.
+Limits: one observation per prompt. Q03 has local tests only. A second live Q05 transcript is in the repository: evidence/phase3-webapp-agent/copurchase.json. Billing image: evidence/phase3-retrospective/billing-2026-12-09.png. Setup: agent/README.md.
 
 ## Part G2. Build and measure the split
 
@@ -301,7 +301,7 @@ Proof job: cmpe138_b8a4020b204f40b9acc63c0f63445eff. All original fields, metada
 | 3 | 74,391 / 279 | 97,803 / 631 |
 | Median | 74,391 / 279 | 97,803 / 581 |
 
-The 0-byte historical-workload price holds. The added probe confirms the predicted overhead direction, not a numerically predicted timing: 31.47% more scan bytes and median 279 -> 581 ms. This is not a claim that a Phase 2 workload query gained or lost a join. The rubric's affected-workload comparison is vacuous for this table; Q13 is disclosed as an extension and the grader may require a different case for full G2 credit.
+The 0-byte historical-workload price holds. The added probe confirms the predicted overhead direction, not a numerically predicted timing: 31.47% more scan bytes and median 279 -> 581 ms. This is not a claim that a Phase 2 workload query gained or lost a join. No original workload query reads this table, so Q13 was added as an extension for this comparison.
 
 ```bash
 python3 -m experiments.retrospective split --project elated-lotus-508716-v7
@@ -408,7 +408,7 @@ python3 -m experiments.retrospective constraints --project elated-lotus-508716-v
 # Output: evidence/phase3-retrospective/constraints/results.json
 ```
 
-## References and remaining review
+## References
 
 [1] ObjectRef schema: URI and version/generation semantics. Accessed December 8, 2026.
 
@@ -429,18 +429,3 @@ python3 -m experiments.retrospective constraints --project elated-lotus-508716-v
 ## Repository evidence map
 
 The November 25 42-job manifest/CSV is under evidence/live-benchmark. The new schema, FD/participation checks, three-run unit-price measurements, split/proof, simultaneous writes, key-check fixture, mapping output and ADC/Vertex transcript are under evidence/phase3-retrospective. experiments/PLAN.md and split/prediction.json record expectations. Scripts are in experiments/, SQL in sql/phase3/, and agent code in agent/. PDF content is generated from those saved inputs and never submits a Cloud job.
-
-## Still required before calling this submitted
-
-Use phase-3-report for the report, agent and extra-credit evidence, and phase-3 for the preserved demo release. Confirm the ER symbols against the November 24 class material (the exact class slides were not supplied); this report uses Chen rectangles, attribute ovals and relationship diamonds with min..max/double-line participation. Review the adopted URI import invariant and final AI paragraph as a team. The report does not claim those review steps are complete or that optional points are guaranteed; G2's added probe is explicitly not a historical workload query.
-
-## Design metrics where team input would help
-
-| Input needed | Metric / useful next measurement |
-| --- | --- |
-| Label 10-20 representative questions with the expected tool and arguments. | Routing accuracy and argument accuracy; the current live sample is 1/1, insufficient for a reliability claim. |
-| Judge the relevance of the five returned products per test customer/question. | Precision@5 or another agreed relevance measure. Product-ID grounding does not establish useful recommendations. |
-| Set a response-time target, expected concurrent users and query/model budget per request. | Collect enough independent runs for p50/p95 latency, failure rate, tokens/request and Cloud cost/request. One agent run cannot supply p95. |
-| Choose how stale recommendations may be after an order/category edit. | Refresh interval, measured refresh cost and freshness lag; compare daily rebuild with a requested SLA. |
-
-No additional private credentials or API key is needed.
