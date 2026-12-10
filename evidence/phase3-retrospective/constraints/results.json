@@ -1,0 +1,665 @@
+[
+  {
+    "name": "checks_application",
+    "recorded_utc": "2026-12-09T03:32:00.796850+00:00",
+    "job_id": "cmpe138_0d4d74e5e8c84155a591ee8d0d0eba07",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 152421244,
+    "bytes_billed": 153092096,
+    "elapsed_ms": 2099,
+    "slot_ms": 30416,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "check_name": "alias_rule:product_images",
+        "kind": "inconsistent_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "alias_rule:product_manuals",
+        "kind": "inconsistent_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "alternate_key:product_images.ref.uri",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "alternate_key:product_images.ref.uri",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "alternate_key:product_manuals.ref.uri",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "alternate_key:product_manuals.ref.uri",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:product_images.generation->ref.version",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:product_images.ref.version->generation",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:product_manuals.generation->ref.version",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:product_manuals.ref.version->generation",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:products.image_ref.uri->uri",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:products.uri->image_ref.uri",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:order_items.order_id->orders",
+        "kind": "orphan_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:order_items.product_id->products",
+        "kind": "orphan_rows",
+        "violations": 25535
+      },
+      {
+        "check_name": "fk:orders.customer_id->customers",
+        "kind": "orphan_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:pc_customer_profiles.customer_id->customers",
+        "kind": "orphan_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:pc_product_pairs.product_id->products",
+        "kind": "orphan_rows",
+        "violations": 205
+      },
+      {
+        "check_name": "fk:pc_product_pairs.related_product_id->products",
+        "kind": "orphan_rows",
+        "violations": 205
+      },
+      {
+        "check_name": "fk:products.uri->product_images",
+        "kind": "orphan_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:profiles.purchased_product_ids->products",
+        "kind": "orphan_elements",
+        "violations": 0
+      },
+      {
+        "check_name": "key:customers",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:customers",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:order_items",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:order_items",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:orders",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:orders",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:pc_customer_profiles",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:pc_customer_profiles",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:pc_product_pairs",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:pc_product_pairs",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:product_images",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:product_images",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:product_manuals",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:product_manuals",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:products",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:products",
+        "kind": "null_rows",
+        "violations": 0
+      }
+    ],
+    "total_rows": 36,
+    "truncated": false,
+    "sql": "-- AI disclosure: OpenAI Codex drafted these checks. Keys remain unenforced.\nSELECT 'key:customers' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT customer_id FROM cmpe138_project.customers GROUP BY customer_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:customers', 'null_rows', COUNTIF(customer_id IS NULL) FROM cmpe138_project.customers\nUNION ALL\nSELECT 'key:orders' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT order_id FROM cmpe138_project.orders GROUP BY order_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:orders', 'null_rows', COUNTIF(order_id IS NULL) FROM cmpe138_project.orders\nUNION ALL\nSELECT 'key:order_items' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT order_item_id FROM cmpe138_project.order_items GROUP BY order_item_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:order_items', 'null_rows', COUNTIF(order_item_id IS NULL) FROM cmpe138_project.order_items\nUNION ALL\nSELECT 'key:products' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT product_id FROM cmpe138_project.products GROUP BY product_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:products', 'null_rows', COUNTIF(product_id IS NULL) FROM cmpe138_project.products\nUNION ALL\nSELECT 'key:product_images' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT uri FROM cmpe138_project.product_images GROUP BY uri HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:product_images', 'null_rows', COUNTIF(uri IS NULL) FROM cmpe138_project.product_images\nUNION ALL\nSELECT 'key:product_manuals' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT uri FROM cmpe138_project.product_manuals GROUP BY uri HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:product_manuals', 'null_rows', COUNTIF(uri IS NULL) FROM cmpe138_project.product_manuals\nUNION ALL\nSELECT 'key:pc_product_pairs' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT product_id, related_product_id FROM cmpe138_project.pc_product_pairs GROUP BY product_id, related_product_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:pc_product_pairs', 'null_rows', COUNTIF(product_id IS NULL OR related_product_id IS NULL) FROM cmpe138_project.pc_product_pairs\nUNION ALL\nSELECT 'key:pc_customer_profiles' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT customer_id FROM cmpe138_project.pc_customer_profiles GROUP BY customer_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:pc_customer_profiles', 'null_rows', COUNTIF(customer_id IS NULL) FROM cmpe138_project.pc_customer_profiles\nUNION ALL\nSELECT 'alternate_key:product_images.ref.uri', 'duplicate_groups', COUNT(*) FROM (SELECT ref.uri FROM cmpe138_project.product_images GROUP BY ref.uri HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'alternate_key:product_images.ref.uri', 'null_rows', COUNTIF(ref.uri IS NULL) FROM cmpe138_project.product_images\nUNION ALL\nSELECT 'alternate_key:product_manuals.ref.uri', 'duplicate_groups', COUNT(*) FROM (SELECT ref.uri FROM cmpe138_project.product_manuals GROUP BY ref.uri HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'alternate_key:product_manuals.ref.uri', 'null_rows', COUNTIF(ref.uri IS NULL) FROM cmpe138_project.product_manuals\nUNION ALL\nSELECT 'fk:orders.customer_id->customers', 'orphan_rows', COUNT(*) FROM cmpe138_project.orders c WHERE c.customer_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.customers p WHERE p.customer_id=c.customer_id)\nUNION ALL\nSELECT 'fk:order_items.order_id->orders', 'orphan_rows', COUNT(*) FROM cmpe138_project.order_items c WHERE c.order_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.orders p WHERE p.order_id=c.order_id)\nUNION ALL\nSELECT 'fk:order_items.product_id->products', 'orphan_rows', COUNT(*) FROM cmpe138_project.order_items c WHERE c.product_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.products p WHERE p.product_id=c.product_id)\nUNION ALL\nSELECT 'fk:pc_product_pairs.product_id->products', 'orphan_rows', COUNT(*) FROM cmpe138_project.pc_product_pairs c WHERE c.product_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.products p WHERE p.product_id=c.product_id)\nUNION ALL\nSELECT 'fk:pc_product_pairs.related_product_id->products', 'orphan_rows', COUNT(*) FROM cmpe138_project.pc_product_pairs c WHERE c.related_product_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.products p WHERE p.product_id=c.related_product_id)\nUNION ALL\nSELECT 'fk:pc_customer_profiles.customer_id->customers', 'orphan_rows', COUNT(*) FROM cmpe138_project.pc_customer_profiles c WHERE c.customer_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.customers p WHERE p.customer_id=c.customer_id)\nUNION ALL\nSELECT 'fk:products.uri->product_images', 'orphan_rows', COUNT(*) FROM cmpe138_project.products c WHERE c.uri IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.product_images p WHERE p.uri=c.uri)\nUNION ALL\nSELECT 'fk:profiles.purchased_product_ids->products', 'orphan_elements', COUNT(*) FROM cmpe138_project.pc_customer_profiles c, UNNEST(c.purchased_product_ids) AS purchased_id WHERE NOT EXISTS (SELECT 1 FROM cmpe138_project.products p WHERE p.product_id=purchased_id)\nUNION ALL\nSELECT 'fd:product_images.generation->ref.version', 'violating_groups', COUNT(*) FROM (SELECT generation, COUNT(DISTINCT TO_JSON_STRING(STRUCT(ref.version AS y))) AS ys FROM cmpe138_project.product_images GROUP BY generation HAVING ys > 1)\nUNION ALL\nSELECT 'fd:product_images.ref.version->generation', 'violating_groups', COUNT(*) FROM (SELECT ref.version, COUNT(DISTINCT TO_JSON_STRING(STRUCT(generation AS y))) AS ys FROM cmpe138_project.product_images GROUP BY ref.version HAVING ys > 1)\nUNION ALL\nSELECT 'alias_rule:product_images', 'inconsistent_rows', COUNTIF(ref IS NULL OR generation IS NULL OR ref.uri IS DISTINCT FROM uri OR ref.version IS DISTINCT FROM CAST(generation AS STRING)) FROM cmpe138_project.product_images\nUNION ALL\nSELECT 'fd:product_manuals.generation->ref.version', 'violating_groups', COUNT(*) FROM (SELECT generation, COUNT(DISTINCT TO_JSON_STRING(STRUCT(ref.version AS y))) AS ys FROM cmpe138_project.product_manuals GROUP BY generation HAVING ys > 1)\nUNION ALL\nSELECT 'fd:product_manuals.ref.version->generation', 'violating_groups', COUNT(*) FROM (SELECT ref.version, COUNT(DISTINCT TO_JSON_STRING(STRUCT(generation AS y))) AS ys FROM cmpe138_project.product_manuals GROUP BY ref.version HAVING ys > 1)\nUNION ALL\nSELECT 'alias_rule:product_manuals', 'inconsistent_rows', COUNTIF(ref IS NULL OR generation IS NULL OR ref.uri IS DISTINCT FROM uri OR ref.version IS DISTINCT FROM CAST(generation AS STRING)) FROM cmpe138_project.product_manuals\nUNION ALL\nSELECT 'fd:products.uri->image_ref.uri', 'violating_groups', COUNT(*) FROM (SELECT uri, COUNT(DISTINCT TO_JSON_STRING(STRUCT(image_ref.uri AS y))) AS ys FROM cmpe138_project.products GROUP BY uri HAVING ys > 1)\nUNION ALL\nSELECT 'fd:products.image_ref.uri->uri', 'violating_groups', COUNT(*) FROM (SELECT image_ref.uri, COUNT(DISTINCT TO_JSON_STRING(STRUCT(uri AS y))) AS ys FROM cmpe138_project.products GROUP BY image_ref.uri HAVING ys > 1)\nORDER BY check_name, kind;\n",
+    "estimate_bytes": 152434352,
+    "parameters": {},
+    "sha256": "609251a6dc9ce1bc9a87dc9cd861e5125e40b80b4d59567d6f3d025af2b1d66a"
+  },
+  {
+    "name": "check_fixture_clean",
+    "recorded_utc": "2026-12-09T03:32:06.686142+00:00",
+    "job_id": "cmpe138_5db7603b944e45ccb04d25619557fd23",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 3703390,
+    "bytes_billed": 10485760,
+    "elapsed_ms": 1603,
+    "slot_ms": 2102,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [],
+    "total_rows": 0,
+    "truncated": false,
+    "sql": "CREATE OR REPLACE TABLE cmpe138_project.p3_check_products AS SELECT * FROM cmpe138_project.products",
+    "estimate_bytes": 3703390,
+    "parameters": {},
+    "sha256": "a4d0cafdfd0f88f3f152aa2a88710d83e24bda72a51813515f24081099f529f9"
+  },
+  {
+    "name": "inject_duplicate_product",
+    "recorded_utc": "2026-12-09T03:32:11.458142+00:00",
+    "job_id": "cmpe138_374bef0cff2949668b74d8b1fd6e399b",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 3703390,
+    "bytes_billed": 20971520,
+    "elapsed_ms": 935,
+    "slot_ms": 1367,
+    "cache_hit": false,
+    "affected_rows": "1",
+    "rows": [],
+    "total_rows": 0,
+    "truncated": false,
+    "sql": "INSERT INTO cmpe138_project.p3_check_products SELECT * FROM cmpe138_project.products WHERE product_id=102",
+    "estimate_bytes": 3703390,
+    "parameters": {},
+    "sha256": "8d5155e102a5b00b50db716fae48d11e110a2297810aacd4fd4e5128f137b070"
+  },
+  {
+    "name": "checks_bad_fixture",
+    "recorded_utc": "2026-12-09T03:32:19.109647+00:00",
+    "job_id": "cmpe138_1a89ff81e3be4b9eb9e9634aa0949c99",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 152421442,
+    "bytes_billed": 153092096,
+    "elapsed_ms": 1444,
+    "slot_ms": 24024,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "check_name": "alias_rule:product_images",
+        "kind": "inconsistent_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "alias_rule:product_manuals",
+        "kind": "inconsistent_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "alternate_key:product_images.ref.uri",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "alternate_key:product_images.ref.uri",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "alternate_key:product_manuals.ref.uri",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "alternate_key:product_manuals.ref.uri",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:product_images.generation->ref.version",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:product_images.ref.version->generation",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:product_manuals.generation->ref.version",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:product_manuals.ref.version->generation",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:products.image_ref.uri->uri",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:products.uri->image_ref.uri",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:order_items.order_id->orders",
+        "kind": "orphan_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:order_items.product_id->products",
+        "kind": "orphan_rows",
+        "violations": 25535
+      },
+      {
+        "check_name": "fk:orders.customer_id->customers",
+        "kind": "orphan_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:pc_customer_profiles.customer_id->customers",
+        "kind": "orphan_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:pc_product_pairs.product_id->products",
+        "kind": "orphan_rows",
+        "violations": 205
+      },
+      {
+        "check_name": "fk:pc_product_pairs.related_product_id->products",
+        "kind": "orphan_rows",
+        "violations": 205
+      },
+      {
+        "check_name": "fk:products.uri->product_images",
+        "kind": "orphan_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:profiles.purchased_product_ids->products",
+        "kind": "orphan_elements",
+        "violations": 0
+      },
+      {
+        "check_name": "key:customers",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:customers",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:order_items",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:order_items",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:orders",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:orders",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:pc_customer_profiles",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:pc_customer_profiles",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:pc_product_pairs",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:pc_product_pairs",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:product_images",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:product_images",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:product_manuals",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:product_manuals",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:products",
+        "kind": "duplicate_groups",
+        "violations": 1
+      },
+      {
+        "check_name": "key:products",
+        "kind": "null_rows",
+        "violations": 0
+      }
+    ],
+    "total_rows": 36,
+    "truncated": false,
+    "sql": "-- AI disclosure: OpenAI Codex drafted these checks. Keys remain unenforced.\nSELECT 'key:customers' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT customer_id FROM cmpe138_project.customers GROUP BY customer_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:customers', 'null_rows', COUNTIF(customer_id IS NULL) FROM cmpe138_project.customers\nUNION ALL\nSELECT 'key:orders' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT order_id FROM cmpe138_project.orders GROUP BY order_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:orders', 'null_rows', COUNTIF(order_id IS NULL) FROM cmpe138_project.orders\nUNION ALL\nSELECT 'key:order_items' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT order_item_id FROM cmpe138_project.order_items GROUP BY order_item_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:order_items', 'null_rows', COUNTIF(order_item_id IS NULL) FROM cmpe138_project.order_items\nUNION ALL\nSELECT 'key:products' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT product_id FROM cmpe138_project.p3_check_products GROUP BY product_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:products', 'null_rows', COUNTIF(product_id IS NULL) FROM cmpe138_project.p3_check_products\nUNION ALL\nSELECT 'key:product_images' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT uri FROM cmpe138_project.product_images GROUP BY uri HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:product_images', 'null_rows', COUNTIF(uri IS NULL) FROM cmpe138_project.product_images\nUNION ALL\nSELECT 'key:product_manuals' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT uri FROM cmpe138_project.product_manuals GROUP BY uri HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:product_manuals', 'null_rows', COUNTIF(uri IS NULL) FROM cmpe138_project.product_manuals\nUNION ALL\nSELECT 'key:pc_product_pairs' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT product_id, related_product_id FROM cmpe138_project.pc_product_pairs GROUP BY product_id, related_product_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:pc_product_pairs', 'null_rows', COUNTIF(product_id IS NULL OR related_product_id IS NULL) FROM cmpe138_project.pc_product_pairs\nUNION ALL\nSELECT 'key:pc_customer_profiles' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT customer_id FROM cmpe138_project.pc_customer_profiles GROUP BY customer_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:pc_customer_profiles', 'null_rows', COUNTIF(customer_id IS NULL) FROM cmpe138_project.pc_customer_profiles\nUNION ALL\nSELECT 'alternate_key:product_images.ref.uri', 'duplicate_groups', COUNT(*) FROM (SELECT ref.uri FROM cmpe138_project.product_images GROUP BY ref.uri HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'alternate_key:product_images.ref.uri', 'null_rows', COUNTIF(ref.uri IS NULL) FROM cmpe138_project.product_images\nUNION ALL\nSELECT 'alternate_key:product_manuals.ref.uri', 'duplicate_groups', COUNT(*) FROM (SELECT ref.uri FROM cmpe138_project.product_manuals GROUP BY ref.uri HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'alternate_key:product_manuals.ref.uri', 'null_rows', COUNTIF(ref.uri IS NULL) FROM cmpe138_project.product_manuals\nUNION ALL\nSELECT 'fk:orders.customer_id->customers', 'orphan_rows', COUNT(*) FROM cmpe138_project.orders c WHERE c.customer_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.customers p WHERE p.customer_id=c.customer_id)\nUNION ALL\nSELECT 'fk:order_items.order_id->orders', 'orphan_rows', COUNT(*) FROM cmpe138_project.order_items c WHERE c.order_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.orders p WHERE p.order_id=c.order_id)\nUNION ALL\nSELECT 'fk:order_items.product_id->products', 'orphan_rows', COUNT(*) FROM cmpe138_project.order_items c WHERE c.product_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.p3_check_products p WHERE p.product_id=c.product_id)\nUNION ALL\nSELECT 'fk:pc_product_pairs.product_id->products', 'orphan_rows', COUNT(*) FROM cmpe138_project.pc_product_pairs c WHERE c.product_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.p3_check_products p WHERE p.product_id=c.product_id)\nUNION ALL\nSELECT 'fk:pc_product_pairs.related_product_id->products', 'orphan_rows', COUNT(*) FROM cmpe138_project.pc_product_pairs c WHERE c.related_product_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.p3_check_products p WHERE p.product_id=c.related_product_id)\nUNION ALL\nSELECT 'fk:pc_customer_profiles.customer_id->customers', 'orphan_rows', COUNT(*) FROM cmpe138_project.pc_customer_profiles c WHERE c.customer_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.customers p WHERE p.customer_id=c.customer_id)\nUNION ALL\nSELECT 'fk:products.uri->product_images', 'orphan_rows', COUNT(*) FROM cmpe138_project.p3_check_products c WHERE c.uri IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.product_images p WHERE p.uri=c.uri)\nUNION ALL\nSELECT 'fk:profiles.purchased_product_ids->products', 'orphan_elements', COUNT(*) FROM cmpe138_project.pc_customer_profiles c, UNNEST(c.purchased_product_ids) AS purchased_id WHERE NOT EXISTS (SELECT 1 FROM cmpe138_project.p3_check_products p WHERE p.product_id=purchased_id)\nUNION ALL\nSELECT 'fd:product_images.generation->ref.version', 'violating_groups', COUNT(*) FROM (SELECT generation, COUNT(DISTINCT TO_JSON_STRING(STRUCT(ref.version AS y))) AS ys FROM cmpe138_project.product_images GROUP BY generation HAVING ys > 1)\nUNION ALL\nSELECT 'fd:product_images.ref.version->generation', 'violating_groups', COUNT(*) FROM (SELECT ref.version, COUNT(DISTINCT TO_JSON_STRING(STRUCT(generation AS y))) AS ys FROM cmpe138_project.product_images GROUP BY ref.version HAVING ys > 1)\nUNION ALL\nSELECT 'alias_rule:product_images', 'inconsistent_rows', COUNTIF(ref IS NULL OR generation IS NULL OR ref.uri IS DISTINCT FROM uri OR ref.version IS DISTINCT FROM CAST(generation AS STRING)) FROM cmpe138_project.product_images\nUNION ALL\nSELECT 'fd:product_manuals.generation->ref.version', 'violating_groups', COUNT(*) FROM (SELECT generation, COUNT(DISTINCT TO_JSON_STRING(STRUCT(ref.version AS y))) AS ys FROM cmpe138_project.product_manuals GROUP BY generation HAVING ys > 1)\nUNION ALL\nSELECT 'fd:product_manuals.ref.version->generation', 'violating_groups', COUNT(*) FROM (SELECT ref.version, COUNT(DISTINCT TO_JSON_STRING(STRUCT(generation AS y))) AS ys FROM cmpe138_project.product_manuals GROUP BY ref.version HAVING ys > 1)\nUNION ALL\nSELECT 'alias_rule:product_manuals', 'inconsistent_rows', COUNTIF(ref IS NULL OR generation IS NULL OR ref.uri IS DISTINCT FROM uri OR ref.version IS DISTINCT FROM CAST(generation AS STRING)) FROM cmpe138_project.product_manuals\nUNION ALL\nSELECT 'fd:products.uri->image_ref.uri', 'violating_groups', COUNT(*) FROM (SELECT uri, COUNT(DISTINCT TO_JSON_STRING(STRUCT(image_ref.uri AS y))) AS ys FROM cmpe138_project.p3_check_products GROUP BY uri HAVING ys > 1)\nUNION ALL\nSELECT 'fd:products.image_ref.uri->uri', 'violating_groups', COUNT(*) FROM (SELECT image_ref.uri, COUNT(DISTINCT TO_JSON_STRING(STRUCT(uri AS y))) AS ys FROM cmpe138_project.p3_check_products GROUP BY image_ref.uri HAVING ys > 1)\nORDER BY check_name, kind;\n",
+    "estimate_bytes": 152434550,
+    "parameters": {},
+    "sha256": "e19eb2e71bdd8b73437f40ce76650314e0095d30ab6f3159467c579fed3b63a7"
+  },
+  {
+    "name": "reset_check_fixture",
+    "recorded_utc": "2026-12-09T03:32:23.731964+00:00",
+    "job_id": "cmpe138_f63ee0bc1e024dbba4059d8a48e90cef",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 3703390,
+    "bytes_billed": 10485760,
+    "elapsed_ms": 1071,
+    "slot_ms": 1391,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [],
+    "total_rows": 0,
+    "truncated": false,
+    "sql": "CREATE OR REPLACE TABLE cmpe138_project.p3_check_products AS SELECT * FROM cmpe138_project.products",
+    "estimate_bytes": 3703390,
+    "parameters": {},
+    "sha256": "a4d0cafdfd0f88f3f152aa2a88710d83e24bda72a51813515f24081099f529f9"
+  },
+  {
+    "name": "checks_reset_fixture",
+    "recorded_utc": "2026-12-09T03:32:31.171824+00:00",
+    "job_id": "cmpe138_6b9137a26fef4a1c9b7b7dc4e3dfefd2",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 152421244,
+    "bytes_billed": 153092096,
+    "elapsed_ms": 1502,
+    "slot_ms": 20227,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "check_name": "alias_rule:product_images",
+        "kind": "inconsistent_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "alias_rule:product_manuals",
+        "kind": "inconsistent_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "alternate_key:product_images.ref.uri",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "alternate_key:product_images.ref.uri",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "alternate_key:product_manuals.ref.uri",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "alternate_key:product_manuals.ref.uri",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:product_images.generation->ref.version",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:product_images.ref.version->generation",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:product_manuals.generation->ref.version",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:product_manuals.ref.version->generation",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:products.image_ref.uri->uri",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fd:products.uri->image_ref.uri",
+        "kind": "violating_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:order_items.order_id->orders",
+        "kind": "orphan_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:order_items.product_id->products",
+        "kind": "orphan_rows",
+        "violations": 25535
+      },
+      {
+        "check_name": "fk:orders.customer_id->customers",
+        "kind": "orphan_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:pc_customer_profiles.customer_id->customers",
+        "kind": "orphan_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:pc_product_pairs.product_id->products",
+        "kind": "orphan_rows",
+        "violations": 205
+      },
+      {
+        "check_name": "fk:pc_product_pairs.related_product_id->products",
+        "kind": "orphan_rows",
+        "violations": 205
+      },
+      {
+        "check_name": "fk:products.uri->product_images",
+        "kind": "orphan_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "fk:profiles.purchased_product_ids->products",
+        "kind": "orphan_elements",
+        "violations": 0
+      },
+      {
+        "check_name": "key:customers",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:customers",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:order_items",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:order_items",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:orders",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:orders",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:pc_customer_profiles",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:pc_customer_profiles",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:pc_product_pairs",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:pc_product_pairs",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:product_images",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:product_images",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:product_manuals",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:product_manuals",
+        "kind": "null_rows",
+        "violations": 0
+      },
+      {
+        "check_name": "key:products",
+        "kind": "duplicate_groups",
+        "violations": 0
+      },
+      {
+        "check_name": "key:products",
+        "kind": "null_rows",
+        "violations": 0
+      }
+    ],
+    "total_rows": 36,
+    "truncated": false,
+    "sql": "-- AI disclosure: OpenAI Codex drafted these checks. Keys remain unenforced.\nSELECT 'key:customers' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT customer_id FROM cmpe138_project.customers GROUP BY customer_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:customers', 'null_rows', COUNTIF(customer_id IS NULL) FROM cmpe138_project.customers\nUNION ALL\nSELECT 'key:orders' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT order_id FROM cmpe138_project.orders GROUP BY order_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:orders', 'null_rows', COUNTIF(order_id IS NULL) FROM cmpe138_project.orders\nUNION ALL\nSELECT 'key:order_items' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT order_item_id FROM cmpe138_project.order_items GROUP BY order_item_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:order_items', 'null_rows', COUNTIF(order_item_id IS NULL) FROM cmpe138_project.order_items\nUNION ALL\nSELECT 'key:products' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT product_id FROM cmpe138_project.p3_check_products GROUP BY product_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:products', 'null_rows', COUNTIF(product_id IS NULL) FROM cmpe138_project.p3_check_products\nUNION ALL\nSELECT 'key:product_images' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT uri FROM cmpe138_project.product_images GROUP BY uri HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:product_images', 'null_rows', COUNTIF(uri IS NULL) FROM cmpe138_project.product_images\nUNION ALL\nSELECT 'key:product_manuals' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT uri FROM cmpe138_project.product_manuals GROUP BY uri HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:product_manuals', 'null_rows', COUNTIF(uri IS NULL) FROM cmpe138_project.product_manuals\nUNION ALL\nSELECT 'key:pc_product_pairs' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT product_id, related_product_id FROM cmpe138_project.pc_product_pairs GROUP BY product_id, related_product_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:pc_product_pairs', 'null_rows', COUNTIF(product_id IS NULL OR related_product_id IS NULL) FROM cmpe138_project.pc_product_pairs\nUNION ALL\nSELECT 'key:pc_customer_profiles' AS check_name, 'duplicate_groups' AS kind, COUNT(*) AS violations FROM (SELECT customer_id FROM cmpe138_project.pc_customer_profiles GROUP BY customer_id HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'key:pc_customer_profiles', 'null_rows', COUNTIF(customer_id IS NULL) FROM cmpe138_project.pc_customer_profiles\nUNION ALL\nSELECT 'alternate_key:product_images.ref.uri', 'duplicate_groups', COUNT(*) FROM (SELECT ref.uri FROM cmpe138_project.product_images GROUP BY ref.uri HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'alternate_key:product_images.ref.uri', 'null_rows', COUNTIF(ref.uri IS NULL) FROM cmpe138_project.product_images\nUNION ALL\nSELECT 'alternate_key:product_manuals.ref.uri', 'duplicate_groups', COUNT(*) FROM (SELECT ref.uri FROM cmpe138_project.product_manuals GROUP BY ref.uri HAVING COUNT(*) > 1)\nUNION ALL\nSELECT 'alternate_key:product_manuals.ref.uri', 'null_rows', COUNTIF(ref.uri IS NULL) FROM cmpe138_project.product_manuals\nUNION ALL\nSELECT 'fk:orders.customer_id->customers', 'orphan_rows', COUNT(*) FROM cmpe138_project.orders c WHERE c.customer_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.customers p WHERE p.customer_id=c.customer_id)\nUNION ALL\nSELECT 'fk:order_items.order_id->orders', 'orphan_rows', COUNT(*) FROM cmpe138_project.order_items c WHERE c.order_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.orders p WHERE p.order_id=c.order_id)\nUNION ALL\nSELECT 'fk:order_items.product_id->products', 'orphan_rows', COUNT(*) FROM cmpe138_project.order_items c WHERE c.product_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.p3_check_products p WHERE p.product_id=c.product_id)\nUNION ALL\nSELECT 'fk:pc_product_pairs.product_id->products', 'orphan_rows', COUNT(*) FROM cmpe138_project.pc_product_pairs c WHERE c.product_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.p3_check_products p WHERE p.product_id=c.product_id)\nUNION ALL\nSELECT 'fk:pc_product_pairs.related_product_id->products', 'orphan_rows', COUNT(*) FROM cmpe138_project.pc_product_pairs c WHERE c.related_product_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.p3_check_products p WHERE p.product_id=c.related_product_id)\nUNION ALL\nSELECT 'fk:pc_customer_profiles.customer_id->customers', 'orphan_rows', COUNT(*) FROM cmpe138_project.pc_customer_profiles c WHERE c.customer_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.customers p WHERE p.customer_id=c.customer_id)\nUNION ALL\nSELECT 'fk:products.uri->product_images', 'orphan_rows', COUNT(*) FROM cmpe138_project.p3_check_products c WHERE c.uri IS NOT NULL AND NOT EXISTS (SELECT 1 FROM cmpe138_project.product_images p WHERE p.uri=c.uri)\nUNION ALL\nSELECT 'fk:profiles.purchased_product_ids->products', 'orphan_elements', COUNT(*) FROM cmpe138_project.pc_customer_profiles c, UNNEST(c.purchased_product_ids) AS purchased_id WHERE NOT EXISTS (SELECT 1 FROM cmpe138_project.p3_check_products p WHERE p.product_id=purchased_id)\nUNION ALL\nSELECT 'fd:product_images.generation->ref.version', 'violating_groups', COUNT(*) FROM (SELECT generation, COUNT(DISTINCT TO_JSON_STRING(STRUCT(ref.version AS y))) AS ys FROM cmpe138_project.product_images GROUP BY generation HAVING ys > 1)\nUNION ALL\nSELECT 'fd:product_images.ref.version->generation', 'violating_groups', COUNT(*) FROM (SELECT ref.version, COUNT(DISTINCT TO_JSON_STRING(STRUCT(generation AS y))) AS ys FROM cmpe138_project.product_images GROUP BY ref.version HAVING ys > 1)\nUNION ALL\nSELECT 'alias_rule:product_images', 'inconsistent_rows', COUNTIF(ref IS NULL OR generation IS NULL OR ref.uri IS DISTINCT FROM uri OR ref.version IS DISTINCT FROM CAST(generation AS STRING)) FROM cmpe138_project.product_images\nUNION ALL\nSELECT 'fd:product_manuals.generation->ref.version', 'violating_groups', COUNT(*) FROM (SELECT generation, COUNT(DISTINCT TO_JSON_STRING(STRUCT(ref.version AS y))) AS ys FROM cmpe138_project.product_manuals GROUP BY generation HAVING ys > 1)\nUNION ALL\nSELECT 'fd:product_manuals.ref.version->generation', 'violating_groups', COUNT(*) FROM (SELECT ref.version, COUNT(DISTINCT TO_JSON_STRING(STRUCT(generation AS y))) AS ys FROM cmpe138_project.product_manuals GROUP BY ref.version HAVING ys > 1)\nUNION ALL\nSELECT 'alias_rule:product_manuals', 'inconsistent_rows', COUNTIF(ref IS NULL OR generation IS NULL OR ref.uri IS DISTINCT FROM uri OR ref.version IS DISTINCT FROM CAST(generation AS STRING)) FROM cmpe138_project.product_manuals\nUNION ALL\nSELECT 'fd:products.uri->image_ref.uri', 'violating_groups', COUNT(*) FROM (SELECT uri, COUNT(DISTINCT TO_JSON_STRING(STRUCT(image_ref.uri AS y))) AS ys FROM cmpe138_project.p3_check_products GROUP BY uri HAVING ys > 1)\nUNION ALL\nSELECT 'fd:products.image_ref.uri->uri', 'violating_groups', COUNT(*) FROM (SELECT image_ref.uri, COUNT(DISTINCT TO_JSON_STRING(STRUCT(uri AS y))) AS ys FROM cmpe138_project.p3_check_products GROUP BY image_ref.uri HAVING ys > 1)\nORDER BY check_name, kind;\n",
+    "estimate_bytes": 152434352,
+    "parameters": {},
+    "sha256": "e19eb2e71bdd8b73437f40ce76650314e0095d30ab6f3159467c579fed3b63a7"
+  }
+]

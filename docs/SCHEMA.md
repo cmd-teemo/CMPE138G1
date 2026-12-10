@@ -9,8 +9,8 @@ not declared constraints.
 | Table | One row | Key | Consequence of duplicate keys |
 |---|---|---|---|
 | customers | One customer with name, city, state, loyalty flag | customer_id | Ambiguous customer joins; duplicated histories. |
-| orders | One customer's order with date, store, type, payment method | order_id | Items join to multiple orders and inflate totals. |
-| order_items | One order line with product, quantity, line price | order_item_id | The same line can be counted twice. |
+| orders | One order with an optional customer ID, date, store, type, payment method | order_id | Items join to multiple orders and inflate totals. |
+| order_items | One order line with product, quantity, historical unit price | order_item_id | The same line can be counted twice. |
 | products | One catalog product | product_id | Conflicting prices/names and multiplied join rows. |
 | product_images | One image object metadata record | uri | Conflicting metadata for the same file. |
 | product_manuals | One manual object metadata record | uri | Conflicting metadata for the same document. |
@@ -58,3 +58,10 @@ Neither replaces the normalized history.
 Check duplicate/NULL keys and orphans because BigQuery does not enforce these
 declarations. Invalid keys can also mislead join optimizations. Inspect live
 per-table sizes through the application or table Details tabs.
+
+December 8 retrospective: `(order_id, product_id)` is not a candidate key. There
+are 25,857 repeated pairs and 19,386 pairs with different recorded unit prices.
+`address_city -> address_state` and `subcategory -> category` are also rejected
+by the live grouped checks. Object-reference URI aliases and generation/version
+aliases are analyzed explicitly in the new report; their meaning is an import
+invariant, not a conclusion inferred from uniqueness in one snapshot.

@@ -1,0 +1,37 @@
+{
+  "project": "elated-lotus-508716-v7",
+  "baseline_reference": "phase-3 / 6d00842",
+  "authentication": "Application Default Credentials",
+  "checks": [
+    {
+      "service": "BigQuery",
+      "ok": true,
+      "detail": "Dataset reachable in US; Q02 dry run estimates 75,421 bytes. No query executed."
+    },
+    {
+      "service": "Vertex AI",
+      "ok": true,
+      "detail": "Gemini 3.8 Flash responded at the global endpoint using ADC in this project.",
+      "model_reply": "OK",
+      "usage": {
+        "promptTokenCount": 5,
+        "candidatesTokenCount": 1,
+        "totalTokenCount": 6,
+        "trafficType": "ON_DEMAND",
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 5
+          }
+        ],
+        "candidatesTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 1
+          }
+        ]
+      }
+    }
+  ],
+  "ok": true
+}

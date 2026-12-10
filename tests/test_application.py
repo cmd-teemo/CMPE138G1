@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
-from app.bigquery import Client, BigQueryError, decode_row
+from app.bigquery import Client, BigQueryError, decode_row, tls_context
 from app.measure import summarize, write_measurement
 from app.queries import FREQUENCIES, SQL, parameters, workload
 from app.service import Service
@@ -54,6 +54,28 @@ class WorkloadTests(unittest.TestCase):
 class RestTests(unittest.TestCase):
     def setUp(self):
         self.client = Client("test-project")
+
+    def test_mac_python_without_roots_loads_os_bundle_and_preserves_verification(self):
+        import os
+        context = Mock()
+        context.get_ca_certs.return_value = []
+        with patch("app.bigquery.ssl.create_default_context", return_value=context), \
+             patch("app.bigquery.sys.platform", "darwin"), \
+             patch("app.bigquery.Path.is_file", return_value=True), patch.dict(os.environ, {}, clear=True):
+            self.assertIs(tls_context(), context)
+        context.load_verify_locations.assert_called_once_with(cafile="/etc/ssl/cert.pem")
+        self.assertNotIn("check_hostname", context.__dict__)
+        self.assertNotIn("verify_mode", context.__dict__)
+
+    def test_configured_certificate_bundle_is_respected(self):
+        import os
+        context = Mock()
+        context.get_ca_certs.return_value = []
+        with patch("app.bigquery.ssl.create_default_context", return_value=context), \
+             patch("app.bigquery.sys.platform", "darwin"), \
+             patch.dict(os.environ, {"SSL_CERT_FILE": "/chosen/roots.pem"}, clear=True):
+            tls_context()
+        context.load_verify_locations.assert_not_called()
 
     def test_dry_run_no_execution_and_missing_stats_are_not_zero(self):
         self.client.request = Mock(return_value={"statistics": {"totalBytesProcessed": "42"}})

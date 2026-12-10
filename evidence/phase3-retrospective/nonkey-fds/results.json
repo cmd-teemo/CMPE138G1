@@ -1,0 +1,65 @@
+[
+  {
+    "name": "nonkey_fd_checks",
+    "recorded_utc": "2026-12-09T03:31:11.255674+00:00",
+    "job_id": "cmpe138_2f3a86a1b2ba4fca8397254a1b08f069",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 45828,
+    "bytes_billed": 31457280,
+    "elapsed_ms": 574,
+    "slot_ms": 1137,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "dependency": "products: uri -> image_ref.uri",
+        "x_groups": 205,
+        "violating_groups": 0,
+        "max_distinct_y": 1,
+        "repeated_x_groups": 0
+      },
+      {
+        "dependency": "products: image_ref.uri -> uri",
+        "x_groups": 205,
+        "violating_groups": 0,
+        "max_distinct_y": 1,
+        "repeated_x_groups": 0
+      },
+      {
+        "dependency": "product_images: ref.version -> generation",
+        "x_groups": 205,
+        "violating_groups": 0,
+        "max_distinct_y": 1,
+        "repeated_x_groups": 0
+      },
+      {
+        "dependency": "product_manuals: ref.version -> generation",
+        "x_groups": 9,
+        "violating_groups": 0,
+        "max_distinct_y": 1,
+        "repeated_x_groups": 0
+      },
+      {
+        "dependency": "product_manuals: generation -> ref.version",
+        "x_groups": 9,
+        "violating_groups": 0,
+        "max_distinct_y": 1,
+        "repeated_x_groups": 0
+      },
+      {
+        "dependency": "product_images: generation -> ref.version",
+        "x_groups": 205,
+        "violating_groups": 0,
+        "max_distinct_y": 1,
+        "repeated_x_groups": 0
+      }
+    ],
+    "total_rows": 6,
+    "truncated": false,
+    "sql": "-- AI disclosure: OpenAI Codex drafted these null-aware non-key FD checks.\nSELECT 'products: uri -> image_ref.uri' AS dependency, COUNT(*) AS x_groups, COUNTIF(ys > 1) AS violating_groups, MAX(ys) AS max_distinct_y, COUNTIF(n > 1) AS repeated_x_groups FROM (SELECT uri, COUNT(*) AS n, COUNT(DISTINCT TO_JSON_STRING(STRUCT(image_ref.uri AS dependent))) AS ys FROM cmpe138_project.products GROUP BY uri)\nUNION ALL\nSELECT 'products: image_ref.uri -> uri' AS dependency, COUNT(*) AS x_groups, COUNTIF(ys > 1) AS violating_groups, MAX(ys) AS max_distinct_y, COUNTIF(n > 1) AS repeated_x_groups FROM (SELECT image_ref.uri, COUNT(*) AS n, COUNT(DISTINCT TO_JSON_STRING(STRUCT(uri AS dependent))) AS ys FROM cmpe138_project.products GROUP BY image_ref.uri)\nUNION ALL\nSELECT 'product_images: generation -> ref.version' AS dependency, COUNT(*) AS x_groups, COUNTIF(ys > 1) AS violating_groups, MAX(ys) AS max_distinct_y, COUNTIF(n > 1) AS repeated_x_groups FROM (SELECT generation, COUNT(*) AS n, COUNT(DISTINCT TO_JSON_STRING(STRUCT(ref.version AS dependent))) AS ys FROM cmpe138_project.product_images GROUP BY generation)\nUNION ALL\nSELECT 'product_images: ref.version -> generation' AS dependency, COUNT(*) AS x_groups, COUNTIF(ys > 1) AS violating_groups, MAX(ys) AS max_distinct_y, COUNTIF(n > 1) AS repeated_x_groups FROM (SELECT ref.version, COUNT(*) AS n, COUNT(DISTINCT TO_JSON_STRING(STRUCT(generation AS dependent))) AS ys FROM cmpe138_project.product_images GROUP BY ref.version)\nUNION ALL\nSELECT 'product_manuals: generation -> ref.version' AS dependency, COUNT(*) AS x_groups, COUNTIF(ys > 1) AS violating_groups, MAX(ys) AS max_distinct_y, COUNTIF(n > 1) AS repeated_x_groups FROM (SELECT generation, COUNT(*) AS n, COUNT(DISTINCT TO_JSON_STRING(STRUCT(ref.version AS dependent))) AS ys FROM cmpe138_project.product_manuals GROUP BY generation)\nUNION ALL\nSELECT 'product_manuals: ref.version -> generation' AS dependency, COUNT(*) AS x_groups, COUNTIF(ys > 1) AS violating_groups, MAX(ys) AS max_distinct_y, COUNTIF(n > 1) AS repeated_x_groups FROM (SELECT ref.version, COUNT(*) AS n, COUNT(DISTINCT TO_JSON_STRING(STRUCT(generation AS dependent))) AS ys FROM cmpe138_project.product_manuals GROUP BY ref.version)",
+    "estimate_bytes": 45828,
+    "parameters": {},
+    "sha256": "db71d047a95273799b156976a73a9469f214db7bc8b8fee427b27999fc8308c8"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "table": "product_images",
+    "rows": 205,
+    "logical_bytes": 74391
+  },
+  {
+    "table": "p3_image_core",
+    "rows": 205,
+    "logical_bytes": 67324
+  },
+  {
+    "table": "p3_image_versions",
+    "rows": 205,
+    "logical_bytes": 5330
+  },
+  {
+    "table": "p3_image_metadata",
+    "rows": 205,
+    "logical_bytes": 25149
+  }
+]

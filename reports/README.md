@@ -1,5 +1,21 @@
 # Revised Phase 2 report
 
+## Phase 3 design retrospective (current)
+
+`python3 -m reports.phase3_retrospective` generates
+`output/pdf/phase3-report.pdf` and `docs/PHASE3_REPORT.md` from the frozen Phase 2
+manifest and December 8 executed evidence. `python3 -m reports.phase3_report`
+now delegates to this generator; the older technical-report PDF filename is
+updated to the same report for compatibility. This replaces the generic draft
+with the supplied Design retrospective rubric's Parts A-F and G1-G5.
+It does not submit Cloud jobs or overwrite the Phase 2 Word/PDF. Use the
+document-authoring runtime with reportlab and pypdf available, render the result
+with Poppler, and inspect every page before delivering it. See
+`docs/PHASE3_REPORT_STATUS.md` for evidence, missing inputs, G2 limitations and
+release/billing follow-up. Do not rerun Cloud experiments merely to rebuild a PDF.
+
+## Published Phase 2 Word/PDF workflow
+
 The current PDF is based on the user's reviewed Word document. The corrected
 editable copy is `output/docx/CMPE138-Phase2-Revised.docx`; the final PDF stays at
 `output/pdf/CMPE138-Phase2-Revised.pdf`. See `docs/PHASE2_REVIEW.md` for the

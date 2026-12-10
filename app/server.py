@@ -7,12 +7,13 @@ from urllib.parse import urlsplit
 
 from .bigquery import BigQueryError
 from .service import Service
+from .agent_chat import AgentBusy
 
 STATIC = Path(__file__).parent / "static"
 
 
-def serve(project=None, port=8000):
-    service = Service(project)
+def create_server(project=None, port=8000, service=None):
+    service = service if service is not None else Service(project)
     csrf = secrets.token_urlsafe(32)
     hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
 
@@ -43,6 +44,7 @@ def serve(project=None, port=8000):
             files = {"/": ("index.html", "text/html; charset=utf-8"),
                      "/style.css": ("style.css", "text/css; charset=utf-8"),
                      "/app.js": ("app.js", "text/javascript; charset=utf-8")}
+            files["/agent.js"] = ("agent.js", "text/javascript; charset=utf-8")
             if path in files:
                 name, mime = files[path]
                 return self.send((STATIC / name).read_bytes(), content_type=mime)
@@ -58,12 +60,15 @@ def serve(project=None, port=8000):
                 return self.send({"error": "Refresh the page before continuing"}, 403)
             try:
                 size = int(self.headers.get("Content-Length", "0"))
-                if not 0 < size <= 16384:
+                if not 0 < size <= 32768:
                     raise ValueError("Invalid request size")
                 data = json.loads(self.rfile.read(size))
                 if not isinstance(data, dict):
                     raise ValueError("Expected a JSON object")
+                if urlsplit(self.path).path == "/api/agent":
+                    return self.agent_stream(data)
                 routes = {
+                    "/api/connections": service.connections,
                     "/api/estimate": lambda: service.query(data),
                     "/api/query": lambda: service.query(data, execute=True),
                     "/api/refresh": service.refresh,
@@ -81,13 +86,61 @@ def serve(project=None, port=8000):
                 self.send({"error": str(exc)}, 400)
             except BigQueryError as exc:
                 self.send({"error": str(exc)}, 409)
+            except AgentBusy as exc:
+                self.send({"error": str(exc)}, 429)
             except Exception:
                 self.send({"error": "Unexpected server error; check the terminal"}, 500)
                 import traceback
                 traceback.print_exc()
 
+        def agent_stream(self, data):
+            started = False
+
+            def emit(event, value):
+                nonlocal started
+                if not started:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+                    self.send_header("Cache-Control", "no-store")
+                    self.send_header("X-Content-Type-Options", "nosniff")
+                    self.send_header("Connection", "close")
+                    self.end_headers()
+                    self.close_connection = True
+                    started = True
+                self.wfile.write((json.dumps({"event": event, "data": value}) + "\n").encode())
+                self.wfile.flush()
+
+            try:
+                result = service.chat(data, emit=emit)
+                emit("complete", result)
+            except (BrokenPipeError, ConnectionResetError):
+                # The host's finally block still closes its MCP subprocess.
+                return
+            except Exception as exc:
+                if isinstance(exc, (ValueError, TypeError, KeyError)):
+                    code, message = 400, str(exc)
+                elif isinstance(exc, AgentBusy):
+                    code, message = 429, str(exc)
+                elif isinstance(exc, (RuntimeError, BigQueryError)):
+                    code, message = 409, str(exc)
+                else:
+                    code, message = 500, "Agent request failed; check the terminal and try again"
+                try:
+                    if started:
+                        emit("error", {"error": message})
+                    else:
+                        self.send({"error": message}, code)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass
+
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-    print(f"Cymbal Pets: http://127.0.0.1:{port}", flush=True)
+    hosts = {f"127.0.0.1:{server.server_port}", f"localhost:{server.server_port}"}
+    return server
+
+
+def serve(project=None, port=8000):
+    server = create_server(project, port)
+    print(f"Cymbal Pets: http://127.0.0.1:{server.server_port}", flush=True)
     print(f"Project: {project or 'not configured (use --project YOUR_PROJECT_ID)'} | Dataset: cmpe138_project | US", flush=True)
     print("Press Ctrl+C to stop. Google Cloud charges apply to executed jobs.", flush=True)
     try:

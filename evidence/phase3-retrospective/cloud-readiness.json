@@ -1,0 +1,18 @@
+{
+  "billing": {
+    "billingEnabled": true,
+    "linked_account_present": true,
+    "account_display_name": "Billing Account for Education"
+  },
+  "vertex_service": {
+    "state": "ENABLED"
+  },
+  "api_enable_operation": {
+    "done": true,
+    "error": null
+  },
+  "first_successful_agent_utc": "2026-12-09T03:29:12.333664+00:00",
+  "credit_value_user_confirmed_usd": 50,
+  "credit_balance_verified": false,
+  "next_day_billing_check_complete": false
+}

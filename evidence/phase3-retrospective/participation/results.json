@@ -1,0 +1,39 @@
+[
+  {
+    "name": "nullable_parent_audit",
+    "recorded_utc": "2026-12-09T03:35:50.491226+00:00",
+    "job_id": "cmpe138_1267e4acc479425186598df33361364b",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 79524692,
+    "bytes_billed": 79691776,
+    "elapsed_ms": 238,
+    "slot_ms": 222,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "role": "orders.customer_id",
+        "null_rows": 640900
+      },
+      {
+        "role": "order_items.order_id",
+        "null_rows": 0
+      },
+      {
+        "role": "order_items.product_id",
+        "null_rows": 0
+      },
+      {
+        "role": "products.uri",
+        "null_rows": 0
+      }
+    ],
+    "total_rows": 4,
+    "truncated": false,
+    "sql": "SELECT 'orders.customer_id' AS role, COUNTIF(customer_id IS NULL) AS null_rows FROM cmpe138_project.orders\nUNION ALL SELECT 'order_items.order_id', COUNTIF(order_id IS NULL) FROM cmpe138_project.order_items\nUNION ALL SELECT 'order_items.product_id', COUNTIF(product_id IS NULL) FROM cmpe138_project.order_items\nUNION ALL SELECT 'products.uri', COUNTIF(uri IS NULL) FROM cmpe138_project.products",
+    "estimate_bytes": 79524692,
+    "parameters": {},
+    "sha256": "e392988e6d0181ca8db6d5a909bf8106b6808f317a2ffa753a94cbd8dbd10039"
+  }
+]

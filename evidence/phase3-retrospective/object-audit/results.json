@@ -1,0 +1,80 @@
+[
+  {
+    "name": "object_aliases",
+    "recorded_utc": "2026-12-09T03:23:58.963431+00:00",
+    "job_id": "cmpe138_7141921fd5da4fc3988a91bcec5d5779",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 96025,
+    "bytes_billed": 31457280,
+    "elapsed_ms": 588,
+    "slot_ms": 2709,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "t": "products",
+        "n": 205,
+        "null_generations": 0,
+        "null_refs": 0,
+        "version_mismatches": 0,
+        "uri_mismatches": 0,
+        "metadata_entries": 0
+      },
+      {
+        "t": "product_manuals",
+        "n": 9,
+        "null_generations": 0,
+        "null_refs": 0,
+        "version_mismatches": 0,
+        "uri_mismatches": 0,
+        "metadata_entries": 0
+      },
+      {
+        "t": "product_images",
+        "n": 205,
+        "null_generations": 0,
+        "null_refs": 0,
+        "version_mismatches": 0,
+        "uri_mismatches": 0,
+        "metadata_entries": 205
+      }
+    ],
+    "total_rows": 3,
+    "truncated": false,
+    "sql": "SELECT 'product_images' AS t, COUNT(*) AS n,\nCOUNTIF(generation IS NULL) AS null_generations, COUNTIF(ref IS NULL) AS null_refs,\nCOUNTIF(ref.version IS DISTINCT FROM CAST(generation AS STRING)) AS version_mismatches,\nCOUNTIF(ref.uri IS DISTINCT FROM uri) AS uri_mismatches,\nSUM(ARRAY_LENGTH(metadata)) AS metadata_entries FROM cmpe138_project.product_images\nUNION ALL SELECT 'product_manuals', COUNT(*), COUNTIF(generation IS NULL), COUNTIF(ref IS NULL),\nCOUNTIF(ref.version IS DISTINCT FROM CAST(generation AS STRING)), COUNTIF(ref.uri IS DISTINCT FROM uri),\nSUM(ARRAY_LENGTH(metadata)) FROM cmpe138_project.product_manuals\nUNION ALL SELECT 'products', COUNT(*), 0, COUNTIF(image_ref IS NULL), 0,\nCOUNTIF(image_ref.uri IS DISTINCT FROM uri), SUM(ARRAY_LENGTH(search_keywords)) FROM cmpe138_project.products",
+    "estimate_bytes": 121638,
+    "parameters": {},
+    "sha256": "eb69ea814ff733d2e2303c1993cc76bbd621d24a680da87bc5d7a0e99567585a"
+  },
+  {
+    "name": "catalog_nulls",
+    "recorded_utc": "2026-12-09T03:24:03.464032+00:00",
+    "job_id": "cmpe138_088abbc8c8e1408ca5dd24a0307331d3",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 3574790,
+    "bytes_billed": 10485760,
+    "elapsed_ms": 441,
+    "slot_ms": 5,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "n": 205,
+        "null_subcategory": 205,
+        "null_supplier": 0,
+        "null_animal": 205,
+        "null_image_version": 0,
+        "null_description_embedding": 0,
+        "null_image_embedding": 0
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "SELECT COUNT(*) AS n, COUNTIF(subcategory IS NULL) AS null_subcategory,\nCOUNTIF(supplier_id IS NULL) AS null_supplier, COUNTIF(animal_type IS NULL) AS null_animal,\nCOUNTIF(image_ref.version IS NULL) AS null_image_version,\nCOUNTIF(description_embedding IS NULL) AS null_description_embedding,\nCOUNTIF(image_embedding IS NULL) AS null_image_embedding FROM cmpe138_project.products",
+    "estimate_bytes": 3574790,
+    "parameters": {},
+    "sha256": "d44ec16db8c25a7738da94d98f6ba519811efc850f6f064aad1d696625429fc5"
+  }
+]

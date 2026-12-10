@@ -1,0 +1,463 @@
+[
+  {
+    "table": "customers",
+    "rows": "92000",
+    "logical_bytes": "4398001",
+    "modified_ms": "1795666595963",
+    "fields": [
+      {
+        "name": "customer_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "first_name",
+        "type": "STRING"
+      },
+      {
+        "name": "last_name",
+        "type": "STRING"
+      },
+      {
+        "name": "address_city",
+        "type": "STRING"
+      },
+      {
+        "name": "address_state",
+        "type": "STRING"
+      },
+      {
+        "name": "loyalty_member",
+        "type": "BOOLEAN"
+      }
+    ],
+    "constraints": {
+      "primaryKey": {
+        "columns": [
+          "customer_id"
+        ]
+      }
+    }
+  },
+  {
+    "table": "orders",
+    "rows": "1945000",
+    "logical_bytes": "84174995",
+    "modified_ms": "1795666599119",
+    "fields": [
+      {
+        "name": "order_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "customer_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "store_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "order_date",
+        "type": "DATE"
+      },
+      {
+        "name": "order_type",
+        "type": "STRING"
+      },
+      {
+        "name": "payment_method",
+        "type": "STRING"
+      }
+    ],
+    "constraints": {
+      "primaryKey": {
+        "columns": [
+          "order_id"
+        ]
+      },
+      "foreignKeys": [
+        {
+          "name": "fk_orders_customer",
+          "referencedTable": {
+            "projectId": "elated-lotus-508716-v7",
+            "datasetId": "cmpe138_project",
+            "tableId": "customers"
+          },
+          "columnReferences": [
+            {
+              "referencingColumn": "customer_id",
+              "referencedColumn": "customer_id"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "table": "order_items",
+    "rows": "4316985",
+    "logical_bytes": "172679400",
+    "modified_ms": "1795666599633",
+    "fields": [
+      {
+        "name": "order_item_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "order_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "product_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "quantity",
+        "type": "INTEGER"
+      },
+      {
+        "name": "price",
+        "type": "FLOAT"
+      }
+    ],
+    "constraints": {
+      "primaryKey": {
+        "columns": [
+          "order_item_id"
+        ]
+      },
+      "foreignKeys": [
+        {
+          "name": "fk_items_order",
+          "referencedTable": {
+            "projectId": "elated-lotus-508716-v7",
+            "datasetId": "cmpe138_project",
+            "tableId": "orders"
+          },
+          "columnReferences": [
+            {
+              "referencingColumn": "order_id",
+              "referencedColumn": "order_id"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "table": "products",
+    "rows": "205",
+    "logical_bytes": "3703390",
+    "modified_ms": "1795666596531",
+    "fields": [
+      {
+        "name": "product_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "product_name",
+        "type": "STRING"
+      },
+      {
+        "name": "brand",
+        "type": "STRING"
+      },
+      {
+        "name": "category",
+        "type": "STRING"
+      },
+      {
+        "name": "subcategory",
+        "type": "STRING"
+      },
+      {
+        "name": "animal_type",
+        "type": "STRING"
+      },
+      {
+        "name": "search_keywords",
+        "type": "STRING",
+        "mode": "REPEATED"
+      },
+      {
+        "name": "price",
+        "type": "FLOAT"
+      },
+      {
+        "name": "description",
+        "type": "STRING"
+      },
+      {
+        "name": "inventory_level",
+        "type": "INTEGER"
+      },
+      {
+        "name": "supplier_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "average_rating",
+        "type": "FLOAT"
+      },
+      {
+        "name": "uri",
+        "type": "STRING"
+      },
+      {
+        "name": "description_embedding",
+        "type": "RECORD",
+        "fields": [
+          {
+            "name": "result",
+            "type": "FLOAT",
+            "mode": "REPEATED"
+          },
+          {
+            "name": "status",
+            "type": "STRING"
+          }
+        ]
+      },
+      {
+        "name": "image_embedding",
+        "type": "RECORD",
+        "fields": [
+          {
+            "name": "result",
+            "type": "FLOAT",
+            "mode": "REPEATED"
+          },
+          {
+            "name": "status",
+            "type": "STRING"
+          }
+        ]
+      },
+      {
+        "name": "image_ref",
+        "type": "RECORD",
+        "fields": [
+          {
+            "name": "uri",
+            "type": "STRING"
+          },
+          {
+            "name": "version",
+            "type": "STRING"
+          },
+          {
+            "name": "authorizer",
+            "type": "STRING"
+          },
+          {
+            "name": "details",
+            "type": "JSON"
+          }
+        ]
+      }
+    ],
+    "constraints": {
+      "primaryKey": {
+        "columns": [
+          "product_id"
+        ]
+      }
+    }
+  },
+  {
+    "table": "product_images",
+    "rows": "205",
+    "logical_bytes": "74391",
+    "modified_ms": "1795666598123",
+    "fields": [
+      {
+        "name": "uri",
+        "type": "STRING"
+      },
+      {
+        "name": "generation",
+        "type": "INTEGER"
+      },
+      {
+        "name": "content_type",
+        "type": "STRING"
+      },
+      {
+        "name": "size",
+        "type": "INTEGER"
+      },
+      {
+        "name": "md5_hash",
+        "type": "STRING"
+      },
+      {
+        "name": "updated",
+        "type": "TIMESTAMP"
+      },
+      {
+        "name": "metadata",
+        "type": "RECORD",
+        "mode": "REPEATED",
+        "fields": [
+          {
+            "name": "name",
+            "type": "STRING"
+          },
+          {
+            "name": "value",
+            "type": "STRING"
+          }
+        ]
+      },
+      {
+        "name": "ref",
+        "type": "RECORD",
+        "fields": [
+          {
+            "name": "uri",
+            "type": "STRING"
+          },
+          {
+            "name": "version",
+            "type": "STRING"
+          },
+          {
+            "name": "authorizer",
+            "type": "STRING"
+          },
+          {
+            "name": "details",
+            "type": "JSON"
+          }
+        ]
+      }
+    ],
+    "constraints": {
+      "primaryKey": {
+        "columns": [
+          "uri"
+        ]
+      }
+    }
+  },
+  {
+    "table": "product_manuals",
+    "rows": "9",
+    "logical_bytes": "3486",
+    "modified_ms": "1795666598581",
+    "fields": [
+      {
+        "name": "uri",
+        "type": "STRING"
+      },
+      {
+        "name": "generation",
+        "type": "INTEGER"
+      },
+      {
+        "name": "content_type",
+        "type": "STRING"
+      },
+      {
+        "name": "size",
+        "type": "INTEGER"
+      },
+      {
+        "name": "md5_hash",
+        "type": "STRING"
+      },
+      {
+        "name": "updated",
+        "type": "TIMESTAMP"
+      },
+      {
+        "name": "metadata",
+        "type": "RECORD",
+        "mode": "REPEATED",
+        "fields": [
+          {
+            "name": "name",
+            "type": "STRING"
+          },
+          {
+            "name": "value",
+            "type": "STRING"
+          }
+        ]
+      },
+      {
+        "name": "ref",
+        "type": "RECORD",
+        "fields": [
+          {
+            "name": "uri",
+            "type": "STRING"
+          },
+          {
+            "name": "version",
+            "type": "STRING"
+          },
+          {
+            "name": "authorizer",
+            "type": "STRING"
+          },
+          {
+            "name": "details",
+            "type": "JSON"
+          }
+        ]
+      }
+    ],
+    "constraints": {
+      "primaryKey": {
+        "columns": [
+          "uri"
+        ]
+      }
+    }
+  },
+  {
+    "table": "pc_product_pairs",
+    "rows": "42230",
+    "logical_bytes": "1013520",
+    "modified_ms": "1795666604047",
+    "fields": [
+      {
+        "name": "product_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "related_product_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "orders_purchased_together",
+        "type": "INTEGER"
+      }
+    ],
+    "constraints": {}
+  },
+  {
+    "table": "pc_customer_profiles",
+    "rows": "92000",
+    "logical_bytes": "25328723",
+    "modified_ms": "1795666611223",
+    "fields": [
+      {
+        "name": "customer_id",
+        "type": "INTEGER"
+      },
+      {
+        "name": "purchased_product_ids",
+        "type": "INTEGER",
+        "mode": "REPEATED"
+      },
+      {
+        "name": "purchased_categories",
+        "type": "STRING",
+        "mode": "REPEATED"
+      }
+    ],
+    "constraints": {}
+  }
+]

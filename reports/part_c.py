@@ -24,7 +24,8 @@ from reportlab.platypus import (
     PageBreak, NextPageTemplate, Preformatted, Flowable,
 )
 
-from app.queries import ROOT, FREQUENCIES, READS, workload, blocks
+from app.queries import ROOT, FREQUENCIES, READS, blocks
+from experiments.baseline import workload
 
 EVIDENCE = ROOT / "evidence" / "live-benchmark"
 TMP = ROOT / "tmp" / "pdfs" / "part-c"

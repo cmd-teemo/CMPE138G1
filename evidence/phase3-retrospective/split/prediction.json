@@ -1,0 +1,19 @@
+{
+  "recorded_utc": "2026-12-09T03:28:45.578429+00:00",
+  "target": "product_images",
+  "meaning": "ObjectRef.version is the string form of the Cloud Storage generation; uri is the current-object key, not generation alone.",
+  "precondition": "No NULL generation or ref; matching URI/version aliases, confirmed by object-audit.",
+  "steps": [
+    "Extract metadata(uri,pos,name,value) to scalar rows.",
+    "Flatten the single-valued ref STRUCT.",
+    "X={generation}; X+={generation,ref_version}; split version from the core."
+  ],
+  "expected_original_rows": 205,
+  "expected_difference_groups": 0,
+  "phase2_logical_bytes": 74391,
+  "phase2_affected_queries": [],
+  "predicted_incremental_historical_workload_bytes_per_day": 0,
+  "new_probe": "Q13 full image metadata reconstruction, zero assumed application calls/day.",
+  "predicted_probe": "More key bytes and at least one join; no guaranteed latency benefit.",
+  "caveat": "The snapshot has unique generations. This is not a domain guarantee of global uniqueness. Future GCS generations may coincide across objects."
+}

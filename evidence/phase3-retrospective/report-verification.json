@@ -1,0 +1,24 @@
+{
+  "pdf": "output/pdf/phase3-report.pdf",
+  "sha256": "994585abd5d1f83226e647329fdce9875e6c3d129b776725f1079e81eedae3c4",
+  "pages": 16,
+  "executed_query_records_checked": 33,
+  "all_new_cache_flags_false": true,
+  "historical_42_job_evidence_checked": true,
+  "current_unit_price_SQL_bound_to_new_evidence": true,
+  "agent_transcripts_verbatim_and_grounded": [
+    "catalog_by_budget/Q02"
+  ],
+  "concurrency_reset_verified": true,
+  "constraint_fixture_reset_verified": true,
+  "text_overflow_count": 0,
+  "credential_patterns_found": 0,
+  "automated_test_count": 42,
+  "visual_review": "See render-review.json for final rendered-page inspection",
+  "release_tag": "phase-3-report",
+  "preserved_demo_tag": "phase-3",
+  "not_complete": [
+    "team/class-notation review"
+  ],
+  "G2_limitation": "Q13 added probe; no existing workload statement reads images"
+}

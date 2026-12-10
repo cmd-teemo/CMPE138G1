@@ -1,0 +1,136 @@
+[
+  {
+    "name": "load_original_product",
+    "recorded_utc": "2026-12-09T03:31:10.361925+00:00",
+    "job_id": "cmpe138_f77c43b2430b4b1cb7735d616bc3b4d7",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 67431,
+    "bytes_billed": 10485760,
+    "elapsed_ms": 164,
+    "slot_ms": 9,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "product_id": 102,
+        "product_name": "Ocean Bites Hairball Remedy",
+        "price": 8.99,
+        "description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem."
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "SELECT product_id, product_name, price, description FROM cmpe138_project.products WHERE product_id=@product_id",
+    "estimate_bytes": 67431,
+    "parameters": {
+      "product_id": 102
+    },
+    "sha256": "ef1bdc6691beaf8ffec3d15da7a52ea2530e2ba0d4927fc7deea388a0c5321cc"
+  },
+  {
+    "name": "concurrent_after",
+    "recorded_utc": "2026-12-09T03:31:21.639762+00:00",
+    "job_id": "cmpe138_bbef67b020a34d1f919d02ef40c3b92f",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 67436,
+    "bytes_billed": 10485760,
+    "elapsed_ms": 255,
+    "slot_ms": 7,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "product_id": 102,
+        "product_name": "Ocean Bites Hairball Remedy [G3]",
+        "price": 8.99,
+        "description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem."
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "SELECT product_id,product_name,price,description FROM cmpe138_project.products WHERE product_id=@product_id",
+    "estimate_bytes": 67436,
+    "parameters": {
+      "product_id": 102,
+      "expected_name": "Ocean Bites Hairball Remedy",
+      "expected_price": 8.99,
+      "expected_description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem.",
+      "new_name": "Ocean Bites Hairball Remedy [G3]",
+      "new_price": 8.99,
+      "new_description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem."
+    },
+    "sha256": "f05392c1884f555c52ef0733257c949c3114c36b7eaa966e47c911df0d05cf7a"
+  },
+  {
+    "name": "restore_original_product",
+    "recorded_utc": "2026-12-09T03:31:37.142994+00:00",
+    "job_id": "cmpe138_4f07e601795a413e9462a511476e2202",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 3772466,
+    "bytes_billed": 31457280,
+    "elapsed_ms": 4505,
+    "slot_ms": 2189,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "product_id": 102,
+        "product_name": "Ocean Bites Hairball Remedy",
+        "price": 8.99,
+        "description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem."
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "-- BEGIN TEAM AI DISCLOSURE (report Part E3)\n-- Verified context for that paragraph: this session used OpenAI Codex for application/SQL\n-- repairs, measurement tooling and verification, and report drafting/assembly. Existing\n-- SQL headers disclose the known current Codex assistance. Gemini was used for BigQuery\n-- lookup and tutorials.\n-- END TEAM AI DISCLOSURE\n\n-- AI disclosure: OpenAI Codex drafted optimistic edit protection.\n-- Conflicting transactions surface an error; never blindly retry an old edit.\nBEGIN TRANSACTION;\nASSERT (SELECT COUNT(*) FROM cmpe138_project.products WHERE product_id = @product_id) = 1\n  AS 'Product missing or duplicate key; reload before editing';\nUPDATE cmpe138_project.products\nSET price = @new_price, product_name = @new_name, description = @new_description\nWHERE product_id = @product_id\n  AND price IS NOT DISTINCT FROM @expected_price\n  AND product_name IS NOT DISTINCT FROM @expected_name\n  AND description IS NOT DISTINCT FROM @expected_description;\nASSERT @@row_count = 1 AS 'Product changed since loading; reload and review';\nCOMMIT TRANSACTION;\nSELECT product_id, product_name, price, description\nFROM cmpe138_project.products WHERE product_id = @product_id;\n",
+    "estimate_bytes": 0,
+    "parameters": {
+      "product_id": 102,
+      "expected_name": "Ocean Bites Hairball Remedy [G3]",
+      "expected_price": 8.99,
+      "expected_description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem.",
+      "new_name": "Ocean Bites Hairball Remedy",
+      "new_price": 8.99,
+      "new_description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem."
+    },
+    "sha256": "bf67127c541d8fb790ad9b36554f545746a750a451d0f5a82476693b4c099719"
+  },
+  {
+    "name": "check_product_reset",
+    "recorded_utc": "2026-12-09T03:31:40.530421+00:00",
+    "job_id": "cmpe138_4c8fc94b7cb8402383c0524df70b7c4a",
+    "project": "elated-lotus-508716-v7",
+    "location": "US",
+    "bytes_processed": 67431,
+    "bytes_billed": 10485760,
+    "elapsed_ms": 173,
+    "slot_ms": 8,
+    "cache_hit": false,
+    "affected_rows": null,
+    "rows": [
+      {
+        "product_id": 102,
+        "product_name": "Ocean Bites Hairball Remedy",
+        "price": 8.99,
+        "description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem."
+      }
+    ],
+    "total_rows": 1,
+    "truncated": false,
+    "sql": "SELECT product_id,product_name,price,description FROM cmpe138_project.products WHERE product_id=@product_id",
+    "estimate_bytes": 67431,
+    "parameters": {
+      "product_id": 102,
+      "expected_name": "Ocean Bites Hairball Remedy",
+      "expected_price": 8.99,
+      "expected_description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem.",
+      "new_name": "Ocean Bites Hairball Remedy [G3]",
+      "new_price": 8.99,
+      "new_description": "This delicious treat helps your cat maintain a healthy digestive system by preventing hairballs.  The crunchy texture encourages chewing, which aids in the natural removal of excess fur.  Made with wholesome ingredients, it's a tasty and effective solution to a common feline problem."
+    },
+    "sha256": "f05392c1884f555c52ef0733257c949c3114c36b7eaa966e47c911df0d05cf7a"
+  }
+]

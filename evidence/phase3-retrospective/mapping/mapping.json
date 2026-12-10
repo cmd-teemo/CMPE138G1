@@ -1,0 +1,572 @@
+{
+  "method": [
+    "Strong entity -> relation, entity identifier -> primary key.",
+    "1:N relationship -> foreign key on the N side; retain nullable participation.",
+    "Directed pair -> two role-specific product references and a composite identifier.",
+    "Composite attribute -> scalar components and a presence bit for nullable STRUCT.",
+    "Multivalued attribute -> child relation with parent key and ordinal.",
+    "JSON details remain opaque scalar documents; no internal FD is asserted."
+  ],
+  "input_entities": 8,
+  "output_relations": 15,
+  "relations": [
+    {
+      "name": "map_customers",
+      "source": "customers",
+      "key": [
+        "customer_id"
+      ],
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "INT64"
+        },
+        {
+          "name": "first_name",
+          "type": "STRING"
+        },
+        {
+          "name": "last_name",
+          "type": "STRING"
+        },
+        {
+          "name": "address_city",
+          "type": "STRING"
+        },
+        {
+          "name": "address_state",
+          "type": "STRING"
+        },
+        {
+          "name": "loyalty_member",
+          "type": "BOOL"
+        }
+      ],
+      "rule": "strong entity / aggregate entity"
+    },
+    {
+      "name": "map_orders",
+      "source": "orders",
+      "key": [
+        "order_id"
+      ],
+      "columns": [
+        {
+          "name": "order_id",
+          "type": "INT64"
+        },
+        {
+          "name": "customer_id",
+          "type": "INT64"
+        },
+        {
+          "name": "store_id",
+          "type": "INT64"
+        },
+        {
+          "name": "order_date",
+          "type": "DATE"
+        },
+        {
+          "name": "order_type",
+          "type": "STRING"
+        },
+        {
+          "name": "payment_method",
+          "type": "STRING"
+        }
+      ],
+      "rule": "strong entity / aggregate entity"
+    },
+    {
+      "name": "map_order_items",
+      "source": "order_items",
+      "key": [
+        "order_item_id"
+      ],
+      "columns": [
+        {
+          "name": "order_item_id",
+          "type": "INT64"
+        },
+        {
+          "name": "order_id",
+          "type": "INT64"
+        },
+        {
+          "name": "product_id",
+          "type": "INT64"
+        },
+        {
+          "name": "quantity",
+          "type": "INT64"
+        },
+        {
+          "name": "price",
+          "type": "FLOAT64"
+        }
+      ],
+      "rule": "strong entity / aggregate entity"
+    },
+    {
+      "name": "map_products",
+      "source": "products",
+      "key": [
+        "product_id"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "INT64"
+        },
+        {
+          "name": "product_name",
+          "type": "STRING"
+        },
+        {
+          "name": "brand",
+          "type": "STRING"
+        },
+        {
+          "name": "category",
+          "type": "STRING"
+        },
+        {
+          "name": "subcategory",
+          "type": "STRING"
+        },
+        {
+          "name": "animal_type",
+          "type": "STRING"
+        },
+        {
+          "name": "price",
+          "type": "FLOAT64"
+        },
+        {
+          "name": "description",
+          "type": "STRING"
+        },
+        {
+          "name": "inventory_level",
+          "type": "INT64"
+        },
+        {
+          "name": "supplier_id",
+          "type": "INT64"
+        },
+        {
+          "name": "average_rating",
+          "type": "FLOAT64"
+        },
+        {
+          "name": "uri",
+          "type": "STRING"
+        },
+        {
+          "name": "description_embedding_present",
+          "type": "BOOL"
+        },
+        {
+          "name": "description_embedding_status",
+          "type": "STRING"
+        },
+        {
+          "name": "image_embedding_present",
+          "type": "BOOL"
+        },
+        {
+          "name": "image_embedding_status",
+          "type": "STRING"
+        },
+        {
+          "name": "image_ref_present",
+          "type": "BOOL"
+        },
+        {
+          "name": "image_ref_uri",
+          "type": "STRING"
+        },
+        {
+          "name": "image_ref_version",
+          "type": "STRING"
+        },
+        {
+          "name": "image_ref_authorizer",
+          "type": "STRING"
+        },
+        {
+          "name": "image_ref_details",
+          "type": "JSON"
+        }
+      ],
+      "rule": "strong entity / aggregate entity"
+    },
+    {
+      "name": "map_products_search_keywords",
+      "source": "products.search_keywords",
+      "key": [
+        "product_id",
+        "position"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "INT64"
+        },
+        {
+          "name": "position",
+          "type": "INT64"
+        },
+        {
+          "name": "value",
+          "type": "STRING"
+        }
+      ],
+      "foreign_key": {
+        "columns": [
+          "product_id"
+        ],
+        "references": "map_products"
+      },
+      "rule": "multivalued attribute; ordinal preserves duplicates and array order"
+    },
+    {
+      "name": "map_products_description_embedding_result",
+      "source": "products.description_embedding_result",
+      "key": [
+        "product_id",
+        "position"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "INT64"
+        },
+        {
+          "name": "position",
+          "type": "INT64"
+        },
+        {
+          "name": "value",
+          "type": "FLOAT64"
+        }
+      ],
+      "foreign_key": {
+        "columns": [
+          "product_id"
+        ],
+        "references": "map_products"
+      },
+      "rule": "multivalued attribute; ordinal preserves duplicates and array order"
+    },
+    {
+      "name": "map_products_image_embedding_result",
+      "source": "products.image_embedding_result",
+      "key": [
+        "product_id",
+        "position"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "INT64"
+        },
+        {
+          "name": "position",
+          "type": "INT64"
+        },
+        {
+          "name": "value",
+          "type": "FLOAT64"
+        }
+      ],
+      "foreign_key": {
+        "columns": [
+          "product_id"
+        ],
+        "references": "map_products"
+      },
+      "rule": "multivalued attribute; ordinal preserves duplicates and array order"
+    },
+    {
+      "name": "map_product_images",
+      "source": "product_images",
+      "key": [
+        "uri"
+      ],
+      "columns": [
+        {
+          "name": "uri",
+          "type": "STRING"
+        },
+        {
+          "name": "generation",
+          "type": "INT64"
+        },
+        {
+          "name": "content_type",
+          "type": "STRING"
+        },
+        {
+          "name": "size",
+          "type": "INT64"
+        },
+        {
+          "name": "md5_hash",
+          "type": "STRING"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "ref_present",
+          "type": "BOOL"
+        },
+        {
+          "name": "ref_uri",
+          "type": "STRING"
+        },
+        {
+          "name": "ref_version",
+          "type": "STRING"
+        },
+        {
+          "name": "ref_authorizer",
+          "type": "STRING"
+        },
+        {
+          "name": "ref_details",
+          "type": "JSON"
+        }
+      ],
+      "rule": "strong entity / aggregate entity"
+    },
+    {
+      "name": "map_product_images_metadata",
+      "source": "product_images.metadata",
+      "key": [
+        "uri",
+        "position"
+      ],
+      "columns": [
+        {
+          "name": "uri",
+          "type": "STRING"
+        },
+        {
+          "name": "position",
+          "type": "INT64"
+        },
+        {
+          "name": "name",
+          "type": "STRING"
+        },
+        {
+          "name": "value",
+          "type": "STRING"
+        }
+      ],
+      "foreign_key": {
+        "columns": [
+          "uri"
+        ],
+        "references": "map_product_images"
+      },
+      "rule": "multivalued attribute; ordinal preserves duplicates and array order"
+    },
+    {
+      "name": "map_product_manuals",
+      "source": "product_manuals",
+      "key": [
+        "uri"
+      ],
+      "columns": [
+        {
+          "name": "uri",
+          "type": "STRING"
+        },
+        {
+          "name": "generation",
+          "type": "INT64"
+        },
+        {
+          "name": "content_type",
+          "type": "STRING"
+        },
+        {
+          "name": "size",
+          "type": "INT64"
+        },
+        {
+          "name": "md5_hash",
+          "type": "STRING"
+        },
+        {
+          "name": "updated",
+          "type": "TIMESTAMP"
+        },
+        {
+          "name": "ref_present",
+          "type": "BOOL"
+        },
+        {
+          "name": "ref_uri",
+          "type": "STRING"
+        },
+        {
+          "name": "ref_version",
+          "type": "STRING"
+        },
+        {
+          "name": "ref_authorizer",
+          "type": "STRING"
+        },
+        {
+          "name": "ref_details",
+          "type": "JSON"
+        }
+      ],
+      "rule": "strong entity / aggregate entity"
+    },
+    {
+      "name": "map_product_manuals_metadata",
+      "source": "product_manuals.metadata",
+      "key": [
+        "uri",
+        "position"
+      ],
+      "columns": [
+        {
+          "name": "uri",
+          "type": "STRING"
+        },
+        {
+          "name": "position",
+          "type": "INT64"
+        },
+        {
+          "name": "name",
+          "type": "STRING"
+        },
+        {
+          "name": "value",
+          "type": "STRING"
+        }
+      ],
+      "foreign_key": {
+        "columns": [
+          "uri"
+        ],
+        "references": "map_product_manuals"
+      },
+      "rule": "multivalued attribute; ordinal preserves duplicates and array order"
+    },
+    {
+      "name": "map_pc_product_pairs",
+      "source": "pc_product_pairs",
+      "key": [
+        "product_id",
+        "related_product_id"
+      ],
+      "columns": [
+        {
+          "name": "product_id",
+          "type": "INT64"
+        },
+        {
+          "name": "related_product_id",
+          "type": "INT64"
+        },
+        {
+          "name": "orders_purchased_together",
+          "type": "INT64"
+        }
+      ],
+      "rule": "strong entity / aggregate entity"
+    },
+    {
+      "name": "map_pc_customer_profiles",
+      "source": "pc_customer_profiles",
+      "key": [
+        "customer_id"
+      ],
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "INT64"
+        }
+      ],
+      "rule": "strong entity / aggregate entity"
+    },
+    {
+      "name": "map_pc_customer_profiles_purchased_product_ids",
+      "source": "pc_customer_profiles.purchased_product_ids",
+      "key": [
+        "customer_id",
+        "position"
+      ],
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "INT64"
+        },
+        {
+          "name": "position",
+          "type": "INT64"
+        },
+        {
+          "name": "value",
+          "type": "INT64"
+        }
+      ],
+      "foreign_key": {
+        "columns": [
+          "customer_id"
+        ],
+        "references": "map_pc_customer_profiles"
+      },
+      "rule": "multivalued attribute; ordinal preserves duplicates and array order"
+    },
+    {
+      "name": "map_pc_customer_profiles_purchased_categories",
+      "source": "pc_customer_profiles.purchased_categories",
+      "key": [
+        "customer_id",
+        "position"
+      ],
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "INT64"
+        },
+        {
+          "name": "position",
+          "type": "INT64"
+        },
+        {
+          "name": "value",
+          "type": "STRING"
+        }
+      ],
+      "foreign_key": {
+        "columns": [
+          "customer_id"
+        ],
+        "references": "map_pc_customer_profiles"
+      },
+      "rule": "multivalued attribute; ordinal preserves duplicates and array order"
+    }
+  ],
+  "differences": [
+    "customers, orders, order_items and pc_product_pairs keep the same columns and keys.",
+    "products flattens three STRUCTs and adds three presence bits; three arrays become child relations.",
+    "product_images and product_manuals flatten ref and add a presence bit; each metadata array becomes a child relation.",
+    "pc_customer_profiles becomes a customer-key header plus purchased-product and purchased-category children.",
+    "Ordinals are an implementation extension to unordered ER multivalued attributes; they preserve the actual arrays exactly.",
+    "BigQuery declarations remain unenforced. Orphan product IDs are represented, not silently dropped or declared valid.",
+    "No invented store, supplier, manual-product or product-ID/image relationship is introduced; only products.uri links to image.uri.",
+    "The mapping is independent of the later Part D generation/version BCNF split; mapping alone does not normalize transitive FDs."
+  ]
+}
